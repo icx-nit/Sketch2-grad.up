@@ -446,18 +446,15 @@ function boardHTML(n,keep){
   '</div></aside>';
 }
 function detailHTML(n,keep){
-  var linkBtn=n.real?'<a class="btn btn--outline" href="'+n.real+'" target="_blank" rel="noopener noreferrer">ดูประกาศต้นฉบับ'+I.ext+'<span class="sr-only"> (เปิดในแท็บใหม่)</span></a>':'';
-  var notice='';
   return '<section class="vwrap vwrap--d"><div class="dp">'+DP_DEFS+'<div class="dp__main"><article class="article">'+DP_CLIP+
   '<nav class="crumb" aria-label="Breadcrumb"><a href="#news">หน้าแรก</a><span aria-hidden="true">/</span><a href="#news-all">ข่าวทั้งหมด</a><span aria-hidden="true">/</span><span aria-current="page">รายละเอียดข่าว</span></nav>'+
-  '<div class="dp-tags">'+dpRibbon(n)+(n.real?'<span class="badge">มีลิงก์ข่าวจริง</span>':'')+'</div>'+
+  '<div class="dp-tags">'+dpRibbon(n)+'</div>'+
   '<h1>'+esc(n.title)+'</h1>'+
   '<div class="ameta"><span>'+I.cal+dLong(n.date)+'</span><span>'+I.eye+fmt(n.views)+' ครั้ง</span><span>'+I.heart+'<span id="lk">'+fmt(n.likes+(liked[n.id]?1:0))+'</span></span><span>โดย บัณฑิตวิทยาลัย ม.พะเยา</span></div>'+
-  '<div class="hero">'+imgTag(n,n.title)+'</div>'+
-  (n.real?'<p class="cap">ภาพประกาศจากต้นฉบับ</p>':'')+
+  '<div class="hero">'+(n.real?'<a class="hero__src" href="'+n.real+'" target="_blank" rel="noopener noreferrer" aria-label="เปิดประกาศต้นฉบับ (เปิดในแท็บใหม่)">'+imgTag(n,n.title)+'</a>':imgTag(n,n.title))+'</div>'+
   '<div class="prose">'+n.p.map(function(t){return'<p>'+esc(t)+'</p>'}).join("")+'</div>'+
   '<aside class="facts" aria-labelledby="fh"><h2 id="fh">รายละเอียดสำคัญ</h2><dl>'+n.facts.map(function(f){return'<dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd>'}).join("")+'</dl></aside>'+
-  '<div class="actions">'+sdgRow(n,"csdg csdg--a")+'<div class="actbar"><button class="btn actbar__like'+(liked[n.id]?' liked':'')+'" id="likeb" type="button" aria-pressed="'+!!liked[n.id]+'" aria-label="กดใจ" title="กดใจ">'+I.heart+'</button><span class="actbar__sep" aria-hidden="true"></span>'+shareHTML()+'</div>'+linkBtn+'</div>'+notice+
+  '<div class="actions">'+sdgRow(n,"csdg csdg--a")+'<div class="actbar"><button class="btn actbar__like'+(liked[n.id]?' liked':'')+'" id="likeb" type="button" aria-pressed="'+!!liked[n.id]+'" aria-label="กดใจ" title="กดใจ">'+I.heart+'</button><span class="actbar__sep" aria-hidden="true"></span>'+shareHTML()+'</div></div>'+
   '</article></div>'+boardHTML(n,keep)+'</div></section>'
 }
 /* แชร์ข่าว: Facebook / Instagram / LINE (ลิงก์แชร์ทางการของแต่ละแพลตฟอร์ม)

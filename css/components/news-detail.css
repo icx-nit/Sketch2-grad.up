@@ -377,3 +377,7 @@ html[data-theme="dark"] .facts h2,html[data-theme="dark"] .dp__main .article .fa
   .hv .st{stroke-dashoffset:0}.hv .lf,.hv .fl{opacity:1;transform:none}
   .ht__card::after{display:none}.ht__list li{opacity:1;transform:none}
 }
+
+/* ลิงก์ภาพประกาศต้นฉบับ (เฉพาะข่าวที่มีลิงก์จริง): คลุมภาพทั้งใบ ไม่เพิ่มองค์ประกอบที่มองเห็น */
+.dp__main .article .hero .hero__src{position:absolute;inset:0;display:block;border-radius:inherit;overflow:hidden}
+.dp__main .article .hero .hero__src:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
