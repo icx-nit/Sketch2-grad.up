@@ -1,0 +1,714 @@
+/* ==========================================================================
+   stats-dashboard.css: ส่วนเสริมของระบบสถิติ ซ้อนทับ stats.css เดิม
+   คงโทนม่วง-ทอง การ์ดมุมโค้ง และ Typography เดิมทั้งหมด
+   ========================================================================== */
+
+.stats-panels > .stats-panel--wide { grid-column: auto; }
+
+.stats-actions { display: flex; justify-content: center; margin-top: clamp(1.25rem, 2.5vw, 1.75rem); }
+.stats-actions .btn { min-width: 12rem; }
+
+.stats-empty { margin: 0; padding: 1.5rem 1rem; text-align: center; color: var(--color-text-secondary, #665670); font-size: 1rem; list-style: none; }
+
+.stats-donut__track { fill: none; stroke: #EFE6F5; stroke-width: 12; }
+.stats-donut__seg--completed { fill: none; stroke-width: 12; stroke-linecap: round; }
+.stats-status__item--total .stats-status__dot { background: #D3BFE0; }
+
+/* แถบเปรียบเทียบรายคณะ / รายสาขา */
+.stats-rank { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.stats-rank__head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.25rem; font-weight: 600; color: var(--color-text, #261A2E); }
+.stats-rank__rate { font-size: 0.875rem; font-weight: 600; color: var(--color-primary, #3B0A6B); white-space: nowrap; }
+.stats-rank__bar { position: relative; height: 1.25rem; margin-top: 0.25rem; border-radius: 999px; background: rgba(59, 10, 107,.07); overflow: hidden; }
+.stats-rank__bar span { position: absolute; inset: 0 auto 0 0; border-radius: 999px; transition: width .6s ease; }
+.stats-rank__bar--sub span { background: linear-gradient(90deg, #3B0A6B, #8F3FC0); }
+.stats-rank__bar--done span { background: linear-gradient(90deg, #FBBF24, #ecc96c); }
+.stats-rank__bar em { position: absolute; right: .7rem; top: 50%; transform: translateY(-50%); font-style: normal; font-size: .75rem; font-weight: 600; color: #3D1656; font-variant-numeric: tabular-nums; }
+
+/* หน้าสถิติทั้งหมด */
+.stats-page-head { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.25rem; }
+.stats-back { align-self: flex-start; font-size: 0.875rem; font-weight: 600; color: var(--color-primary, #3B0A6B); text-decoration: none; border-bottom: 2px solid var(--color-accent, #FBBF24); }
+
+.stats-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 1rem; align-items: end; margin-bottom: 1rem; padding: 1rem 1.25rem; border-radius: 20px; background: var(--color-surface, #fff); border: 1px solid rgba(59, 10, 107,.08); box-shadow: 0 10px 26px rgba(59, 10, 107,.07); }
+.stats-filters label { display: grid; gap: 0.25rem; font-size: 0.875rem; font-weight: 600; color: var(--color-text-secondary, #665670); }
+.stats-filters select { height: 2.75rem; padding: 0 2.25rem 0 1rem; border-radius: 12px; border: 1px solid rgba(59, 10, 107,.2); background: #fff; color: var(--color-text, #261A2E); font: inherit; min-width: 0; }
+.stats-filters select:focus-visible { outline: 3px solid rgba(251, 191, 36,.55); outline-offset: 2px; }
+.stats-filters select:disabled { opacity: .6; }
+.stats-reset { height: 2.75rem; padding: 0 1rem; border-radius: 999px; border: 1.5px solid var(--color-primary, #3B0A6B); background: transparent; color: var(--color-primary, #3B0A6B); font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.stats-reset:hover, .stats-reset:focus-visible { background: var(--color-primary, #3B0A6B); color: #fff; outline: none; }
+
+.stats-table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid #EFE6F5; }
+.stats-table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 0.875rem; }
+.stats-table th, .stats-table td { padding: 0.75rem 1rem; text-align: right; border-bottom: 1px solid #F2EBF7; font-variant-numeric: tabular-nums; }
+.stats-table th:first-child, .stats-table td:first-child { text-align: left; }
+.stats-table thead th { background: #f7f4fc; font-size: 0.875rem; font-weight: 600; color: var(--color-primary-ink, #3D1656); }
+.stats-table tbody th { font-weight: 600; }
+.stats-table tbody td.stats-empty { text-align: center; }
+
+@media (max-width: 860px) {
+  .stats-filters { grid-template-columns: 1fr 1fr; }
+  .stats-filters .stats-reset { grid-column: 1 / -1; justify-self: start; }
+}
+@media (max-width: 520px) {
+  .stats-filters { grid-template-columns: 1fr; }
+}
+
+[data-theme="dark"] .stats-filters { background: #261630; border-color: rgba(255,255,255,.07); }
+[data-theme="dark"] .stats-filters select { background: #2F1B3B; color: #F4E8FB; border-color: rgba(255,255,255,.14); }
+[data-theme="dark"] .stats-rank__head { color: #F4E8FB; }
+[data-theme="dark"] .stats-rank__bar { background: rgba(255,255,255,.08); }
+[data-theme="dark"] .stats-table-wrap { border-color: rgba(255,255,255,.08); }
+[data-theme="dark"] .stats-table th, [data-theme="dark"] .stats-table td { border-color: rgba(255,255,255,.07); }
+[data-theme="dark"] .stats-table thead th { background: #2F1B3B; color: #F4E8FB; }
+[data-theme="dark"] .stats-donut__track { stroke: #392446; }
+
+/* ---- จัดระยะการวางองค์ประกอบ: การ์ดคู่กันไม่ยืดให้ความสูงเท่ากัน ---- */
+.stats-panels { align-items: stretch; }
+.stats-panels > .stats-panel--wide .stats-rank { gap: 1rem; margin-bottom: 1.25rem; }
+.stats-panels > .stats-panel--wide .stats-table-wrap { margin-top: .25rem; }
+.stats-panels > .stats-panel--wide .stats-table th,
+.stats-panels > .stats-panel--wide .stats-table td { padding: 0.5rem 0.75rem; }
+.stats-panels > .stats-panel--wide .stats-table th:first-child,
+.stats-panels > .stats-panel--wide .stats-table td:first-child { white-space: nowrap; }
+.stats-panel > .stats-panel__note { margin-top: 1rem; }
+
+/* ---- กล่องแยกตามคณะ: สูงเท่ากับกล่องกราฟรายเดือน และเลื่อนดูข้อมูลภายในได้ ---- */
+.stats-panels > .stats-panel--wide {
+  contain: size;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.stats-scroll {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+  margin-top: .5rem;
+  overscroll-behavior: contain;
+}
+.stats-scroll .stats-table thead th { position: sticky; top: 0; z-index: 1; }
+@media (max-width: 1024px) {
+  .stats-panels > .stats-panel--wide { contain: none; overflow: visible; }
+  .stats-scroll { overflow: visible; flex: none; }
+}
+
+/* ---- กล่องแยกตามคณะ: แสดงแถบกราฟและตาราง แต่ละส่วนเลื่อนดูภายในของตัวเอง ---- */
+.stats-split { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 1rem; }
+.stats-scroll--bars, .stats-scroll--table { flex: 1 1 0; min-height: 0; overflow-y: auto; margin-top: 0; }
+.stats-scroll--table .stats-table-wrap { border: 0; border-radius: 0; }
+@media (max-width: 1024px) {
+  .stats-split { flex: none; }
+  .stats-scroll--bars, .stats-scroll--table { flex: none; overflow: visible; }
+}
+
+/* ==========================================================================
+   โหมดมืด: ใช้ชุดสีตาม DESING.MD (Background #050505, Surface #1B1025,
+   Secondary #2F2038, Border #3E3047, Primary #B064DF, Gold #FBBF24,
+   Text #FAF9F6, Secondary Text #BFAEC9) ให้การ์ดและกล่องเด่นกว่าพื้นหลัง
+   ========================================================================== */
+[data-theme="dark"] .stats-section .stats-section__title {
+  color: #FAF9F6;
+  background: #1B1025;
+  border: 1px solid #3E3047;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .35);
+}
+[data-theme="dark"] .stats-section .stats-section__rule {
+  background: linear-gradient(90deg, #FBBF24, rgba(251, 191, 36, 0));
+}
+
+/* การ์ดสรุป: พื้นม่วงลึกไล่เฉด ตัวอักษรสว่าง */
+[data-theme="dark"] .stats-section .stats-card {
+  background: linear-gradient(115deg, #4F1D6E 0%, #782FA6 100%);
+  border: 1px solid rgba(176, 100, 223, .55);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .03) inset;
+}
+[data-theme="dark"] .stats-section .stats-card__icon {
+  border: 2px solid rgba(251, 191, 36, .6);
+  background: rgba(255, 255, 255, .06);
+  color: #FBBF24;
+}
+[data-theme="dark"] .stats-section .stats-card__content h3,
+[data-theme="dark"] .stats-section .stats-card__value span {
+  color: #EFE1F7;
+}
+[data-theme="dark"] .stats-section .stats-card__value strong {
+  color: #FFFFFF;
+}
+[data-theme="dark"] .stats-section .stats-card__trend {
+  color: #EFE1F7;
+}
+[data-theme="dark"] .stats-section .stats-card__trend svg {
+  fill: #FBBF24;
+}
+[data-theme="dark"] .stats-section .stats-card__trend strong,
+[data-theme="dark"] .stats-section .stats-card__trend--badge strong {
+  color: #FBBF24;
+}
+[data-theme="dark"] .stats-section .stats-card__trend--badge {
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(251, 191, 36, .45);
+  color: #FAF9F6;
+}
+
+/* กล่องกราฟและตาราง */
+[data-theme="dark"] .stats-section .stats-panel {
+  background: #1B1025;
+  border: 1px solid #3E3047;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .4);
+  color: #FAF9F6;
+}
+[data-theme="dark"] .stats-section .stats-panel__head { border-bottom-color: #3E3047; }
+[data-theme="dark"] .stats-section .stats-panel__head h3 { color: #FAF9F6; }
+[data-theme="dark"] .stats-section .stats-panel__subtitle,
+[data-theme="dark"] .stats-section .stats-panel__note,
+[data-theme="dark"] .stats-section .stats-legend { color: #BFAEC9; }
+[data-theme="dark"] .stats-section .stats-panel__note { border-top-color: #3E3047; }
+[data-theme="dark"] .stats-section .stats-panel__badge {
+  background: #2F2038;
+  border: 1px solid #3E3047;
+  color: #FBBF24;
+}
+[data-theme="dark"] .stats-section .stats-legend__dot { background: #B064DF; }
+[data-theme="dark"] .stats-section .stats-legend__line { background: #FBBF24; }
+
+/* กราฟรายเดือน */
+[data-theme="dark"] .stats-section .stats-chart__grid line { stroke: #3E3047; }
+[data-theme="dark"] .stats-section .stats-chart__axis text { fill: #BFAEC9; }
+[data-theme="dark"] .stats-section .stats-chart__bars rect { fill: #463054; }
+[data-theme="dark"] .stats-section .stats-chart__bars rect.stats-chart__bar--latest { fill: #B064DF; }
+[data-theme="dark"] .stats-section .stats-chart__trend-line { stroke: #FBBF24; }
+[data-theme="dark"] .stats-section .stats-chart__points circle { fill: #1B1025; stroke: #FBBF24; }
+[data-theme="dark"] .stats-section .stats-chart__points circle.stats-chart__point--latest { fill: #FBBF24; }
+[data-theme="dark"] .stats-section .stats-chart__latest { background: #B064DF; color: #FFFFFF; }
+
+/* วงกลมความสำเร็จ */
+[data-theme="dark"] .stats-section .stats-donut__track,
+[data-theme="dark"] .stats-section .stats-donut__ring circle.stats-donut__track { stroke: #2F2038; }
+[data-theme="dark"] .stats-section .stats-donut__seg--completed { stroke: #B064DF; }
+[data-theme="dark"] .stats-section .stats-donut__seg--review { stroke: #C9A24A; }
+[data-theme="dark"] .stats-section .stats-donut__center strong { color: #FAF9F6; }
+[data-theme="dark"] .stats-section .stats-donut__total,
+[data-theme="dark"] .stats-section .stats-donut__caption { color: #BFAEC9; }
+
+/* รายการสถานะ */
+[data-theme="dark"] .stats-section .stats-status__item {
+  background: #2F2038;
+  border-color: #3E3047;
+  color: #FAF9F6;
+}
+[data-theme="dark"] .stats-section .stats-status__value small { color: #BFAEC9; }
+[data-theme="dark"] .stats-section .stats-status__item--completed .stats-status__dot { background: #B064DF; }
+[data-theme="dark"] .stats-section .stats-status__item--review .stats-status__dot { background: #FBBF24; }
+[data-theme="dark"] .stats-section .stats-status__item--total .stats-status__dot { background: #BFAEC9; }
+
+/* แถบเปรียบเทียบรายคณะ */
+[data-theme="dark"] .stats-section .stats-rank__head { color: #FAF9F6; }
+[data-theme="dark"] .stats-section .stats-rank__rate { color: #FBBF24; }
+[data-theme="dark"] .stats-section .stats-rank__bar { background: #2F2038; }
+[data-theme="dark"] .stats-section .stats-rank__bar--sub span { background: linear-gradient(90deg, #8F3FC0, #B064DF); }
+[data-theme="dark"] .stats-section .stats-rank__bar--done span { background: linear-gradient(90deg, #B08F3A, #FBBF24); }
+[data-theme="dark"] .stats-section .stats-rank__bar em { color: #FAF9F6; text-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
+
+/* ตารางสรุป */
+[data-theme="dark"] .stats-section .stats-table-wrap,
+[data-theme="dark"] .stats-section .stats-table { border-color: #3E3047; }
+[data-theme="dark"] .stats-section .stats-table thead th { background: #2F2038; color: #FBBF24; }
+[data-theme="dark"] .stats-section .stats-table th,
+[data-theme="dark"] .stats-section .stats-table td { color: #FAF9F6; border-bottom-color: #3E3047; }
+
+/* ตัวกรองและปุ่ม */
+[data-theme="dark"] .stats-section .stats-filters { background: #1B1025; border-color: #3E3047; box-shadow: 0 10px 26px rgba(0, 0, 0, .35); }
+[data-theme="dark"] .stats-section .stats-filters label { color: #BFAEC9; }
+[data-theme="dark"] .stats-section .stats-filters select { background: #2F2038; color: #FAF9F6; border-color: #3E3047; }
+[data-theme="dark"] .stats-section .stats-reset { border-color: #B064DF; color: #E3C2F7; }
+[data-theme="dark"] .stats-section .stats-reset:hover,
+[data-theme="dark"] .stats-section .stats-reset:focus-visible { background: #B064DF; color: #FFFFFF; }
+[data-theme="dark"] .stats-section .stats-back { color: #E3C2F7; border-bottom-color: #FBBF24; }
+[data-theme="dark"] .stats-section .stats-empty { color: #BFAEC9; }
+
+
+/* ---- โหมดมืด: กล่องใช้ Secondary Surface (#2F2038) พร้อมกรอบ Border (#3E3047) เพื่อแยกจากพื้นหลัง ---- */
+[data-theme="dark"] .stats-section .stats-panel {
+  background: #2F2038;
+  border: 1px solid #3E3047;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .5);
+}
+[data-theme="dark"] .stats-section .stats-panel::before { background: #B064DF; }
+[data-theme="dark"] .stats-section .stats-panel__badge,
+[data-theme="dark"] .stats-section .stats-status__item,
+[data-theme="dark"] .stats-section .stats-filters select { background: #1B1025; border-color: #3E3047; }
+[data-theme="dark"] .stats-section .stats-filters { background: #2F2038; border-color: #3E3047; }
+
+/* ---- หน้าแรก: กราฟรายเดือน แยกตามคณะ และสัดส่วนความสำเร็จ อยู่บรรทัดเดียวกัน ---- */
+.stats-section[data-stats-home] .stats-panels {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+.stats-section[data-stats-home] .stats-panels > .stats-panel--wide {
+  grid-column: auto;
+}
+@media (max-width: 1100px) {
+  .stats-section[data-stats-home] .stats-panels {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- ตัวกรองสถิติ: ระยะซ้าย-ขวาและลูกศรสมมาตร ตัวอักษรกับลูกศรกึ่งกลางแนวตั้ง ---- */
+.stats-filters select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  padding: 0 40px 0 16px;
+  line-height: normal;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='5 8 14 8'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%234D238D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 12px 8px;
+}
+[data-theme="dark"] .stats-section .stats-filters select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='5 8 14 8'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23D5C2F7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   อนิเมชั่นเข้าหน้า "สถิติการยื่นคำร้อง บศ.1 ทั้งหมด"
+   ค่อยๆ ลอยขึ้นตามลำดับ (หัวข้อ > ตัวกรอง > การ์ดสรุป > กราฟ/ตาราง)
+   ใช้ backwards เพื่อไม่ทับ hover ของการ์ดหลังอนิเมชั่นจบ
+   ========================================================================== */
+@keyframes stats-pg-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.stats-page .stats-back,
+.stats-page .stats-section__title,
+.stats-page .stats-filters,
+.stats-page .stats-summary > .stats-card,
+.stats-page .stats-panels > .stats-panel,
+.stats-page .stats-table-wrap {
+  animation: stats-pg-in 0.6s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
+}
+
+.stats-page .stats-back { animation-delay: 0.02s; }
+.stats-page .stats-section__title { animation-delay: 0.08s; }
+.stats-page .stats-filters { animation-delay: 0.16s; }
+.stats-page .stats-summary > .stats-card:nth-child(1) { animation-delay: 0.24s; }
+.stats-page .stats-summary > .stats-card:nth-child(2) { animation-delay: 0.32s; }
+.stats-page .stats-summary > .stats-card:nth-child(3) { animation-delay: 0.4s; }
+.stats-page .stats-panels > .stats-panel:nth-child(1) { animation-delay: 0.5s; }
+.stats-page .stats-panels > .stats-panel:nth-child(2) { animation-delay: 0.6s; }
+.stats-page .stats-table-wrap { animation-delay: 0.7s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stats-page .stats-back,
+  .stats-page .stats-section__title,
+  .stats-page .stats-filters,
+  .stats-page .stats-summary > .stats-card,
+  .stats-page .stats-panels > .stats-panel,
+  .stats-page .stats-table-wrap {
+    animation: none;
+  }
+}
+
+/* ตัวกรองเดือน: แสดง 4 ช่องในแถวเดียวบนจอกว้าง และไฮไลต์แท่งเดือนที่เลือก */
+@media (min-width: 1024px) {
+  .stats-filters { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; }
+}
+.stats-chart__bars rect.is-selected { stroke: #FBBF24; stroke-width: 2.5; }
+
+/* ==========================================================================
+   ออกแบบใหม่: การ์ดสถิติ 3 ใบ (กราฟรายเดือน / แยกตามคณะ / สัดส่วนสำเร็จ)
+   เปลี่ยนเฉพาะหน้าตา ข้อมูลและตัวเลขเดิมทั้งหมด
+   ========================================================================== */
+html[data-theme] .stats-section .stats-panel {
+  background:
+    radial-gradient(120% 60% at 0% 0%, rgba(184, 107, 232, 0.13), transparent 60%),
+    radial-gradient(90% 50% at 100% 100%, rgba(251, 191, 36, 0.12), transparent 65%),
+    linear-gradient(180deg, #FFFFFF 0%, #FBF8FF 100%);
+}
+html[data-theme="dark"] .stats-section .stats-panel {
+  background:
+    radial-gradient(120% 60% at 0% 0%, rgba(176, 100, 223, 0.22), transparent 60%),
+    radial-gradient(90% 50% at 100% 100%, rgba(251, 191, 36, 0.08), transparent 65%),
+    linear-gradient(180deg, #352240 0%, #2C1B36 100%);
+}
+
+/* หัวการ์ด */
+html[data-theme] .stats-section .stats-panel__head h3 {
+  background: linear-gradient(100deg, #3B095A, #3B0A6B 70%, #9747C8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  font-weight: 600;
+}
+html[data-theme="dark"] .stats-section .stats-panel__head h3 {
+  background: linear-gradient(100deg, #FFFFFF, #F0D9FF 70%, #FBBF24);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+html[data-theme] .stats-section .stats-panel__subtitle {
+  display: inline-block;
+  margin-top: 0.25rem;
+  padding: 0.15rem 0.75rem;
+  color: #753A9A;
+  background: rgba(184, 107, 232, 0.12);
+  border-radius: 999px;
+  font-weight: 600;
+}
+html[data-theme="dark"] .stats-section .stats-panel__subtitle {
+  color: #EBD4FA;
+  background: rgba(219, 160, 255, 0.16);
+}
+html[data-theme] .stats-section .stats-legend li {
+  padding: 0.25rem 0.75rem;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(184, 107, 232, 0.22);
+  border-radius: 999px;
+  font-weight: 600;
+}
+html[data-theme="dark"] .stats-section .stats-legend li {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(219, 160, 255, 0.3);
+}
+html[data-theme] .stats-section .stats-panel__badge {
+  color: #3B0A6B;
+  background: linear-gradient(135deg, #FFFFFF, #F7EAFF);
+  border: 1.5px solid #FBBF24;
+  box-shadow: 0 6px 14px -8px rgba(251, 191, 36, 0.9);
+  font-weight: 600;
+}
+html[data-theme="dark"] .stats-section .stats-panel__badge {
+  color: #FBBF24;
+  background: rgba(251, 191, 36, 0.1);
+}
+html[data-theme] .stats-section .stats-panel__note {
+  padding: 0.5rem 0.75rem;
+  background: rgba(184, 107, 232, 0.08);
+  border-radius: 0.75rem;
+}
+html[data-theme="dark"] .stats-section .stats-panel__note {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ---- กราฟรายเดือน ---- */
+html[data-theme] .stats-section .stats-chart__grid line {
+  stroke: rgba(148, 80, 190, 0.22);
+  stroke-dasharray: 3 6;
+}
+html[data-theme] .stats-section .stats-chart__bars rect {
+  fill: url(#sdBar);
+}
+html[data-theme] .stats-section .stats-chart__bars rect.stats-chart__bar--latest {
+  fill: url(#sdBarPeak);
+  filter: drop-shadow(0 8px 12px rgba(59, 10, 107, 0.45));
+}
+html[data-theme="dark"] .stats-section .stats-chart__bars rect { opacity: 0.85; }
+html[data-theme="dark"] .stats-section .stats-chart__bars rect.stats-chart__bar--latest { opacity: 1; }
+html[data-theme] .stats-section .stats-chart__trend-line {
+  stroke: #FBBF24;
+  stroke-width: 3.5;
+  filter: drop-shadow(0 4px 6px rgba(251, 191, 36, 0.55));
+}
+html[data-theme] .stats-section .stats-chart__points circle {
+  fill: #FFFFFF;
+  stroke: #FBBF24;
+  stroke-width: 3;
+  filter: drop-shadow(0 2px 4px rgba(251, 191, 36, 0.5));
+}
+html[data-theme] .stats-section .stats-chart__points circle.stats-chart__point--latest {
+  fill: #FFE6A8;
+  stroke: #FFFFFF;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.95));
+}
+html[data-theme] .stats-section .stats-chart__latest {
+  padding: 0.25rem 0.75rem;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #9747C8, #581780);
+  border: 1.5px solid #FBBF24;
+  border-radius: 999px;
+  box-shadow: 0 8px 16px -6px rgba(88, 23, 128, 0.7);
+  font-weight: 600;
+}
+
+/* ---- แยกตามคณะ ---- */
+html[data-theme] .stats-section .stats-rank { gap: 0.75rem; }
+html[data-theme] .stats-section .stats-rank__item {
+  padding: 0.75rem 1rem 0.75rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(247, 234, 255, 0.7));
+  border: 1px solid rgba(184, 107, 232, 0.22);
+  border-radius: 1rem;
+  box-shadow: 0 8px 16px -12px rgba(76, 22, 110, 0.5);
+  transition: transform 200ms var(--ease), box-shadow 200ms var(--ease);
+}
+html[data-theme] .stats-section .stats-rank__item:hover {
+  transform: translateX(3px);
+  box-shadow: 0 12px 20px -12px rgba(76, 22, 110, 0.6);
+}
+html[data-theme="dark"] .stats-section .stats-rank__item {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(176, 100, 223, 0.12));
+  border-color: rgba(219, 160, 255, 0.25);
+  box-shadow: none;
+}
+html[data-theme] .stats-section .stats-rank__head { align-items: center; margin-bottom: 0.15rem; }
+html[data-theme] .stats-section .stats-rank__rate {
+  padding: 0.1rem 0.5rem;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #9747C8, #3B0A6B);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  box-shadow: 0 4px 8px -4px rgba(59, 10, 107, 0.7);
+}
+html[data-theme="dark"] .stats-section .stats-rank__rate {
+  color: #3E0F5C;
+  background: linear-gradient(135deg, #F3D27A, #FBBF24);
+}
+html[data-theme] .stats-section .stats-rank__bar {
+  height: 1.3rem;
+  background: rgba(59, 10, 107, 0.09);
+  box-shadow: inset 0 1px 2px rgba(76, 22, 110, 0.15);
+}
+html[data-theme] .stats-section .stats-rank__bar--sub span {
+  background: linear-gradient(90deg, #581780, #9747C8 70%, #B86BE8);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+html[data-theme] .stats-section .stats-rank__bar--done span {
+  background: linear-gradient(90deg, #C99A2E, #E9C25C 70%, #F6D88C);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+html[data-theme] .stats-section .stats-rank__bar em {
+  right: 0.3rem;
+  padding: 0.02rem 0.5rem;
+  color: #3D1656;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 999px;
+  text-shadow: none;
+}
+html[data-theme="dark"] .stats-section .stats-rank__bar { background: rgba(0, 0, 0, 0.28); }
+html[data-theme="dark"] .stats-section .stats-rank__bar em { color: #3D1656; text-shadow: none; }
+.stats-scroll--bars { scrollbar-width: thin; scrollbar-color: #B86BE8 transparent; }
+
+/* ---- สัดส่วนสำเร็จ ---- */
+html[data-theme] .stats-section .stats-donut {
+  filter: drop-shadow(0 14px 20px rgba(59, 10, 107, 0.32));
+}
+html[data-theme] .stats-section .stats-donut::before {
+  content: "";
+  position: absolute;
+  inset: -0.55rem;
+  border: 1.5px dashed rgba(184, 107, 232, 0.5);
+  border-radius: 50%;
+  animation: sd-donut-spin 40s linear infinite;
+}
+@keyframes sd-donut-spin { to { transform: rotate(360deg); } }
+html[data-theme] .stats-section .stats-donut__seg--completed { stroke: #8B2FC4; }
+html[data-theme] .stats-section .stats-donut__seg--review { stroke: #E9B63E; }
+html[data-theme="dark"] .stats-section .stats-donut__seg--completed { stroke: #C37BF0; }
+html[data-theme] .stats-section .stats-donut__center {
+  background: radial-gradient(circle at 30% 25%, #FFFFFF, #F8ECFF);
+  border: 2px solid rgba(184, 107, 232, 0.35);
+  box-shadow: inset 0 -6px 12px -8px rgba(59, 10, 107, 0.4), 0 4px 14px -6px rgba(59, 10, 107, 0.45);
+}
+html[data-theme="dark"] .stats-section .stats-donut__center {
+  background: radial-gradient(circle at 30% 25%, #482D58, #342040);
+  border-color: rgba(219, 160, 255, 0.45);
+}
+html[data-theme] .stats-section .stats-donut__center strong {
+  background: linear-gradient(135deg, #3B0A6B, #B86BE8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  font-weight: 600;
+}
+html[data-theme="dark"] .stats-section .stats-donut__center strong {
+  background: linear-gradient(135deg, #FFFFFF, #E5C4FA);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+html[data-theme] .stats-section .stats-status__item {
+  position: relative;
+  overflow: hidden;
+  padding-left: 1rem;
+  background: linear-gradient(135deg, #FFFFFF, #F9EFFF);
+  border: 1px solid rgba(184, 107, 232, 0.25);
+  border-radius: 1rem;
+  box-shadow: 0 8px 16px -12px rgba(76, 22, 110, 0.55);
+}
+html[data-theme] .stats-section .stats-status__item::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(180deg, #9747C8, #3B0A6B);
+}
+html[data-theme] .stats-section .stats-status__item--review::before {
+  background: linear-gradient(180deg, #F3D27A, #FBBF24);
+}
+html[data-theme="dark"] .stats-section .stats-status__item {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(176, 100, 223, 0.14));
+  border-color: rgba(219, 160, 255, 0.28);
+  box-shadow: none;
+}
+html[data-theme] .stats-section .stats-status__value strong { font-size: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .stats-section .stats-donut::before { animation: none; }
+  html[data-theme] .stats-section .stats-rank__item:hover { transform: none; }
+}
+
+/* ลดความสว่างของการ์ดสถิติในโหมดสว่าง: ใช้พื้นลาเวนเดอร์อ่อนแทนสีขาวล้วน */
+html[data-theme="light"] .stats-section .stats-panel {
+  background:
+    radial-gradient(120% 60% at 0% 0%, rgba(184, 107, 232, 0.2), transparent 62%),
+    radial-gradient(90% 50% at 100% 100%, rgba(251, 191, 36, 0.14), transparent 65%),
+    linear-gradient(180deg, #F3E6FB 0%, #ECDCF6 100%);
+  border-color: rgba(148, 80, 190, 0.38);
+}
+html[data-theme="light"] .stats-section .stats-legend li {
+  background: rgba(255, 255, 255, 0.5);
+  border-color: rgba(148, 80, 190, 0.3);
+}
+html[data-theme="light"] .stats-section .stats-panel__subtitle {
+  background: rgba(148, 80, 190, 0.16);
+}
+html[data-theme="light"] .stats-section .stats-panel__badge {
+  background: linear-gradient(135deg, #F6F0FF, #ECD8F8);
+}
+html[data-theme="light"] .stats-section .stats-panel__note {
+  background: rgba(148, 80, 190, 0.12);
+}
+html[data-theme="light"] .stats-section .stats-rank__item,
+html[data-theme="light"] .stats-section .stats-status__item {
+  background: linear-gradient(135deg, #F7F2FD, #F1E3FA);
+  border-color: rgba(148, 80, 190, 0.3);
+}
+html[data-theme="light"] .stats-section .stats-rank__bar {
+  background: rgba(59, 10, 107, 0.14);
+}
+html[data-theme="light"] .stats-section .stats-rank__bar em {
+  background: rgba(255, 255, 255, 0.82);
+}
+html[data-theme="light"] .stats-section .stats-donut__center {
+  background: radial-gradient(circle at 30% 25%, #F7F1FE, #EEDEF8);
+}
+html[data-theme="light"] .stats-section .stats-chart__grid line {
+  stroke: rgba(118, 50, 160, 0.3);
+}
+html[data-theme="light"] .stats-section .stats-chart__points circle {
+  fill: #F8ECFF;
+}
+
+/* ตารางสถิติแยกตามคณะ: ดีไซน์ใหม่ (ข้อมูลเดิม) */
+html[data-theme] .stats-section .stats-table { border-collapse: separate; border-spacing: 0 6px; background: transparent; border: 0; }
+html[data-theme] .stats-section .stats-table-wrap { background: transparent; border: 0; }
+html[data-theme] .stats-section .stats-table thead th {
+  background: linear-gradient(135deg, #7D2BB0, #983FD0); color: #fff; font-size: 0.875rem; font-weight: 600;
+  border: 0; padding: 0.75rem 1rem; letter-spacing: .01em;
+}
+html[data-theme] .stats-section .stats-table thead th:first-child { border-radius: 12px 0 0 12px; }
+html[data-theme] .stats-section .stats-table thead th:last-child { border-radius: 0 12px 12px 0; }
+html[data-theme] .stats-section .stats-table tbody th,
+html[data-theme] .stats-section .stats-table tbody td {
+  background: rgba(255,255,255,.72); border: 0; padding: 0.75rem 1rem; transition: background .2s;
+}
+html[data-theme] .stats-section .stats-table tbody th { border-radius: 12px 0 0 12px; font-weight: 600; color: #3D1656; box-shadow: inset 3px 0 0 #C9A64D; }
+html[data-theme] .stats-section .stats-table tbody td:last-child { border-radius: 0 12px 12px 0; }
+html[data-theme] .stats-section .stats-table tbody tr:hover th,
+html[data-theme] .stats-section .stats-table tbody tr:hover td { background: #fff; }
+html[data-theme] .stats-section .stats-table tbody td { color: #4D2A63; }
+.stats-rate-cell { min-width: 9rem; }
+.stats-rate-cell__num {
+  display: inline-block; font-weight: 600; color: #6F1FA0; margin-bottom: 0.25rem;
+}
+.stats-rate-cell::after {
+  content: ""; display: block; height: 6px; margin-left: auto; width: 100%; max-width: 8rem; border-radius: 99px;
+  background: linear-gradient(90deg, #C9A64D 0 var(--rate,0%), rgba(118, 50, 160, .14) var(--rate,0%) 100%);
+}
+html[data-theme="dark"] .stats-section .stats-table thead th { background: linear-gradient(135deg, #581780, #7D2BB0); color: #FBBF24; }
+html[data-theme="dark"] .stats-section .stats-table tbody th,
+html[data-theme="dark"] .stats-section .stats-table tbody td { background: rgba(255,255,255,.06); color: #FAF9F6; }
+html[data-theme="dark"] .stats-section .stats-table tbody th { box-shadow: inset 3px 0 0 #FBBF24; }
+html[data-theme="dark"] .stats-section .stats-table tbody tr:hover th,
+html[data-theme="dark"] .stats-section .stats-table tbody tr:hover td { background: rgba(255,255,255,.11); }
+html[data-theme="dark"] .stats-rate-cell__num { color: #FBBF24; }
+html[data-theme="dark"] .stats-rate-cell::after { background: linear-gradient(90deg, #FBBF24 0 var(--rate,0%), rgba(255,255,255,.14) var(--rate,0%) 100%); }
+html[data-theme] .stats-section .stats-table { min-width: 0; font-size: 0.875rem; }
+html[data-theme] .stats-section .stats-table thead th { padding: 0.5rem 0.5rem; font-size: 0.75rem; line-height: 1.25; }
+html[data-theme] .stats-section .stats-table tbody th,
+html[data-theme] .stats-section .stats-table tbody td { padding: 0.75rem 0.5rem; }
+html[data-theme] .stats-section .stats-table thead th:first-child,
+html[data-theme] .stats-section .stats-table tbody th { padding-left: 0.75rem; }
+.stats-rate-cell { min-width: 0; }
+.stats-rate-cell::after { max-width: 100%; }
+.stats-th-w { display: inline-block; white-space: nowrap; }
+@media (max-width: 767px) {
+  html[data-theme] .stats-section .stats-table { font-size: 0.75rem; }
+  html[data-theme] .stats-section .stats-table thead th { font-size: 0.75rem; line-height: 1.3; padding: 0.5rem 0.25rem; text-align: center; vertical-align: middle; }
+  html[data-theme] .stats-section .stats-table thead th:first-child { text-align: left; padding-left: 0.75rem; }
+  html[data-theme] .stats-section .stats-table thead th .stats-th-w { display: block; }
+  html[data-theme] .stats-section .stats-table tbody th { font-size: 0.75rem; padding-left: 0.75rem; padding-right: 0.25rem; }
+  html[data-theme] .stats-section .stats-table tbody td { padding: 0.75rem 0.25rem; text-align: center; }
+  html[data-theme] .stats-section .stats-table tbody td.stats-rate-cell { padding-right: 0.5rem; }
+}
+@media (max-width: 767px) {
+  html[data-theme] .stats-section .stats-table thead th,
+  html[data-theme] .stats-section .stats-table thead th:first-child { text-align: center; padding-left: 0.25rem; padding-right: 0.25rem; }
+}
+/* จัดหัวตารางและตัวเลขให้อยู่กึ่งกลางทุกขนาดจอ */
+html[data-theme] .stats-section .stats-table thead th,
+html[data-theme] .stats-section .stats-table thead th:first-child { text-align: center; }
+html[data-theme] .stats-section .stats-table tbody td { text-align: center; }
+html[data-theme] .stats-section .stats-table tbody td.stats-empty { text-align: center; }
+
+/* ตารางสถิติบนมือถือ: เปลี่ยนเป็นการ์ดต่อแถว (DESIGN.md §5.4 — ข้อความอย่างน้อย 14px ไม่ต้องเลื่อนแนวนอน) */
+@media (max-width: 767px) {
+  html[data-theme] .stats-section .stats-table,
+  html[data-theme] .stats-section .stats-table tbody { display: block; border-spacing: 0; }
+  html[data-theme] .stats-section .stats-table thead {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  html[data-theme] .stats-section .stats-table tbody tr {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem .5rem;
+    margin: 0 0 .5rem; padding: .75rem .75rem 0.75rem; border-radius: 12px;
+    background: rgba(255,255,255,.72); box-shadow: inset 3px 0 0 #FBBF24;
+  }
+  html[data-theme] .stats-section .stats-table tbody th,
+  html[data-theme] .stats-section .stats-table tbody td {
+    display: block; background: transparent; box-shadow: none; border-radius: 0; padding: 0; min-width: 0;
+  }
+  html[data-theme] .stats-section .stats-table tbody th {
+    grid-column: 1 / -1; font-size: 1rem; line-height: 1.5; padding: 0 0 0.25rem; text-align: left; white-space: normal;
+  }
+  html[data-theme] .stats-section .stats-table tbody td {
+    font-size: .875rem; line-height: 1.5; text-align: left; font-weight: 600;
+  }
+  html[data-theme] .stats-section .stats-table tbody td::before {
+    content: attr(data-label); display: block; font-size: .75rem; font-weight: 400; line-height: 1.4; color: var(--color-text-secondary);
+  }
+  html[data-theme] .stats-section .stats-table tbody td.stats-rate-cell { padding: 0; }
+  html[data-theme] .stats-section .stats-table tbody td.stats-rate-cell::after { margin-left: 0; max-width: 100%; margin-top: 0.25rem; }
+  html[data-theme] .stats-section .stats-table tbody td.stats-empty { text-align: center; grid-column: 1 / -1; }
+  html[data-theme="dark"] .stats-section .stats-table tbody tr { background: rgba(255,255,255,.06); box-shadow: inset 3px 0 0 #FBBF24; }
+  html[data-theme="dark"] .stats-section .stats-table tbody td::before { color: #CFC4DB; }
+}
+
+/* หัวตารางสถิติ: ตัวหนังสือเด่นกว่าพื้นหลังและเนื้อหา */
+html[data-theme] .stats-section .stats-table thead th { font-weight: 700; letter-spacing: .02em; text-shadow: 0 1px 2px rgba(40,8,64,.45); }
+html[data-theme="dark"] .stats-section .stats-table thead th {
+  background: linear-gradient(135deg, #3A0D57 0%, #52187A 100%);
+  color: #FFD65A; font-weight: 800; font-size: 0.9375rem;
+  text-shadow: 0 0 12px rgba(255,214,90,.35), 0 1px 2px rgba(0,0,0,.6);
+  box-shadow: inset 0 -2px 0 rgba(255,214,90,.55);
+}
+html[data-theme="dark"] .stats-section .stats-table tbody th,
+html[data-theme="dark"] .stats-section .stats-table tbody td { font-weight: 400; color: #E6DCEE; }
+html[data-theme="dark"] .stats-section .stats-table tbody th { font-weight: 600; }

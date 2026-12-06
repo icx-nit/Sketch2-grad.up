@@ -1,0 +1,250 @@
+/* ==========================================================================
+   news-book.css
+   ส่วนข่าวสารและประกาศ แบบสมุดโน้ต: สไตล์ระดับเอกสาร (นอก Shadow DOM)
+   - หัวข้อและพื้นหลังสมุดของ section#news
+   - ตัวแปรสีของสมุดและหน้ารายการ/รายละเอียดข่าว (สืบทอดเข้า Shadow DOM)
+   - ชั้น Animation (#nv-flip) และโหมดแสดงหน้า "ข่าวทั้งหมด"/"รายละเอียดข่าว" (html.nv-mode)
+   ข้อมูลข่าวในส่วนนี้เป็นข้อมูลจำลองบางส่วน ดู DATA_SOURCE.md
+   ========================================================================== */
+
+/* ซ่อนส่วนข่าวเดิม (news.js ยังทำงานตามเดิม แต่ไม่แสดงผล) */
+.news--v2 [data-news-legacy][hidden]{display:none!important}
+
+#nv-view{display:none}
+#nv-home,#nv-view,#nv-ghost{--bk-cover:linear-gradient(160deg,#3B0A6B 0%,#2B0750 55%,#1B1025 100%);--bk-cover-edge:rgba(251,191,36,.85);--bk-cover-shadow:0 54px 72px -26px rgba(27,16,37,.6),0 16px 28px -10px rgba(27,16,37,.45),inset 0 0 0 1px rgba(255,255,255,.08);
+  --bk-left:radial-gradient(520px 320px at 90% -8%,rgba(184,107,232,.35),transparent 62%),radial-gradient(760px 440px at -6% 100%,rgba(155,79,224,.13),transparent 70%),linear-gradient(158deg,#FFFFFF 0%,#FFFFFF 40%,#F8F0FF 100%);--bk-left-edge:#fff;--bk-left-shade:inset -46px 0 46px -34px rgba(90,30,140,.3),inset 0 1px 0 #fff,0 0 0 2px rgba(255,255,255,.85),0 0 22px rgba(255,255,255,.6);--bk-dot:rgba(90,30,140,.10);--bk-t1:#3B0A6B;--bk-t2:#3B0A6B;--bk-tshadow:0 2px 12px rgba(255,255,255,.6);
+  --bk-nav-bg:rgba(59,10,107,.08);--bk-nav-ink:#3B0A6B;--bk-nav-edge:rgba(59,10,107,.4);--bk-gutter:linear-gradient(90deg,rgba(90,50,130,.35),rgba(90,50,130,.08) 50%,rgba(90,50,130,.35));--bk-pageR-shade:rgba(60,20,100,.16);--bk-s1:#D7CBE6;--bk-s2:#C6B6DB;--bk-link:#3B0A6B;--bk-link-act:#3B0A6B}
+html[data-theme="dark"] #nv-home,html[data-theme="dark"] #nv-view,html[data-theme="dark"] #nv-ghost{--bk-cover:linear-gradient(165deg,#34265F 0%,#221542 55%,#150C2B 100%);--bk-cover-edge:rgba(206,180,255,.7);--bk-cover-shadow:0 0 0 1px rgba(255,255,255,.14),0 46px 64px -26px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.3);
+  --bk-left:radial-gradient(620px 360px at 92% -8%,rgba(192,98,255,.5),transparent 62%),radial-gradient(760px 440px at -6% 100%,rgba(176,100,223,.18),transparent 70%),linear-gradient(158deg,#5A22A6 0%,#6A2BC0 48%,#491B90 100%);--bk-left-edge:rgba(252,208,92,.75);--bk-left-shade:inset -46px 0 46px -34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.28);--bk-dot:rgba(255,255,255,.09);--bk-t1:#fff;--bk-t2:#FCD05C;--bk-tshadow:none;
+  --bk-nav-bg:rgba(255,255,255,.10);--bk-nav-ink:#fff;--bk-nav-edge:rgba(255,255,255,.35);--bk-gutter:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.15) 50%,rgba(0,0,0,.55));--bk-pageR-shade:rgba(255,255,255,.04);--bk-s1:#8450CC;--bk-s2:#6C3CB0;--bk-tfilter:drop-shadow(0 2px 2px rgba(18,0,46,.6));--bk-link:#FFD36B;--bk-link-act:#FAF9F6;--bk-right:linear-gradient(90deg,rgba(0,0,0,.4) 0%,transparent 9%),linear-gradient(160deg,#401584 0%,#31106A 55%,#240B52 100%)}
+#nv-home,#nv-view,#nv-ghost{--nvc-fill:linear-gradient(180deg,#FFFFFF 0%,#F7F1FF 100%);--nvc-edge:linear-gradient(145deg,#EDE5F4 0%,#FBBF24 50%,#3B0A6B 100%);--nvc-shadow:0 0 0 3px rgba(255,255,255,.55),0 22px 38px -18px rgba(76,22,110,.55),0 6px 14px -6px rgba(76,22,110,.2);--nvc-title:#3B0A6B;--nvc-desc-bg:linear-gradient(100deg,#FBF8FF 0%,#FFFFFF 100%);--nvc-desc-ink:#544160;--nvc-meta:#504358;--nvc-more:#3B0A6B;--nvc-more-h:#7A3FC4;--nvc-like:#E11D48}
+html[data-theme="dark"] #nv-view,html[data-theme="dark"] #nv-ghost{--lh-mid:#F0DDFF;--lh-end:#FCD05C;--nl-a:#FAF9F6;--nl-b:#FBBF24;--nl-st:transparent}
+#nv-view,#nv-ghost{--nl-a:#3B0A6B;--nl-b:#7A3FC4;--nl-st:transparent}
+html[data-theme="dark"] #nv-home,html[data-theme="dark"] #nv-view,html[data-theme="dark"] #nv-ghost{--nvc-fill:linear-gradient(180deg,#331F40 0%,#281733 100%);--nvc-edge:linear-gradient(145deg,#EDE5F4 0%,#FBBF24 50%,#3B0A6B 100%);--nvc-shadow:0 0 0 3px rgba(176,100,223,.14),0 0 22px -6px rgba(176,100,223,.35),0 22px 38px -18px rgba(0,0,0,.85);--nvc-title:#F2DCFF;--nvc-desc-bg:linear-gradient(100deg,#3C254A 0%,#342040 100%);--nvc-desc-ink:#EBDAF5;--nvc-meta:#EADCF2;--nvc-more:#EDE5F4;--nvc-more-h:#FBBF24;--nvc-like:#FF5A66}
+html.nv-mode .page-main > *:not(#nv-view){display:none!important}
+html.nv-mode #nv-view{display:block;background:var(--color-bg)}
+
+/* ===== หัวข้อ + พื้นหลังส่วนข่าว ธีมสมุดข่าว ===== */
+[data-theme="light"] .news.news--v2:not(.news--links){background-color:#FBF8FD;background-image:
+  linear-gradient(90deg,transparent calc(clamp(1rem,4vw,5rem) - 14px),rgba(214,40,57,.30) calc(clamp(1rem,4vw,5rem) - 14px) calc(clamp(1rem,4vw,5rem) - 12px),transparent calc(clamp(1rem,4vw,5rem) - 12px),transparent calc(clamp(1rem,4vw,5rem) - 8px),rgba(214,40,57,.20) calc(clamp(1rem,4vw,5rem) - 8px) calc(clamp(1rem,4vw,5rem) - 7px),transparent calc(clamp(1rem,4vw,5rem) - 7px)),
+  radial-gradient(45% 50% at 0% 0%,rgba(184,107,232,.16) 0%,transparent 70%),
+  radial-gradient(40% 45% at 100% 100%,rgba(251,191,36,.16) 0%,transparent 70%),
+  repeating-linear-gradient(180deg,transparent 0 33px,rgba(120,80,190,.14) 33px 34px)}
+[data-theme="dark"] .news.news--v2:not(.news--links){background-color:#1B0C24;background-image:
+  radial-gradient(45% 50% at 0% 0%,rgba(176,100,223,.22) 0%,transparent 70%),
+  radial-gradient(40% 45% at 100% 100%,rgba(251,191,36,.10) 0%,transparent 70%),
+  repeating-linear-gradient(180deg,transparent 0 33px,rgba(255,255,255,.06) 33px 34px)}
+html[data-theme] .news.news--v2 .news__head .news__title{position:relative;display:inline-flex;align-items:center;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#fff;filter:none;margin:0;gap:.85rem;padding:.7rem 2.2rem .7rem 1.5rem;font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:800;letter-spacing:0;color:#fff;
+  background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.6) 50%,transparent 58%) -150% 0/60% 100% no-repeat,linear-gradient(135deg,#4A0F86 0%,#2A0650 60%,#1B0338 100%);border:2px solid #FCD05C;border-radius:1.1rem 1.1rem 1.1rem .3rem;animation:nvTabShine 5s ease-in-out infinite;z-index:6;
+  box-shadow:0 18px 30px -12px rgba(40,6,70,.8),inset 0 1px 0 rgba(255,255,255,.25),0 0 0 4px rgba(251,191,36,.25),0 0 34px rgba(251,191,36,.45);text-shadow:0 0 18px rgba(252,208,92,.55),0 2px 10px rgba(0,0,0,.4)}
+html[data-theme] .news.news--v2 .news__head::before,html[data-theme] .news.news--v2 .news__head::after,.news__head::before,.news__head::after{display:none!important;animation:none!important;content:none!important}
+@keyframes nvTabShine{0%,45%{background-position:-150% 0,0 0}100%{background-position:250% 0,0 0}}
+html[data-theme] .news.news--v2 .news__head .news__title::before{display:block;content:"";flex:none;width:.95rem;height:2.3em;margin:-1.6rem 0 -.5em;border-radius:2px 2px 0 0;background:linear-gradient(180deg,#FF6B75,#D9202F 55%,#8E0C1C);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);box-shadow:0 0 12px rgba(255,70,85,.6);align-self:flex-start;transform-origin:50% 0;animation:nvMark 3.4s ease-in-out infinite alternate}
+@keyframes nvMark{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+html[data-theme] .news.news--v2 .news__head .news__title::after{content:"✦";position:static;box-shadow:none;bottom:auto;left:auto;width:auto;height:auto;background:none;color:#FCD05C;font-size:.6em;opacity:.95;margin-left:.25rem;text-shadow:0 0 10px rgba(251,191,36,.9)}
+html[data-theme="dark"] .news.news--v2 .news__head .news__title{background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.6) 50%,transparent 58%) -150% 0/60% 100% no-repeat,linear-gradient(135deg,#4A0F86,#2A0650);-webkit-background-clip:border-box;background-clip:border-box;filter:none;border-color:rgba(252,208,92,.75);color:#fff}
+html[data-theme] .news.news--v2 .news__head .news__rule{height:0;background:none;border-top:2px dashed rgba(251,191,36,.75);position:relative;min-width:2rem}
+html[data-theme] .news.news--v2 .news__head .news__rule::after{content:"";position:absolute;right:-2px;top:-7px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,#FFE9A8 0 30%,#FBBF24 34% 60%,#FBBF24 64%);box-shadow:0 0 10px rgba(251,191,36,.8)}
+@media (prefers-reduced-motion:reduce){html[data-theme] .news.news--v2 .news__head .news__title,html[data-theme] .news.news--v2 .news__head .news__title::before{animation:none}}
+html[data-theme="light"] .news.news--v2 .news__head .news__title{background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.6) 50%,transparent 58%) -150% 0/60% 100% no-repeat,linear-gradient(135deg,#FFFFFF 0%,#FFEFC2 100%);-webkit-text-fill-color:#2B0750;color:#2B0750;border-color:#FBBF24;box-shadow:0 18px 28px -12px rgba(120,80,10,.55),inset 0 1px 0 #fff,0 0 0 4px rgba(251,191,36,.35),0 0 30px rgba(251,191,36,.4);text-shadow:0 1px 0 #fff}
+html[data-theme="light"] .news.news--v2 .news__head .news__title::after{color:#FBBF24;text-shadow:0 0 8px rgba(251,191,36,.7)}
+html[data-theme="light"] .news.news--v2 .news__head .news__title{background:linear-gradient(95deg,#3B0A6B 0%,#3B0A6B 100%),linear-gradient(135deg,#FFFFFF 0%,#F3E8FF 100%);-webkit-background-clip:text,border-box;background-clip:text,border-box;-webkit-text-fill-color:transparent;color:transparent;border:2.5px solid #4B0F8E;border-radius:1rem 1rem 1rem .3rem;box-shadow:6px 6px 0 #CDB2EF,0 16px 24px -12px rgba(75,15,142,.4);text-shadow:none;filter:none}
+html[data-theme="light"] .news.news--v2 .news__head .news__title::after{color:#FBBF24;-webkit-text-fill-color:#FBBF24;text-shadow:none}
+html[data-theme="dark"] .news.news--v2 .news__head .news__title{background:linear-gradient(95deg,#FFFFFF 0%,#FFE08A 42%,#FBBF24 100%) text,linear-gradient(135deg,#2A1457 0%,#190B38 100%) padding-box,linear-gradient(120deg,#FFD36B 0%,#EDE5F4 55%,#FBBF24 100%) border-box;-webkit-background-clip:text,padding-box,border-box;background-clip:text,padding-box,border-box;-webkit-text-fill-color:transparent;color:transparent;border:2.5px solid transparent;border-radius:1rem 1rem 1rem .3rem;box-shadow:6px 6px 0 rgba(139,59,224,.7),0 18px 26px -10px rgba(0,0,0,.8);text-shadow:none;filter:none}
+html[data-theme="dark"] .news.news--v2 .news__head .news__title::after{color:#FFD36B;-webkit-text-fill-color:#FFD36B;text-shadow:none}
+/* เส้นกำกับหัวข้อ: เส้นไล่สีแดง-ทอง + ประกายดาว */
+html[data-theme] .news.news--v2 .news__head .news__rule{height:16px;border-top:0;background:none;min-width:3rem;margin-left:1.2rem;align-self:center;overflow:visible;box-shadow:none}
+html[data-theme] .news.news--v2 .news__head .news__rule::before{content:"";position:absolute;inset:0 10px 0 0;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%) -120% 0/45% 100% no-repeat,linear-gradient(90deg,#FBBF24 0%,#FBBF24 35%,#FBBF24 75%,#FFD36B 100%);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='16' viewBox='0 0 18 16'%3E%3Cpath d='M0 13 L9 3 L18 13' fill='none' stroke='black' stroke-width='3' stroke-linejoin='miter' stroke-linecap='butt'/%3E%3C/svg%3E") 0 50%/18px 16px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='16' viewBox='0 0 18 16'%3E%3Cpath d='M0 13 L9 3 L18 13' fill='none' stroke='black' stroke-width='3' stroke-linejoin='miter' stroke-linecap='butt'/%3E%3C/svg%3E") 0 50%/18px 16px repeat-x;animation:nvSheen 4.5s ease-in-out infinite}
+html[data-theme] .news.news--v2 .news__head .news__rule::after{content:"";position:absolute;right:-6px;top:50%;left:auto;width:26px;height:26px;margin-top:-13px;border-radius:0;background:radial-gradient(circle,#FFF4C2 0,#FBBF24 45%,#FBBF24 100%);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:none;box-shadow:none;animation:nvTw 2.6s ease-in-out infinite}
+@keyframes nvSheen{0%,30%{background-position:-120% 0}100%{background-position:260% 0}}
+@keyframes nvTw{0%,100%{transform:scale(.8) rotate(0);opacity:.85}50%{transform:scale(1.15) rotate(20deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){html[data-theme] .news.news--v2 .news__head .news__rule::before,html[data-theme] .news.news--v2 .news__head .news__rule::after{animation:none}}
+
+/* ===== ธีมกระดาษ (หน้ารายการ/รายละเอียด และชั้น Animation) ===== */
+/* ===== ธีมกระดาษนิตยสาร (เฉพาะ Mockup หน้า "ข่าวทั้งหมด" และ "รายละเอียดข่าว") ===== */
+#nv-view,#nv-ghost{
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .23  0 0 0 0 .04  0 0 0 0 .42  0 0 0 .32 -.09'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
+  --desk:#EDE5F4;
+  --sheet-bg:#FAF9F6;
+  --sheet-rule:rgba(59,10,107,.22);
+  --sheet-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 34px 60px -30px rgba(59,10,107,.5),0 10px 20px -12px rgba(59,10,107,.35),0 0 0 1px rgba(59,10,107,.16);
+  --nvc-fill:linear-gradient(180deg,#FAF9F6 0%,#FAF9F6 100%)!important;
+  --dp-board:#FAF7FD;--dp-card:#FFFFFF;--dp-desc:#EDE5F4;--dp-rope:#8E6BB8;--dp-gold-d:#C9951A;--dp-btn:#3B0A6B;--dp-on-btn:#FAF9F6;
+  --dp-spine:rgba(59,10,107,.10);--dp-stack1:rgba(59,10,107,.22);--dp-stack2:rgba(59,10,107,.16);--dp-deep:rgba(59,10,107,.6);--dp-glow:rgba(59,10,107,.38);
+  --ht-bg:linear-gradient(180deg,#FFFFFF,#F3EBFF);--ht-bd:linear-gradient(160deg,#8B5CF6,#5B21B6 55%,#8B5CF6);--ht-bdw:2px;--ht-sh:0 16px 26px -12px rgba(76,29,149,.45),0 2px 6px rgba(76,29,149,.18),inset 0 1px 0 #fff;
+  --ht-lbl:#3B0A6B;--ht-val:#6D28D9;--ht-div:#8B5CF6;--ht-dia:#7C3AED;--ht-dia-o:#F8F3FF;--ht-ring-o:rgba(255,255,255,.9);
+  --ht-obg:linear-gradient(180deg,#FFFFFF,#F7F2FF);--ht-osh:0 30px 60px -18px rgba(42,7,80,.55),0 6px 16px -6px rgba(42,7,80,.3);--ht-oval:#5B21B6;--ht-sep:#EADFFB;--ht-vsep:#D9C4F7;--ht-chev-bg:#EFE4FF;--ht-chev:#5B21B6;
+  --ht-li:#2A0750;--ht-cnt:#6B5A86;--ht-hov:#F1E8FF;--ht-sel:linear-gradient(135deg,#6D28D9,#4C1D95);--ht-sel-cnt:#E9DDFF;--ht-sel-sh:0 8px 16px -8px rgba(76,29,149,.7);
+}
+html[data-theme="dark"] #nv-view,html[data-theme="dark"] #nv-ghost{
+  --desk:#050505;
+  --sheet-bg:#1B1025;
+  --sheet-rule:rgba(250,249,246,.16);
+  --sheet-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 34px 60px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08);
+  --nvc-fill:linear-gradient(180deg,#1B1025 0%,#1B1025 100%)!important;
+  --dp-board:#22123A;--dp-card:#1F1033;--dp-desc:rgba(255,255,255,.06);--dp-rope:#B393DB;--dp-gold-d:#FBBF24;--dp-btn:#FBBF24;--dp-on-btn:#2A0750;
+  --dp-spine:rgba(59,10,107,0);--dp-stack1:rgba(255,255,255,.14);--dp-stack2:rgba(255,255,255,.1);--dp-deep:rgba(0,0,0,.9);--dp-glow:rgba(0,0,0,.6);
+  --ht-bg:radial-gradient(120% 70% at 50% -10%,rgba(190,140,255,.55),rgba(190,140,255,0) 60%),linear-gradient(165deg,#5B21B6 0%,#3A0F78 55%,#2A0750 100%);--ht-bd:linear-gradient(160deg,#FFE9A8,#F5B82E 40%,rgba(245,184,46,.25) 75%,#FFE9A8);--ht-bdw:1.5px;--ht-sh:0 18px 30px -12px rgba(0,0,0,.75),0 2px 6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3);
+  --ht-lbl:#FFFFFF;--ht-val:#FFE08A;--ht-div:#F5B82E;--ht-dia:#FFE08A;--ht-dia-o:rgba(42,7,80,.9);--ht-ring-o:rgba(42,7,80,.55);
+  --ht-obg:linear-gradient(180deg,#241338,#1A0E2B);--ht-osh:0 30px 60px -16px rgba(0,0,0,.85),0 8px 18px -6px rgba(0,0,0,.5);--ht-oval:#FFE08A;--ht-sep:rgba(255,255,255,.1);--ht-vsep:rgba(255,255,255,.2);--ht-chev-bg:rgba(255,255,255,.1);--ht-chev:#FFFFFF;
+  --ht-li:#F3EAFF;--ht-cnt:#B9A6D6;--ht-hov:rgba(255,255,255,.08);--ht-sel:linear-gradient(135deg,#7C3AED,#5B21B6);--ht-sel-cnt:#E9DDFF;--ht-sel-sh:0 8px 16px -8px rgba(0,0,0,.6);
+}
+html.nv-mode #nv-view,#nv-ghost{
+  background-color:var(--desk);
+  background-image:var(--grain),radial-gradient(1100px 600px at 50% -10%,rgba(255,255,255,.35),transparent 70%);
+  background-size:240px 240px,auto;
+  overflow-x:clip;
+}
+html[data-theme="dark"].nv-mode #nv-view,html[data-theme="dark"] #nv-ghost{
+  background-image:var(--grain),radial-gradient(1100px 600px at 50% -10%,rgba(255,255,255,.05),transparent 70%);
+}
+html.nv-mode #nv-view{min-height:100vh}
+/* หน้ารายละเอียดข่าว: ไม่ยืดให้สูงเต็มจอ เพื่อไม่ให้เกิดช่องว่างก่อนส่วนท้ายเว็บ */
+html.nv-mode:not(.nv-list) #nv-view{min-height:0}
+
+/* ===== ชั้นพลิกหน้ากระดาษ ===== */
+#nv-flip{position:fixed;inset:0;z-index:90;perspective:2400px;perspective-origin:50% 35%;pointer-events:none;overflow:hidden;contain:layout paint}
+#nv-flip .cast{position:absolute;inset:0;opacity:0;background:linear-gradient(90deg,rgba(50,30,6,.5) 0%,rgba(50,30,6,.18) 38%,rgba(50,30,6,0) 75%)}
+#nv-flip .sheet{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform;backface-visibility:visible}
+#nv-flip .face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#nv-flip .front{background-color:var(--desk,#EDE5F4)}
+#nv-ghost{position:absolute;left:0;top:0;width:100%}
+#nv-flip .shade{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(40,24,6,.55),rgba(40,24,6,.05) 55%,rgba(255,255,255,.12))}
+#nv-flip .back{transform:rotateY(180deg);background-color:#EDE5F4;background-image:var(--grain);background-size:240px 240px;box-shadow:inset 0 0 90px rgba(59,10,107,.18)}
+html[data-theme="dark"] #nv-flip .back{background-color:#1B1025;box-shadow:inset 0 0 90px rgba(0,0,0,.5)}
+#nv-flip .back::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,24,6,.35),rgba(40,24,6,0) 40%)}
+
+#nv-flip{--desk:#EDE5F4}
+html[data-theme="dark"] #nv-flip{--desk:#050505}
+
+/* ===== หน้า "ข่าวทั้งหมด" (#news-all): Spiral Planner โทน Light/Dark สืบทอดเข้า Shadow DOM ===== */
+html.nv-mode.nv-list,
+html.nv-mode.nv-list .page-bg,
+html.nv-mode.nv-list #nv-view{
+  background-color:#EAE4F3 !important;
+  background-image:
+    radial-gradient(800px 420px at 25% 10%,rgba(251,191,36,.14),transparent 68%),
+    radial-gradient(700px 420px at 85% 90%,rgba(124,58,237,.12),transparent 68%) !important;
+  background-size:100% 100% !important;
+  background-repeat:no-repeat !important;
+}
+html[data-theme="dark"].nv-mode.nv-list,
+html[data-theme="dark"].nv-mode.nv-list .page-bg,
+html[data-theme="dark"].nv-mode.nv-list #nv-view{
+  background-color:#0F061C !important;
+  background-image:
+    radial-gradient(820px 440px at 24% 8%,rgba(147,51,234,.26),transparent 68%),
+    radial-gradient(660px 400px at 82% 88%,rgba(251,191,36,.10),transparent 68%) !important;
+  background-size:100% 100% !important;
+  background-repeat:no-repeat !important;
+}
+html.nv-mode.nv-list #nv-view,
+html.nv-mode.nv-list #nv-ghost{
+  --sp-ink:#140328;
+  --sp-ink-2:#52406A;
+  --sp-desc:#433259;
+  --sp-book-bg:linear-gradient(90deg,#FFFDF8 0%,#FFFDF8 49.5%,#FFFFFF 49.5%,#FFFFFF 100%);
+  --sp-book-bg-sm:#FFFDF8;
+  --sp-book-bd:rgba(59,10,107,.16);
+  --sp-book-sh:0 28px 60px -24px rgba(36,5,70,.30);
+  --sp-crease:rgba(59,10,107,.14);
+  --sp-nlh-grad:linear-gradient(95deg,#240546 0%,#7C3AED 50%,#D97706 100%);
+  --sp-nlh-rule:linear-gradient(90deg,#3B0A6B,#9333EA 45%,#F59E0B);
+  --sp-hero-bg:#FFFFFF;
+  --sp-hero-bd:rgba(217,119,6,.32);
+  --sp-hero-sh:0 22px 46px -18px rgba(45,6,84,.28);
+  --sp-hero-img-bd:#FFFFFF;
+  --sp-hero-chip-bg:#3B0A6B;
+  --sp-hero-chip-ink:#FEF08A;
+  --sp-hero-bar:#3B0A6B;
+  --sp-hero-title:linear-gradient(95deg,#140328 0%,#5B199E 65%,#9333EA 100%);
+  --sp-hero-date:#92400E;
+  --sp-hero-stat:#3D2B54;
+  --sp-hero-cta-bg:linear-gradient(135deg,#5B199E,#3B0A6B);
+  --sp-hero-cta-ink:#FFFFFF;
+  --sp-hero-nav-bg:#1A0436;
+  --sp-hero-nav-ink:#FFFFFF;
+  --sp-hero-nav-bd:#FFFFFF;
+  --sp-search-bg:#FFFFFF;
+  --sp-search-bd:rgba(59,10,107,.22);
+  --sp-search-ink:#140328;
+  --sp-search-ph:#52406A;
+  --sp-search-ic-bg:linear-gradient(135deg,#3B0A6B,#D97706);
+  --sp-search-ic-ink:#FFFFFF;
+  --sp-lhead-rule:rgba(59,10,107,.14);
+  --sp-lhead-bar:#D97706;
+  --sp-lhead-grad:linear-gradient(95deg,#240546 0%,#7C3AED 100%);
+  --sp-cd-bg:#FAF8FD;
+  --sp-cd-bd:rgba(59,10,107,.20);
+  --sp-cd-ink:#140328;
+  --sp-cd-ic-bg:#3B0A6B;
+  --sp-cd-ic-ink:#FFFFFF;
+  --sp-cd-menu-bg:#FFFFFF;
+  --sp-card-bg:#FAF8FC;
+  --sp-card-bg-h:#F3EEFB;
+  --sp-card-bd:rgba(59,10,107,.08);
+  --sp-card-bd-h:rgba(124,58,237,.32);
+  --sp-card-chip-bg:#240546;
+  --sp-card-chip-ink:#FDE047;
+  --sp-more-ink:#5B199E;
+  --sp-pager-bg:#FFFFFF;
+  --sp-pager-bd:rgba(59,10,107,.18);
+  --sp-pager-ink:#140328;
+  --sp-pager-act-bg:#3B0A6B;
+  --sp-pager-act-ink:#FFFFFF;
+}
+html[data-theme="dark"].nv-mode.nv-list #nv-view,
+html[data-theme="dark"].nv-mode.nv-list #nv-ghost{
+  --sp-ink:#FFFFFF;
+  --sp-ink-2:#D4C3EC;
+  --sp-desc:#DFD2F2;
+  --sp-book-bg:linear-gradient(90deg,#1E0D36 0%,#1E0D36 49.5%,#160929 49.5%,#160929 100%);
+  --sp-book-bg-sm:#1A0B30;
+  --sp-book-bd:rgba(251,191,36,.34);
+  --sp-book-sh:0 32px 68px -20px rgba(0,0,0,.85);
+  --sp-crease:rgba(255,255,255,.14);
+  --sp-nlh-grad:linear-gradient(95deg,#FFFFFF 0%,#E9D5FF 48%,#FDE047 100%);
+  --sp-nlh-rule:linear-gradient(90deg,#FDE047,#C084FC 55%,transparent);
+  --sp-hero-bg:#261242;
+  --sp-hero-bd:rgba(251,191,36,.42);
+  --sp-hero-sh:0 24px 48px -16px rgba(0,0,0,.78);
+  --sp-hero-img-bd:#3B1D63;
+  --sp-hero-chip-bg:#FBBF24;
+  --sp-hero-chip-ink:#1A0436;
+  --sp-hero-bar:#C084FC;
+  --sp-hero-title:linear-gradient(95deg,#FFFFFF 0%,#F3E8FF 56%,#FDE047 100%);
+  --sp-hero-date:#FDE047;
+  --sp-hero-stat:#E9D5FF;
+  --sp-hero-cta-bg:#E9D5FF;
+  --sp-hero-cta-ink:#240546;
+  --sp-hero-nav-bg:rgba(20,5,38,.88);
+  --sp-hero-nav-ink:#FFFFFF;
+  --sp-hero-nav-bd:#FBBF24;
+  --sp-search-bg:#180A2E;
+  --sp-search-bd:rgba(251,191,36,.42);
+  --sp-search-ink:#FFFFFF;
+  --sp-search-ph:#D4C3EC;
+  --sp-search-ic-bg:#FBBF24;
+  --sp-search-ic-ink:#1A0436;
+  --sp-lhead-rule:rgba(216,180,254,.18);
+  --sp-lhead-bar:#FBBF24;
+  --sp-lhead-grad:linear-gradient(95deg,#FFFFFF 0%,#E9D5FF 100%);
+  --sp-cd-bg:#200E3A;
+  --sp-cd-bd:rgba(251,191,36,.35);
+  --sp-cd-ink:#FFFFFF;
+  --sp-cd-ic-bg:#FBBF24;
+  --sp-cd-ic-ink:#1A0436;
+  --sp-cd-menu-bg:#1E0C38;
+  --sp-card-bg:#200F39;
+  --sp-card-bg-h:#2A154A;
+  --sp-card-bd:rgba(216,180,254,.16);
+  --sp-card-bd-h:rgba(251,191,36,.42);
+  --sp-card-chip-bg:#140428;
+  --sp-card-chip-ink:#FDE047;
+  --sp-more-ink:#FDE047;
+  --sp-pager-bg:#200E3A;
+  --sp-pager-bd:rgba(216,180,254,.24);
+  --sp-pager-ink:#FFFFFF;
+  --sp-pager-act-bg:#E9D5FF;
+  --sp-pager-act-ink:#240546;
+}

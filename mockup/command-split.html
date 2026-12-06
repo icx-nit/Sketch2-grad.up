@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+
+<head>
+  <base href="../">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4D238D">
+  <meta name="description"
+    content="คำสั่งแต่งตั้งอาจารย์บัณฑิตศึกษา มหาวิทยาลัยพะเยา ย้อนหลังตามปีการศึกษา จากระบบจัดการสารสนเทศบัณฑิตศึกษา">
+  <title>Mockup Split View | คำสั่งแต่งตั้งอาจารย์บัณฑิตศึกษา</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Serif+Thai:wght@400;600&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base/variables.css?v=20261130p19">
+  <link rel="stylesheet" href="css/base/reset.css?v=20261130p19">
+  <link rel="stylesheet" href="css/base/style.css?v=20261130p19">
+  <link rel="stylesheet" href="css/components/components.css?v=20261130p19">
+  <link rel="stylesheet" href="css/base/responsive.css?v=20261130p19">
+  <link rel="stylesheet" href="css/pages/announce-command.css?v=20261204c">
+  <link rel="stylesheet" href="css/components/header.css?v=20261204c">
+  <link rel="stylesheet" href="mockup/command-split.css?v=2">
+  <script src="js/core/theme.js?v=20261121b"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหาหลัก</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+
+      <!-- โลโก้ GRAD UP -->
+      <a class="brand" href="index.html">
+        <picture class="brand__picture"><img class="brand__logo" src="assets/images/brand/grad-logo.png?v=20261130" alt="GRAD UP"></picture>
+      </a>
+
+      <!-- เมนูกลาง -->
+      <nav class="primary-nav" aria-label="เมนูหลัก" data-i18n-aria-label="nav.label">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">
+              <span data-i18n="nav.home">หน้าหลัก</span>
+            </a>
+          </li>
+
+          <li class="nav-item nav-item--dropdown">
+            <button class="nav-link nav-link__toggle" type="button" aria-expanded="false" aria-haspopup="true"
+              aria-controls="menu-announcements">
+              <span data-i18n="nav.announcements">บริการวิชาการ</span>
+              <svg class="nav-link__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <ul class="dropdown" id="menu-announcements">
+              <li>
+                <a class="dropdown__link" href="https://does.up.ac.th/announce" target="_blank"
+                  rel="noopener noreferrer">
+                  <span class="dropdown__title" data-i18n="announce.regulations">ระเบียบ • ข้อบังคับ • ประกาศ • แบบฟอร์ม</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown__link" href="https://reg.up.ac.th/announce/calendaracademic" target="_blank"
+                  rel="noopener noreferrer">
+                  <span class="dropdown__title" data-i18n="announce.calendar">ปฏิทินการศึกษา</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown__link" href="https://reg.up.ac.th/app/class_info" target="_blank"
+                  rel="noopener noreferrer">
+                  <span class="dropdown__title" data-i18n="academic.courses">รายวิชาที่เปิดสอน</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown__link" href="https://reg.up.ac.th/app/class_room" target="_blank"
+                  rel="noopener noreferrer">
+                  <span class="dropdown__title" data-i18n="academic.rooms">ตารางการใช้ห้อง</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown__link" href="https://reg.up.ac.th/app/class_time_instructor" target="_blank"
+                  rel="noopener noreferrer">
+                  <span class="dropdown__title" data-i18n="academic.instructors">ตารางสอนอาจารย์</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown__link" href="https://reg.up.ac.th/announce/exam" target="_blank"
+                  rel="noopener noreferrer">
+                  <span class="dropdown__title" data-i18n="academic.exams">ประกาศการสอบต่าง ๆ</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown__link" href="https://reg.up.ac.th/content/all/dyned" target="_blank"
+                  rel="noopener noreferrer">
+                  <span class="dropdown__title" data-i18n="academic.dyned">DynEd (การทดสอบภาษาอังกฤษ)</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown__link" href="https://reg.up.ac.th/content/all/information" target="_blank"
+                  rel="noopener noreferrer">
+                  <span class="dropdown__title" data-i18n="academic.info">ข้อมูลสารสนเทศ</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <li class="nav-item nav-item--dropdown">
+            <button class="nav-link nav-link__toggle" type="button" aria-expanded="false" aria-haspopup="true"
+              aria-controls="menu-systems">
+              <span data-i18n="nav.systems">ระบบอื่นๆ</span>
+              <svg class="nav-link__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <ul class="dropdown" id="menu-systems">
+              <li>
+                <a class="dropdown__link" href="https://app.ithesis.co/" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="drawer.ithesis">iThesis</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown__link" href="https://doga.up.ac.th/emeeting" target="_blank"
+                  rel="noopener noreferrer">
+                  <span data-i18n="drawer.upmeeting">UP-Meeting</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <li class="nav-item nav-item--dropdown">
+            <button class="nav-link nav-link__toggle" type="button" aria-expanded="false" aria-haspopup="true"
+              aria-controls="menu-journal">
+              <span data-i18n="nav.journal">ฐานข้อมูล</span>
+              <svg class="nav-link__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <ul class="dropdown dropdown--wide" id="menu-journal">
+              <li>
+                <a class="dropdown__link" href="https://www.scopus.com/pages/home#basic" target="_blank"
+                  rel="noopener noreferrer">
+                  <span class="dropdown__title">Scopus</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown__link" href="https://apps.webofknowledge.com/" target="_blank"
+                  rel="noopener noreferrer">
+                  <span class="dropdown__title">ISI (Web of Knowledge)</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown__link" href="https://tci-thailand.org/list%20journal.php" target="_blank"
+                  rel="noopener noreferrer">
+                  <span class="dropdown__title">TCI (Thai-Journal Citation Index)</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown__link" href="https://eric.ed.gov/" target="_blank" rel="noopener noreferrer">
+                  <span class="dropdown__title">ERIC</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown__link" href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer">
+                  <span class="dropdown__title">PubMed</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown__link" href="https://mjl.clarivate.com/home" target="_blank"
+                  rel="noopener noreferrer">
+                  <span class="dropdown__title">Web of Science Master Journal List</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown__link"
+                  href="https://web.archive.org/web/20170112125427/https://scholarlyoa.com/publishers/" target="_blank"
+                  rel="noopener noreferrer">
+                  <span class="dropdown__title"
+                    data-i18n="db.predatory.title">รายชื่อสำนักพิมพ์/วารสารที่ควรระมัดระวังในการตีพิมพ์</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="index.html#news-links" data-spy="news-links">
+              <span data-i18n="nav.agencies">หน่วยงานอื่นๆ</span>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="index.html#news" data-spy="news">
+              <span data-i18n="nav.news">ข่าว</span>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="index.html#contact" data-spy="contact">
+              <span data-i18n="nav.contact">ติดต่อเรา</span>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="https://forms.gle/6c73eaxoZytt5Krc8" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="drawer.satisfaction">ประเมินความพึงพอใจ</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- แถบขวา: ขนาดตัวอักษร / เปลี่ยนภาษา / ธีม / ค้นหา / เมนู 3 ขีด -->
+      <div class="header-actions">
+        <div class="font-size font-size--menu" role="group" aria-label="ขนาดตัวอักษร"
+          data-i18n-aria-label="action.fontGroup" data-font-size>
+          <button class="font-size__act" type="button" data-font="reset" data-font-act
+            aria-label="ขนาดตัวอักษรปกติ" data-i18n-aria-label="action.fontReset">A</button>
+          <button class="font-size__chev" type="button" aria-expanded="false" aria-controls="font-size-menu"
+            aria-label="เลือกขนาดตัวอักษร" data-i18n-aria-label="action.fontGroup" data-font-toggle><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="font-size__menu" id="font-size-menu" hidden>
+            <button class="font-size__btn" type="button" data-font-pick="increase" aria-label="เพิ่มขนาดตัวอักษร"
+              data-i18n-aria-label="action.fontIncrease">A+</button>
+            <button class="font-size__btn" type="button" data-font-pick="reset" aria-label="ขนาดตัวอักษรปกติ"
+              data-i18n-aria-label="action.fontReset">A</button>
+            <button class="font-size__btn" type="button" data-font-pick="decrease" aria-label="ลดขนาดตัวอักษร"
+              data-i18n-aria-label="action.fontDecrease">A-</button>
+          </div>
+        </div>
+
+        <button class="lang-btn" type="button" data-lang-toggle>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          <span class="visually-hidden" data-i18n="action.language">เปลี่ยนภาษา</span>
+          <span class="lang-btn__badge" data-lang-badge lang="th" aria-hidden="true">TH</span>
+        </button>
+
+        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="สลับโหมดมืดและสว่าง"
+          data-i18n-aria-label="action.theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+
+        <button class="icon-btn" type="button" data-search-toggle aria-expanded="false" aria-controls="site-search"
+          aria-label="ค้นหา" data-i18n-aria-label="action.search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+        </button>
+
+        <a class="btn btn--primary header-login" href="login.html" data-i18n="drawer.login">เข้าสู่ระบบ</a>
+      </div>
+    </div>
+
+    <!-- ช่องค้นหา -->
+    <div class="search-panel" id="site-search" hidden>
+      <form class="container search-panel__inner" role="search" action="#" method="get">
+        <label class="visually-hidden" for="site-search-input" data-i18n="search.label">ค้นหาในเว็บไซต์</label>
+        <input class="search-panel__input" id="site-search-input" type="search" name="q"
+          placeholder="ค้นหาในเว็บไซต์..." data-i18n-placeholder="search.placeholder" autocomplete="off"
+          aria-controls="site-search-results" aria-expanded="false" aria-autocomplete="list">
+        <button class="btn btn--primary" type="submit" data-i18n="search.submit">ค้นหา</button>
+      </form>
+
+      <div class="search-results" id="site-search-results" data-search-results hidden>
+        <div class="search-results__inner container">
+          <p class="search-results__status" data-search-status role="status" aria-live="polite"></p>
+          <ul class="search-results__list" data-search-list role="listbox" aria-label="ผลการค้นหา"
+            data-i18n-aria-label="search.results"></ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer" id="site-drawer" hidden inert aria-hidden="true">
+    <div class="drawer__backdrop" data-drawer-close></div>
+    <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer__header">
+        <h2 class="drawer__title" id="drawer-title" data-i18n="drawer.title">เมนูเพิ่มเติม</h2>
+        <button class="icon-btn" type="button" data-drawer-close aria-label="ปิดเมนู"
+          data-i18n-aria-label="drawer.close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <ul class="drawer__list">
+        <li>
+          <a class="drawer__link" href="https://forms.gle/6c73eaxoZytt5Krc8" target="_blank"
+            rel="noopener noreferrer">
+            <span data-i18n="drawer.satisfaction">ประเมินความพึงพอใจ</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="drawer__link" href="https://doga.up.ac.th/emeeting" target="_blank"
+            rel="noopener noreferrer">
+            <span data-i18n="drawer.upmeeting">UP-Meeting</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="drawer__link" href="https://app.ithesis.co/" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="drawer.ithesis">iThesis</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="drawer__link" href="login.html" target="_self"
+            rel="noopener noreferrer">
+            <span data-i18n="drawer.login">เข้าสู่ระบบ</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <main class="command-page" id="main">
+    <nav class="command-breadcrumb" aria-label="เส้นทางการนำทาง">
+      <a href="index.html">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span data-pt="crumb.home" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">หน้าหลัก</span>
+      </a>
+      <span aria-hidden="true">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </span>
+      <span aria-current="page" data-pt="crumb.current">คำสั่งแต่งตั้งอาจารย์บัณฑิตศึกษา</span>
+    </nav>
+    <nav class="ann-cats" aria-label="หมวดหมู่ประกาศ">
+      <ul class="ann-cats__list">
+        <li>
+          <a class="ann-cat is-current" href="announce-command.html" aria-current="page">
+            <span class="ann-cat__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13"/><path d="M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z"/><path d="M5 22h14"/></svg></span>
+            <span class="ann-cat__txt" data-i18n="section.appointment">คำสั่งแต่งตั้งอาจารย์บัณฑิตศึกษา</span>
+          </a>
+        </li>
+        <li>
+          <a class="ann-cat" href="announce-form.html">
+            <span class="ann-cat__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span>
+            <span class="ann-cat__txt" data-i18n="section.forms">แบบฟอร์ม</span>
+          </a>
+        </li>
+        <li>
+          <a class="ann-cat" href="announce-guidebook.html">
+            <span class="ann-cat__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg></span>
+            <span class="ann-cat__txt" data-i18n="section.manual">คู่มือบัณฑิตศึกษา</span>
+          </a>
+        </li>
+        <li>
+          <a class="ann-cat" href="announce-scholarship.html">
+            <span class="ann-cat__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></span>
+            <span class="ann-cat__txt" data-i18n="section.grant">ทุนอุดหนุนการทำวิทยานิพนธ์</span>
+          </a>
+        </li>
+        <li>
+          <a class="ann-cat" href="announce-exam.html">
+            <span class="ann-cat__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="m9 15 2 2 4-4"/></svg></span>
+            <span class="ann-cat__txt" data-i18n="section.exams">การสอบต่าง ๆ</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <section class="cmd-hero" aria-labelledby="command-title">
+      <div class="cmd-hero__top">
+        <h1 id="command-title" data-pt="hero.title">คำสั่งแต่งตั้งอาจารย์บัณฑิตศึกษา</h1>
+      </div>
+
+      <dl class="cmd-hero__stats">
+        <div class="cmd-hero__stat">
+          <span class="cmd-hero__stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
+          </span>
+          <div>
+            <dt data-pt="stat.cats">หมวดคำสั่ง</dt>
+            <dd data-pt="stat.catsVal">2 หมวด</dd>
+          </div>
+        </div>
+        <div class="cmd-hero__stat">
+          <span class="cmd-hero__stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+          </span>
+          <div>
+            <dt id="stat-count-label">คำสั่งปี 2569</dt>
+            <dd id="stat-count">0</dd>
+          </div>
+        </div>
+        <div class="cmd-hero__stat">
+          <span class="cmd-hero__stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/><path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"/><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"/></svg>
+          </span>
+          <div>
+            <dt data-pt="stat.total">เอกสารทั้งหมด</dt>
+            <dd id="stat-total">0</dd>
+          </div>
+        </div>
+        <div class="cmd-hero__stat">
+          <span class="cmd-hero__stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </span>
+          <div>
+            <dt data-pt="stat.updated">ปรับปรุงล่าสุด</dt>
+            <dd id="stat-latest">-</dd>
+          </div>
+        </div>
+      </dl>
+    </section>
+
+    <section class="panel" aria-labelledby="command-title">
+      <div class="panel__years">
+        <p class="panel__label" id="year-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
+          <span data-pt="year.label">เลือกปีการศึกษา:</span>
+        </p>
+        <label class="year-select">
+          <span class="visually-hidden">เลือกปีการศึกษา</span>
+          <select id="year-select">
+            <option value="all" selected>ทั้งหมด</option>
+            <option value="2569">2569</option>
+            <option value="2568">2568</option>
+            <option value="2567">2567</option>
+            <option value="2566">2566</option>
+            <option value="2565">2565</option>
+            <option value="2564">2564</option>
+            <option value="2563">2563</option>
+            <option value="2562">2562</option>
+          </select>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </label>
+      </div>
+
+      <div class="panel__toolbar">
+        <div class="filter-chips" role="group" data-pt-aria="chips.label" aria-label="กรองตามประเภท">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">
+            <span data-pt="chip.all">ทั้งหมด</span> <span class="chip__count" data-count="all">(0)</span>
+          </button>
+          <button class="chip chip--board" type="button" data-filter="0" aria-pressed="false">
+            <span class="chip__dot" aria-hidden="true"></span>
+            <span data-pt="chip.board">อาจารย์บัณฑิตศึกษา</span> <span class="chip__count" data-count="0">(0)</span>
+          </button>
+          <button class="chip chip--special" type="button" data-filter="1" aria-pressed="false">
+            <span class="chip__dot" aria-hidden="true"></span>
+            <span data-pt="chip.special">อาจารย์พิเศษบัณฑิตศึกษา</span> <span class="chip__count" data-count="1">(0)</span>
+          </button>
+        </div>
+
+        <div class="toolbar__actions">
+          <div class="search">
+            <span class="visually-hidden" data-pt="search.label">ค้นหาคำสั่ง</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+            <input type="search" id="search-input" aria-label="ค้นหาคำสั่ง" aria-controls="search-suggest" aria-autocomplete="list" data-pt-placeholder="ค้นหาจากชื่อคำสั่ง, เรื่อง, หรือคำสำคัญ..." placeholder="ค้นหาจากชื่อคำสั่ง, เรื่อง, หรือคำสำคัญ...">
+            <ul class="search-suggest" id="search-suggest" role="listbox" aria-label="ผลการค้นหาแนะนำ" hidden></ul>
+          </div>
+        </div>
+      </div>
+
+      <p class="panel__caption" id="split-caption" aria-live="polite"></p>
+
+      <div class="split">
+        <div class="split__list" id="split-list" role="listbox" tabindex="0" aria-label="รายการคำสั่ง (กด ↑ ↓ เพื่อเลือก)"></div>
+
+        <aside class="split__pane" id="split-pane" aria-label="ตัวอย่างเอกสาร">
+          <div class="pane__bar">
+            <h2 class="pane__ttl" id="pane-ttl"></h2>
+            <div class="pane__acts">
+              <button class="pane__nav" id="pane-prev" type="button" aria-label="รายการก่อนหน้า"></button>
+              <button class="pane__nav" id="pane-next" type="button" aria-label="รายการถัดไป"></button>
+              <a class="cmd-btn cmd-btn--solid" id="pane-dl" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span>ดาวน์โหลด</span></a>
+              <a class="cmd-btn" id="pane-ext" href="#" target="_blank" rel="noopener noreferrer" style="border:1px solid currentColor;background:transparent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>เปิดแท็บใหม่</span></a>
+              <button class="pane__nav pane__close" id="pane-close" type="button" aria-label="ปิดตัวอย่าง"></button>
+            </div>
+          </div>
+          <div class="pane__body" id="pane-body"></div>
+        </aside>
+      </div>
+      <div class="split-scrim" id="split-scrim"></div>
+    </section>
+  </main>
+
+  <div class="mock-flag" role="note"><b>MOCKUP</b> · Split View ใช้ข้อมูลและ CSS จริงของหน้านี้ ยังไม่ได้แก้โค้ดจริง · ตัวอย่างเป็น PDF จริงเท่าที่มีในเครื่อง</div>
+
+  <script src="js/core/i18n.js?v=20261130cb1" defer></script>
+  <script src="js/core/font-size.js?v=20261202a" defer></script>
+  <script src="js/core/navigation.js?v=20261123b" defer></script>
+  <script src="js/core/components.js?v=20261121b" defer></script>
+  <script src="js/core/search.js?v=20261202ic" defer></script>
+  <script src="mockup/command-split.js" defer></script>
+</body>
+
+</html>

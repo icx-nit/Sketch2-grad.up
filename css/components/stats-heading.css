@@ -1,0 +1,149 @@
+/* ==========================================================================
+   stats-heading.css
+   หัวข้อ "ภาพรวมสถิติ" ในหน้าแรก: ตัวหนังสือไล่สีขนาดใหญ่ ไม่มีกรอบ + ไอคอนกราฟ + ขีดทอง + ประกายดาว
+   ใช้เฉพาะ [data-stats-home]
+   โหลดหลัง css/components/header.css เพื่อทับสไตล์หัวข้อเดิม (ไม่แก้ไฟล์เดิม)
+   ========================================================================== */
+
+html[data-theme] .stats-section[data-stats-home] .stats-section__head .stats-section__title {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.8rem;
+  flex-shrink: 0;
+  margin: 0 !important;
+  padding: 0.1rem 0 0.75rem !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  font-size: clamp(2rem, 3.8vw, 3.1rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  letter-spacing: 0;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  background-image:
+    linear-gradient(95deg, #2B0750 0%, #5D1B9E 55%, #9B4FE0 100%),
+    linear-gradient(90deg, #FBBF24 0%, #FFD36B 60%, rgba(251, 191, 36, 0) 100%) !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100%, 9rem 5px !important;
+  background-position: 0 0, 0 100% !important;
+  background-clip: text, border-box !important;
+  -webkit-background-clip: text, border-box !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  text-shadow: none;
+  filter: drop-shadow(0 2px 10px rgba(155, 79, 224, 0.28)) !important;
+}
+
+html[data-theme="dark"] .stats-section[data-stats-home] .stats-section__head .stats-section__title {
+  background-image:
+    linear-gradient(95deg, #FFFFFF 0%, #FFE08A 50%, #FBBF24 100%),
+    linear-gradient(90deg, #FBBF24 0%, #FFD36B 60%, rgba(251, 191, 36, 0) 100%) !important;
+  filter: drop-shadow(0 2px 14px rgba(251, 191, 36, 0.35)) !important;
+}
+
+/* ไอคอนกราฟแท่งในวงกลมขอบทอง */
+html[data-theme] .stats-section[data-stats-home] .stats-section__head .stats-section__title::before {
+  content: "" !important;
+  display: block !important;
+  flex: none;
+  position: static !important;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0;
+  border-radius: 50%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M5 21v-6'/%3E%3Cpath d='M12 21V3'/%3E%3Cpath d='M19 21V9'/%3E%3C/svg%3E") center / 58% no-repeat,
+    linear-gradient(145deg, #7A3FC4 0%, #3B0A6B 100%);
+  box-shadow: 0 0 0 2px #FBBF24, 0 6px 12px -4px rgba(59, 10, 107, 0.6);
+  animation: none;
+}
+
+/* ประกายดาวท้ายหัวข้อ */
+html[data-theme] .stats-section[data-stats-home] .stats-section__head .stats-section__title::after {
+  content: "✦" !important;
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  margin-left: 0.2rem;
+  background: none !important;
+  box-shadow: none !important;
+  color: #FBBF24;
+  -webkit-text-fill-color: #FBBF24;
+  font-size: 0.6em;
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.85);
+  animation: sh-twinkle 2.8s ease-in-out infinite;
+}
+
+/* ผีเสื้อตกแต่งเดิมถูกซ่อน เพื่อให้หัวข้อสะอาดตา */
+html[data-theme] .stats-section[data-stats-home] .stats-section__head::before,
+html[data-theme] .stats-section[data-stats-home] .stats-section__head::after {
+  display: none !important;
+  animation: none !important;
+}
+
+/* เส้นกำกับหัวข้อ: ไล่สีทอง + ประกายดาวปลายเส้น */
+html[data-theme] .stats-section[data-stats-home] .stats-section__head .stats-section__rule {
+  position: relative !important;
+  flex: 1 1 auto;
+  align-self: center;
+  height: 22px !important;
+  min-width: 3rem;
+  margin-left: 1.2rem !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+html[data-theme] .stats-section[data-stats-home] .stats-section__head .stats-section__rule::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 16px;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #FBBF24 0%, rgba(251, 191, 36, 0.55) 55%, rgba(251, 191, 36, 0) 100%);
+  animation: none;
+}
+
+html[data-theme] .stats-section[data-stats-home] .stats-section__head .stats-section__rule::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  left: auto;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  border-radius: 0;
+  background: radial-gradient(circle, #FFF4C2 0, #FBBF24 55%, #FBBF24 100%);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.9));
+  animation: sh-twinkle 2.8s ease-in-out infinite;
+}
+
+@keyframes sh-twinkle {
+  0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.85; }
+  50% { transform: scale(1.15) rotate(20deg); opacity: 1; }
+}
+
+@media (max-width: 560px) {
+  html[data-theme] .stats-section[data-stats-home] .stats-section__head .stats-section__title {
+    gap: 0.6rem;
+    padding: 0.45rem 1.4rem 0.45rem 0.65rem !important;
+    font-size: 1.5rem !important;
+  }
+  html[data-theme] .stats-section[data-stats-home] .stats-section__head .stats-section__title::before {
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .stats-section[data-stats-home] .stats-section__head .stats-section__title::after,
+  html[data-theme] .stats-section[data-stats-home] .stats-section__head .stats-section__rule::after {
+    animation: none;
+  }
+}

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: สมุดข่าวบนมือถือ (ยังไม่ใช่โค้ดจริง)</title>
+<style>
+  /* Mockup เท่านั้น: ไม่ถูกเรียกใช้จาก index.html และไม่แก้ไฟล์ในเว็บจริง ข้อมูลทุกอย่างเป็นข้อมูลจำลอง */
+  :root { --p:#3B0A6B; --p2:#5B2A86; --gold:#FBBF24; --gold-d:#C9951A; --desk:#EDE5F4; --paper:#FFFFFF; --ink:#3B0A6B; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px 16px 64px; background: #DCD0EA; color: var(--ink); font-family: "IBM Plex Sans Thai", "Sarabun", system-ui, sans-serif; }
+  h1 { margin: 0 0 4px; font-size: 24px; text-align: center; }
+  .lead { margin: 0 auto 32px; max-width: 760px; text-align: center; font-size: 15px; line-height: 1.7; }
+  .row { display: flex; flex-wrap: wrap; gap: 48px; justify-content: center; align-items: flex-start; }
+  .opt { width: 375px; }
+  .opt h2 { margin: 0 0 4px; font-size: 18px; }
+  .opt p.note { margin: 0 0 12px; font-size: 14px; line-height: 1.6; min-height: 68px; }
+  .phone { width: 375px; height: 700px; border: 10px solid #1B1025; border-radius: 36px; background: var(--desk); overflow: hidden; position: relative; box-shadow: 0 24px 48px -16px rgba(40,8,74,.5); }
+  .head-pill { position: absolute; z-index: 5; left: 14px; top: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: linear-gradient(135deg,#5B199E,#3B0A6B); color: #fff; font-weight: 600; font-size: 15px; border: 2px solid var(--gold); }
+
+  /* ---------- ส่วนที่ใช้ร่วมกัน ---------- */
+  .spiral { display: flex; gap: 7px; }
+  .ring { width: 10px; height: 26px; border-radius: 6px; border: 3px solid var(--gold-d); background: linear-gradient(90deg,#FFE9A8,#C9951A); box-shadow: 0 1px 2px rgba(0,0,0,.35); flex: none; }
+  .page { position: absolute; background: var(--paper); border-radius: 12px; box-shadow: 0 8px 24px -10px rgba(59,10,107,.45), inset 0 0 0 1px rgba(59,10,107,.08); overflow: hidden; transition: transform .55s cubic-bezier(.4,.1,.2,1), opacity .35s; backface-visibility: hidden; }
+  .ttl { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 18px; font-weight: 700; }
+  .ttl::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg,var(--gold),transparent); }
+  .hero-card { position: relative; border-radius: 14px; overflow: hidden; height: 168px; background: #4A1D80 url("../assets/images/news/mock-cover.jpg") center/cover; color: #fff; }
+  .hero-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg,transparent 30%,rgba(30,6,56,.9)); }
+  .hero-card .cap { position: absolute; z-index: 1; left: 12px; right: 12px; bottom: 10px; font-size: 14px; font-weight: 600; line-height: 1.4; }
+  .chip { display: inline-block; margin-bottom: 4px; padding: 1px 10px; border-radius: 999px; background: var(--gold); color: #3B0A6B; font-size: 11px; font-weight: 700; }
+  .minis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .mini { height: 92px; border-radius: 12px; background: #4A1D80 url("../assets/images/news/mock-cover.jpg") 30% center/cover; position: relative; overflow: hidden; color: #fff; }
+  .mini::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg,transparent 20%,rgba(30,6,56,.9)); }
+  .mini span { position: absolute; z-index: 1; left: 8px; right: 8px; bottom: 6px; font-size: 12px; font-weight: 600; line-height: 1.3; }
+  .gcard { display: flex; gap: 10px; padding: 8px; margin-bottom: 8px; border-radius: 12px; border: 1px solid rgba(251,191,36,.7); background: #fff; }
+  .gcard i { flex: none; width: 76px; height: 60px; border-radius: 8px; background: #4A1D80 url("../assets/images/news/mock-cover.jpg") 60% center/cover; }
+  .gcard b { display: block; font-size: 13px; line-height: 1.35; }
+  .gcard small { display: block; margin-top: 3px; font-size: 11px; opacity: .75; }
+  .more { display: block; margin-top: 4px; text-align: right; font-size: 13px; font-weight: 600; }
+
+  /* ---------- แบบ A: ห่วงเกลียวด้านบน พลิกขึ้น ---------- */
+  .a .spine { position: absolute; z-index: 4; left: 0; right: 0; top: 62px; display: flex; justify-content: center; }
+  .a .spiral { gap: 9px; }
+  .a .page { left: 12px; right: 12px; top: 80px; bottom: 16px; padding: 22px 14px 12px; transform-origin: top center; }
+  .a .p1 { z-index: 2; }
+  .a .p2 { z-index: 1; }
+  .a.show2 .p1 { transform: perspective(900px) rotateX(-178deg); opacity: 0; pointer-events: none; }
+  .a .p2 { transform: translateY(8px) scale(.985); }
+  .a.show2 .p2 { transform: none; z-index: 3; }
+  .a .tabs { position: absolute; z-index: 6; left: 14px; right: 14px; bottom: 10px; }
+
+  /* ---------- แบบ B: ห่วงเกลียวซ้าย + แท็บคั่นหน้าด้านขวา ---------- */
+  .b .spine { position: absolute; z-index: 4; left: 6px; top: 70px; bottom: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+  .b .spiral { flex-direction: column; gap: 8px; }
+  .b .ring { width: 26px; height: 10px; }
+  .b .page { left: 22px; right: 36px; top: 64px; bottom: 16px; padding: 18px 12px 12px 22px; transform-origin: left center; }
+  .b .p1 { z-index: 2; }
+  .b .p2 { z-index: 1; transform: translateX(10px); }
+  .b.show2 .p1 { transform: perspective(900px) rotateY(-175deg); opacity: 0; pointer-events: none; }
+  .b.show2 .p2 { transform: none; z-index: 3; }
+  .b .index { position: absolute; z-index: 5; right: 4px; top: 110px; display: flex; flex-direction: column; gap: 10px; }
+  .b .index button { width: 32px; padding: 14px 0; border: 0; border-radius: 0 10px 10px 0; background: var(--p2); color: #fff; font: inherit; font-size: 13px; font-weight: 700; writing-mode: vertical-rl; cursor: pointer; box-shadow: 2px 3px 6px rgba(40,8,74,.3); }
+  .b .index button[aria-selected="true"] { background: var(--gold); color: #3B0A6B; width: 36px; }
+
+  /* ปุ่มสลับหน้า (ใช้ร่วม) */
+  .seg { display: flex; gap: 6px; padding: 4px; border-radius: 999px; background: rgba(59,10,107,.12); }
+  .seg button { flex: 1; min-height: 40px; border: 0; border-radius: 999px; background: transparent; color: var(--p); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .seg button[aria-selected="true"] { background: var(--p); color: #fff; }
+  button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  .compare { margin: 40px auto 0; max-width: 760px; font-size: 14px; line-height: 1.7; }
+  .compare table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; }
+  .compare th, .compare td { padding: 8px 12px; border-bottom: 1px solid #E3D8EF; text-align: left; vertical-align: top; }
+  .compare th { background: var(--p); color: #fff; }
+  @media (prefers-reduced-motion: reduce) { .page { transition: none; } }
+</style>
+</head>
+<body>
+  <h1>Mockup: สมุดข่าวบนมือถือ</h1>
+  <p class="lead">ตัวอย่างเพื่อเลือกทิศทางก่อนลงมือทำจริง (ยังไม่ได้แก้หน้าเว็บ) ข้อมูลและรูปทั้งหมดเป็นข้อมูลจำลอง กดปุ่มสลับหน้าในแต่ละกรอบเพื่อลองพลิกหน้า</p>
+
+  <div class="row">
+    <!-- แบบ A -->
+    <section class="opt">
+      <h2>แบบ A: สมุดแนวตั้ง ห่วงเกลียวด้านบน</h2>
+      <p class="note">เหมือนสมุดฉีกที่เปิดจากด้านบน หน้า "ข่าวล่าสุด" พลิกขึ้นไปเผยหน้า "ข่าวทั่วไป" ใช้ความกว้างจอได้เต็มที่</p>
+      <div class="phone a" id="optA">
+        <div class="head-pill">🎓 ข่าวสารและประกาศ</div>
+        <div class="spine"><div class="spiral" aria-hidden="true"></div></div>
+        <article class="page p1" aria-label="ข่าวล่าสุด">
+          <h3 class="ttl">ข่าวล่าสุด</h3>
+          <div class="hero-card"><div class="cap"><span class="chip">วิจัย</span><br>เปิดรับบทความ UP Graduate Research Symposium 2569</div></div>
+          <div class="minis">
+            <div class="mini"><span>ทุนอุดหนุนการทำวิทยานิพนธ์</span></div>
+            <div class="mini"><span>บัณฑิตวิทยาลัยจัดกิจกรรม</span></div>
+          </div>
+        </article>
+        <article class="page p2" aria-label="ข่าวทั่วไป">
+          <h3 class="ttl">ข่าวทั่วไป</h3>
+          <div class="gcard"><i></i><div><b>อบรมเชิงปฏิบัติการ การเขียนบทความวิจัย</b><small>22 พ.ย. 69 · อ่านต่อ →</small></div></div>
+          <div class="gcard"><i></i><div><b>กำหนดการสมัครสอบวัดคุณสมบัติ ภาคฤดูร้อน</b><small>27 มิ.ย. 69 · อ่านต่อ →</small></div></div>
+          <div class="gcard"><i></i><div><b>แจ้งปิดปรับปรุงระบบ iThesis</b><small>25 มี.ค. 69 · อ่านต่อ →</small></div></div>
+          <a class="more" href="#" onclick="return false">ข่าวทั้งหมด →</a>
+        </article>
+        <div class="tabs seg" role="tablist" aria-label="สลับหน้าสมุด (แบบ A)">
+          <button role="tab" aria-selected="true" data-page="1">ข่าวล่าสุด</button>
+          <button role="tab" aria-selected="false" data-page="2">ข่าวทั่วไป</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- แบบ B -->
+    <section class="opt">
+      <h2>แบบ B: สมุดแนวตั้ง ห่วงซ้าย + แท็บคั่นหน้า</h2>
+      <p class="note">ใกล้กับสมุดบนคอมที่สุด ห่วงอยู่ด้านซ้าย หน้ากระดาษพลิกไปทางซ้าย และมีแท็บคั่นหน้าติดขอบขวาให้กดสลับ</p>
+      <div class="phone b" id="optB">
+        <div class="head-pill">🎓 ข่าวสารและประกาศ</div>
+        <div class="spine"><div class="spiral" aria-hidden="true"></div></div>
+        <article class="page p1" aria-label="ข่าวล่าสุด">
+          <h3 class="ttl">ข่าวล่าสุด</h3>
+          <div class="hero-card"><div class="cap"><span class="chip">วิจัย</span><br>เปิดรับบทความ UP Graduate Research Symposium 2569</div></div>
+          <div class="minis">
+            <div class="mini"><span>ทุนอุดหนุนการทำวิทยานิพนธ์</span></div>
+            <div class="mini"><span>บัณฑิตวิทยาลัยจัดกิจกรรม</span></div>
+          </div>
+        </article>
+        <article class="page p2" aria-label="ข่าวทั่วไป">
+          <h3 class="ttl">ข่าวทั่วไป</h3>
+          <div class="gcard"><i></i><div><b>อบรมเชิงปฏิบัติการ การเขียนบทความวิจัย</b><small>22 พ.ย. 69 · อ่านต่อ →</small></div></div>
+          <div class="gcard"><i></i><div><b>กำหนดการสมัครสอบวัดคุณสมบัติ ภาคฤดูร้อน</b><small>27 มิ.ย. 69 · อ่านต่อ →</small></div></div>
+          <div class="gcard"><i></i><div><b>แจ้งปิดปรับปรุงระบบ iThesis</b><small>25 มี.ค. 69 · อ่านต่อ →</small></div></div>
+          <a class="more" href="#" onclick="return false">ข่าวทั้งหมด →</a>
+        </article>
+        <div class="index" role="tablist" aria-label="แท็บคั่นหน้า (แบบ B)">
+          <button role="tab" aria-selected="true" data-page="1">ข่าวล่าสุด</button>
+          <button role="tab" aria-selected="false" data-page="2">ข่าวทั่วไป</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="compare">
+    <table>
+      <tr><th></th><th>แบบ A (ห่วงบน)</th><th>แบบ B (ห่วงซ้าย + แท็บ)</th></tr>
+      <tr><td>ความคล้ายสมุดบนคอม</td><td>ปานกลาง (เปลี่ยนทิศการพลิก)</td><td>สูง (พลิกซ้ายเหมือนเดิม)</td></tr>
+      <tr><td>พื้นที่เนื้อหา</td><td>เต็มความกว้าง</td><td>เสียขอบซ้าย/ขวาเล็กน้อย (~58px)</td></tr>
+      <tr><td>ขนาดปุ่ม/แท็บ</td><td>ปุ่มสลับ 40px สูง ใช้ง่ายด้วยนิ้วโป้ง</td><td>แท็บกว้าง 32–36px ต่ำกว่าเกณฑ์ 44px ต้องปรับเป็น 44px ตอนทำจริง</td></tr>
+      <tr><td>Reduced motion</td><td colspan="2">ข้ามอนิเมชันพลิกหน้า เปลี่ยนหน้าทันที</td></tr>
+    </table>
+  </div>
+
+<script>
+  /* สร้างห่วงเกลียว (ตกแต่งอย่างเดียว) */
+  document.querySelectorAll('.spiral').forEach(function (s) {
+    var n = s.closest('.a') ? 20 : 12;
+    for (var i = 0; i < n; i++) { var r = document.createElement('i'); r.className = 'ring'; s.appendChild(r); }
+  });
+  /* สลับหน้า */
+  document.querySelectorAll('.phone').forEach(function (ph) {
+    ph.querySelectorAll('[data-page]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        ph.classList.toggle('show2', btn.dataset.page === '2');
+        ph.querySelectorAll('[data-page]').forEach(function (b) { b.setAttribute('aria-selected', String(b === btn)); });
+      });
+    });
+  });
+</script>
+</body>
+</html>

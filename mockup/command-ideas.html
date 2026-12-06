@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: 10 ไอเดียหน้ารายการคำสั่ง (ยังไม่ใช่โค้ดจริง)</title>
+<style>
+  /* Mockup เท่านั้น: ไม่ถูกเรียกใช้จากเว็บจริง ข้อมูลทุกอย่างสร้างขึ้นเอง (ข้อมูลจำลอง) ทำเฉพาะ Light Mode */
+  :root { --p:#3B0A6B; --p2:#5B2A86; --p3:#9B4FE0; --gold:#FBBF24; --gold-d:#C9951A; --bg:#FAF9F6; --surf:#EDE5F4; --line:#E3D8EF; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { margin: 0; background: var(--bg); color: var(--p); font-family: "IBM Plex Sans Thai", "Sarabun", system-ui, sans-serif; line-height: 1.6; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  header.top { position: sticky; top: 0; z-index: 50; background: rgba(250,249,246,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding: 8px 16px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  header.top b { margin-right: 8px; }
+  header.top a { padding: 4px 12px; border-radius: 999px; background: var(--surf); color: var(--p); text-decoration: none; font-size: 13px; font-weight: 600; min-height: 32px; display: inline-flex; align-items: center; }
+  header.top a:hover { background: var(--p); color: #fff; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 80px; }
+  .intro { margin: 8px 0 28px; font-size: 15px; }
+  section.idea { margin: 0 0 40px; padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 10px 30px -18px rgba(59,10,107,.4); }
+  section.idea > h2 { margin: 0; font-size: 20px; display: flex; gap: 10px; align-items: center; }
+  section.idea > h2 span.n { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--p); color: var(--gold); font-size: 15px; }
+  section.idea > p.d { margin: 4px 0 16px; font-size: 14px; opacity: .85; }
+  .stage { border-radius: 12px; background: linear-gradient(160deg,#FAF9F6,#F3EAFB); padding: 16px; border: 1px dashed #CDB8E6; }
+
+  /* ---------- ชิ้นส่วนร่วม ---------- */
+  .tag { display: inline-block; padding: 0 10px; border-radius: 999px; font-size: 11px; font-weight: 700; line-height: 20px; white-space: nowrap; }
+  .tag.g { background: linear-gradient(90deg,#9B4FE0,#7A2FC0); color: #fff; }
+  .tag.s { background: var(--gold); color: var(--p); }
+  .meta { font-size: 12px; opacity: .8; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border: 0; border-radius: 10px; font-weight: 700; font-size: 14px; background: var(--p); color: #fff; }
+  .btn.gold { background: var(--gold); color: var(--p); }
+  .btn.ghost { background: transparent; color: var(--p); border: 1px solid var(--p); }
+  .ttl { font-size: 14px; font-weight: 700; line-height: 1.45; }
+  mark { background: #FDE68A; color: var(--p); border-radius: 3px; padding: 0 2px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #CDB8E6; background: #fff; font-size: 13px; font-weight: 600; }
+  .chip[aria-pressed="true"], .chip.on { background: var(--p); color: #fff; border-color: var(--p); }
+  .box { max-height: 520px; overflow: auto; }
+  .empty { padding: 24px; text-align: center; opacity: .7; }
+
+  /* 1 ไทม์ไลน์ */
+  .tl { position: relative; max-height: 560px; overflow: auto; padding: 8px 0; }
+  .tl::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg,var(--gold),var(--p3)); transform: translateX(-50%); }
+  .tl .yr { position: relative; z-index: 1; width: max-content; margin: 16px auto; padding: 4px 18px; border-radius: 999px; background: var(--p); color: var(--gold); font-weight: 700; }
+  .tl .it { position: relative; width: 50%; padding: 6px 28px 6px 0; }
+  .tl .it.r { margin-left: 50%; padding: 6px 0 6px 28px; }
+  .tl .it::after { content: ""; position: absolute; top: 22px; right: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--gold); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--p3); }
+  .tl .it.r::after { right: auto; left: -7px; }
+  .tl .card { padding: 10px 12px; border-radius: 12px; background: #fff; border: 1px solid var(--line); box-shadow: 0 6px 14px -10px rgba(59,10,107,.5); }
+  .tl .it:not(.r) .card { text-align: right; }
+
+  /* 2 ชิปปี */
+  .yc { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 12px; }
+  .yc button { flex: none; min-width: 84px; padding: 8px 10px 6px; border-radius: 12px; border: 1px solid #CDB8E6; background: #fff; text-align: center; }
+  .yc button b { display: block; font-size: 15px; }
+  .yc button i { display: block; height: 28px; margin-top: 4px; position: relative; }
+  .yc button i::after { content: ""; position: absolute; left: 20%; right: 20%; bottom: 0; height: var(--h); border-radius: 4px 4px 0 0; background: linear-gradient(180deg,var(--gold),var(--p3)); }
+  .yc button[aria-pressed="true"] { background: var(--p); color: #fff; border-color: var(--p); }
+  .list { display: grid; gap: 8px; }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: center; padding: 10px 12px; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
+
+  /* 3 palette */
+  .pal-open { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 520px; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid #CDB8E6; background: #fff; text-align: left; opacity: .9; }
+  kbd { padding: 1px 8px; border-radius: 6px; border: 1px solid #CDB8E6; background: var(--surf); font: 600 12px/20px monospace; }
+  .ovl { position: fixed; inset: 0; z-index: 100; display: none; place-items: start center; padding-top: 12vh; background: rgba(20,4,42,.55); backdrop-filter: blur(3px); }
+  .ovl.on { display: grid; }
+  .pal { width: min(640px, calc(100vw - 24px)); background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 30px 70px -20px rgba(0,0,0,.6); border: 2px solid var(--gold); }
+  .pal input { width: 100%; height: 56px; padding: 0 18px; border: 0; border-bottom: 1px solid var(--line); font: inherit; font-size: 17px; color: var(--p); outline: 0; }
+  .pal ul { margin: 0; padding: 6px; list-style: none; max-height: 340px; overflow: auto; }
+  .pal li { padding: 10px 12px; border-radius: 10px; display: flex; justify-content: space-between; gap: 12px; align-items: center; cursor: pointer; font-size: 14px; }
+  .pal li[aria-selected="true"] { background: var(--surf); box-shadow: inset 3px 0 var(--gold); }
+  .pal .ft { padding: 8px 14px; border-top: 1px solid var(--line); font-size: 12px; opacity: .75; display: flex; gap: 14px; }
+
+  /* 4 มุมพับ */
+  .fg { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .fold { position: relative; padding: 14px 14px 12px; border-radius: 12px 28px 12px 12px; background: #fff; border: 1px solid var(--line); overflow: hidden; min-height: 132px; transition: box-shadow .2s, transform .2s; }
+  .fold::before { content: ""; position: absolute; top: 0; right: 0; width: 34px; height: 34px; background: linear-gradient(225deg, var(--bg) 50%, var(--gold) 50%); border-bottom-left-radius: 10px; box-shadow: -2px 2px 4px rgba(59,10,107,.2); transition: width .25s, height .25s; }
+  .fold:hover { transform: translateY(-3px); box-shadow: 0 14px 24px -14px rgba(59,10,107,.6); }
+  .fold:hover::before, .fold:focus-within::before { width: 58px; height: 58px; }
+  .fold .acts { display: flex; gap: 6px; margin-top: 10px; opacity: 0; transform: translateY(6px); transition: .2s; }
+  .fold:hover .acts, .fold:focus-within .acts { opacity: 1; transform: none; }
+  .fold .btn { min-height: 34px; padding: 0 12px; font-size: 12px; }
+
+  /* 5 split */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .split .col { max-height: 500px; overflow: auto; }
+  .split .row { cursor: pointer; }
+  .split .row[aria-selected="true"] { border-color: var(--gold-d); box-shadow: 0 0 0 2px var(--gold); }
+  .paper { position: sticky; top: 0; min-height: 440px; padding: 28px 30px; border-radius: 8px; background: #fff; border: 1px solid var(--line); box-shadow: 0 14px 30px -18px rgba(0,0,0,.5); font-family: "Noto Serif Thai", serif; font-size: 12px; }
+  .paper .crest { width: 44px; height: 44px; margin: 0 auto 8px; border-radius: 50%; background: radial-gradient(circle,var(--gold) 28%,var(--p) 30%); }
+  .paper h4 { margin: 0 0 12px; text-align: center; font-size: 14px; }
+  .paper .ln { height: 7px; margin: 9px 0; border-radius: 4px; background: #E6DCF1; }
+  @media (max-width: 760px) { .split { grid-template-columns: 1fr; } .tl .it, .tl .it.r { width: 100%; margin-left: 0; padding: 6px 0 6px 28px; } .tl::before { left: 8px; } .tl .yr { margin-left: 0; } .tl .it::after, .tl .it.r::after { left: 1px; right: auto; } .tl .it:not(.r) .card { text-align: left; } }
+
+  /* 6 bento */
+  .bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 108px; gap: 12px; }
+  .bento > div { padding: 12px 14px; border-radius: 14px; background: #fff; border: 1px solid var(--line); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+  .bento .big { grid-column: span 2; grid-row: span 2; background: linear-gradient(150deg,var(--p),#6A2BC0); color: #fff; border: 0; }
+  .bento .big .ttl { font-size: 20px; }
+  .bento .stat { background: linear-gradient(150deg,#FFF3C7,var(--gold)); border: 0; }
+  .bento .stat b { font-size: 34px; line-height: 1; }
+  .bento .wide { grid-column: span 2; }
+  @media (max-width: 760px) { .bento { grid-template-columns: repeat(2, 1fr); } }
+
+  /* 7 ratio bar */
+  .ratio { display: flex; height: 52px; border-radius: 14px; overflow: hidden; border: 2px solid #fff; box-shadow: 0 0 0 1px #CDB8E6; }
+  .ratio button { border: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-weight: 700; transition: flex .45s; }
+  .ratio .a { background: linear-gradient(90deg,#5B199E,#7A2FC0); color: #fff; }
+  .ratio .b { background: linear-gradient(90deg,#FDD05C,var(--gold)); color: var(--p); }
+  .ratio button[aria-pressed="false"] { opacity: .45; }
+  .ratio b.num { font-size: 22px; }
+
+  /* 8 แฟ้ม */
+  .folder { border-radius: 4px 14px 12px 12px; margin-bottom: 8px; background: #fff; border: 1px solid var(--line); position: relative; }
+  .folder::before { content: ""; position: absolute; top: -9px; left: 14px; width: 90px; height: 10px; border-radius: 8px 8px 0 0; background: var(--gold); }
+  .folder.s::before { background: var(--p3); }
+  .folder > button { width: 100%; display: flex; gap: 10px; align-items: center; justify-content: space-between; min-height: 52px; padding: 8px 14px; border: 0; background: transparent; text-align: left; }
+  .folder .in { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s; }
+  .folder.open .in { grid-template-rows: 1fr; }
+  .folder .in > div { overflow: hidden; }
+  .folder .in .pad { padding: 4px 14px 14px; display: grid; gap: 6px; border-top: 1px dashed var(--line); }
+  .folder .chev { transition: transform .3s; }
+  .folder.open .chev { transform: rotate(90deg); }
+  .folder { margin-top: 14px; }
+
+  /* 9 scrubber */
+  .scr { position: relative; display: grid; grid-template-columns: 1fr 44px; gap: 8px; }
+  .scr .col { max-height: 480px; overflow: auto; scroll-behavior: smooth; }
+  .scr h5 { position: sticky; top: 0; z-index: 2; margin: 0 0 6px; padding: 4px 10px; border-radius: 8px; background: var(--surf); font-size: 13px; }
+  .rail { display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; padding: 4px 0; }
+  .rail button { flex: 1; min-height: 28px; border: 0; border-radius: 8px; background: transparent; font-size: 12px; font-weight: 700; }
+  .rail button:hover, .rail button.on { background: var(--p); color: var(--gold); }
+  .rail button:disabled { opacity: .3; cursor: default; }
+
+  /* 10 view switch */
+  .seg { display: inline-flex; padding: 4px; gap: 4px; border-radius: 12px; background: var(--surf); margin-bottom: 12px; }
+  .seg button { min-height: 38px; padding: 0 14px; border: 0; border-radius: 9px; background: transparent; font-weight: 700; font-size: 13px; }
+  .seg button[aria-pressed="true"] { background: var(--p); color: #fff; }
+  #v10.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 10px; }
+  #v10.grid .row { grid-template-columns: 1fr; }
+  #v10.compact { gap: 0; }
+  #v10.compact .row { padding: 5px 10px; border-radius: 0; border-width: 0 0 1px; }
+  #v10.compact .row .meta2, #v10.compact .row .tag { display: none; }
+  #v10.compact .row .ttl { font-weight: 600; font-size: 13px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <b>10 ไอเดีย</b>
+  <a href="#i1">1 ไทม์ไลน์</a><a href="#i2">2 ชิปปี</a><a href="#i3">3 ค้นหา /</a><a href="#i4">4 มุมพับ</a><a href="#i5">5 Split</a>
+  <a href="#i6">6 Bento</a><a href="#i7">7 แท่งสัดส่วน</a><a href="#i8">8 แฟ้ม</a><a href="#i9">9 Scrubber</a><a href="#i10">10 สลับมุมมอง</a>
+</header>
+<main>
+  <h1 style="margin:0">Mockup 10 ไอเดียหน้ารายการคำสั่งแต่งตั้ง</h1>
+  <p class="intro">ทุกส่วนใช้ข้อมูลจำลองชุดเดียวกัน (24 รายการ) กดและลองใช้ได้จริง ยังไม่ได้แก้หน้าเว็บจริง ทำเฉพาะ Light Mode ปุ่มดาวน์โหลด/ดูตัวอย่างเป็นของตกแต่ง ไม่ได้เปิดไฟล์</p>
+
+  <section class="idea" id="i1"><h2><span class="n">1</span>ไทม์ไลน์เส้นเวลาแนวตั้ง</h2><p class="d">จัดกลุ่มตามปีการศึกษา สลับซ้าย (บัณฑิตศึกษา) / ขวา (พิเศษ) เลื่อนดูในกรอบ</p><div class="stage"><div class="tl" id="m1"></div></div></section>
+
+  <section class="idea" id="i2"><h2><span class="n">2</span>ชิปปีการศึกษา + แท่งความหนาแน่น</h2><p class="d">แท่งเล็กบนชิปบอกจำนวนคำสั่งของแต่ละปี กดเพื่อกรอง</p><div class="stage"><div class="yc" id="m2y"></div><div class="list" id="m2"></div></div></section>
+
+  <section class="idea" id="i3"><h2><span class="n">3</span>Command Palette ค้นหาแบบกด <kbd>/</kbd></h2><p class="d">กด <kbd>/</kbd> (หรือคลิกช่อง) พิมพ์ค้นหา ใช้ ↑ ↓ เลือก Enter เปิด Esc ปิด</p><div class="stage"><button class="pal-open" id="palBtn" type="button">🔍 ค้นหาคำสั่ง… <span style="margin-left:auto"><kbd>/</kbd></span></button><p class="meta" id="palLast" style="margin:10px 0 0">ผลที่เลือกล่าสุดจะแสดงตรงนี้</p></div></section>
+
+  <section class="idea" id="i4"><h2><span class="n">4</span>การ์ดใบปะหน้ามุมพับสีทอง</h2><p class="d">ชี้เมาส์ (หรือโฟกัสด้วยคีย์บอร์ด) มุมจะพับกว้างขึ้นและปุ่มเลื่อนขึ้นมา</p><div class="stage"><div class="fg" id="m4"></div></div></section>
+
+  <section class="idea" id="i5"><h2><span class="n">5</span>Split View ดูตัวอย่างข้างรายการ</h2><p class="d">เลือกรายการทางซ้าย เห็นตัวอย่างเอกสารทางขวาทันที ลองกด ↑ ↓ หลังคลิกรายการ (มือถือจะเรียงลงมา)</p><div class="stage"><div class="split"><div class="col list" id="m5" tabindex="0" aria-label="รายการ"></div><div><div class="paper" id="m5p"></div></div></div></div></section>
+
+  <section class="idea" id="i6"><h2><span class="n">6</span>กริด Bento หลายขนาด</h2><p class="d">ฉบับล่าสุดเป็นการ์ดใหญ่ มีการ์ดสถิติแทรก ที่เหลือเป็นการ์ดเล็ก</p><div class="stage"><div class="bento" id="m6"></div></div></section>
+
+  <section class="idea" id="i7"><h2><span class="n">7</span>แท่งสัดส่วนสองประเภท + ตัวเลขนับขึ้น</h2><p class="d">กดแต่ละส่วนของแท่งเพื่อกรองประเภท (กดซ้ำเพื่อดูทั้งหมด) แท่งขยายตามสัดส่วนจริง</p><div class="stage"><div class="ratio" id="m7r"></div><div class="list" id="m7" style="margin-top:12px"></div></div></section>
+
+  <section class="idea" id="i8"><h2><span class="n">8</span>เปิดแฟ้ม (Accordion แบบแท็บแฟ้ม)</h2><p class="d">แต่ละปีเป็นแฟ้มมีแท็บสีทอง/ม่วง กดแล้วคลี่รายการข้างใน</p><div class="stage" id="m8"></div></section>
+
+  <section class="idea" id="i9"><h2><span class="n">9</span>แท็บเลื่อนตามเดือน (Month Scrubber)</h2><p class="d">แถบเดือนด้านขวา กดเพื่อกระโดดไปเดือนนั้น เดือนที่ไม่มีรายการจะกดไม่ได้ หัวเดือนค้างบนสุดตอนเลื่อน</p><div class="stage"><div class="scr"><div class="col" id="m9"></div><div class="rail" id="m9r" aria-label="เดือน"></div></div></div></section>
+
+  <section class="idea" id="i10"><h2><span class="n">10</span>สลับมุมมอง รายการ / กริด / กะทัดรัด</h2><p class="d">ผู้ใช้เลือกความหนาแน่นเอง (ของจริงจะจำค่าไว้ในเบราว์เซอร์ ซึ่งต้องเพิ่มลงหน้านโยบายคุกกี้ด้วย)</p><div class="stage"><div class="seg" role="group" aria-label="มุมมอง"><button type="button" aria-pressed="true" data-v="list">รายการ</button><button type="button" aria-pressed="false" data-v="grid">กริด</button><button type="button" aria-pressed="false" data-v="compact">กะทัดรัด</button></div><div class="list box" id="v10"></div></div></section>
+</main>
+
+<div class="ovl" id="ovl" role="dialog" aria-modal="true" aria-label="ค้นหาคำสั่ง">
+  <div class="pal"><input id="palIn" type="text" placeholder="พิมพ์ชื่อคำสั่ง ฉบับที่ หรือปี…" autocomplete="off"><ul id="palList" role="listbox"></ul><div class="ft"><span><kbd>↑</kbd> <kbd>↓</kbd> เลือก</span><span><kbd>Enter</kbd> เปิด</span><span><kbd>Esc</kbd> ปิด</span></div></div>
+</div>
+
+<script>
+(function () {
+  /* ---------- ข้อมูลจำลอง ---------- */
+  var MON = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+  var seed = [
+    [2569,10,19,3],[2569,10,19,3],[2569,8,31,2],[2569,8,31,2],[2569,6,14,1],[2569,6,14,1],
+    [2568,12,5,11],[2568,12,5,11],[2568,11,20,10],[2568,10,2,10],[2568,8,27,9],[2568,7,13,9],
+    [2568,5,30,8],[2568,5,30,8],[2568,3,12,7],[2568,2,3,7],
+    [2567,11,9,6],[2567,11,9,6],[2567,9,21,5],[2567,8,8,5],[2567,6,17,4],[2567,6,17,4],[2567,2,1,3],[2567,1,15,2]
+  ];
+  var D = seed.map(function (s, i) {
+    var sp = i % 2 === 1;
+    return { id: i, type: sp ? "s" : "g", year: s[0], m: s[1], d: s[2], no: s[3], views: 3 + (i * 37) % 70,
+      title: "คำสั่งมหาวิทยาลัยพะเยา เรื่อง แต่งตั้งอาจารย์" + (sp ? "พิเศษ" : "") + "บัณฑิตศึกษา มหาวิทยาลัยพะเยา ปีการศึกษา " + s[0] + " ฉบับที่ " + s[3] };
+  });
+  function date(x) { return x.d + " " + MON[(x.m - 1) % 12] + " " + (x.year); }
+  function tag(x) { return '<span class="tag ' + (x.type === "s" ? "s" : "g") + '">' + (x.type === "s" ? "อาจารย์พิเศษบัณฑิตศึกษา" : "อาจารย์บัณฑิตศึกษา") + "</span>"; }
+  function $(id) { return document.getElementById(id); }
+  function esc(t) { return t.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+  function rowHTML(x) {
+    return '<div class="row"><div>' + tag(x) + '<div class="ttl">' + esc(x.title) + '</div><div class="meta meta2">📅 ' + date(x) + ' · 👁 ' + x.views + ' ครั้ง</div></div>' +
+      '<div style="display:grid;gap:4px;justify-items:center"><button class="btn ' + (x.type === "s" ? "gold" : "") + '" type="button">⬇ ดาวน์โหลด</button><span class="meta">ดูตัวอย่าง</span></div></div>';
+  }
+  var years = [2569, 2568, 2567];
+
+  /* 1 ไทม์ไลน์ */
+  (function () {
+    var h = "", n = 0;
+    years.forEach(function (y) {
+      h += '<div class="yr">ปีการศึกษา ' + y + "</div>";
+      D.filter(function (x) { return x.year === y; }).forEach(function (x) {
+        h += '<div class="it ' + (x.type === "s" ? "r" : "") + '"><div class="card">' + tag(x) + '<div class="ttl">ฉบับที่ ' + x.no + '</div><div class="meta">' + date(x) + "</div></div></div>"; n++;
+      });
+    });
+    $("m1").innerHTML = h;
+  })();
+
+  /* 2 ชิปปี */
+  (function () {
+    var cur = "all", yc = $("m2y"), L = $("m2");
+    var max = Math.max.apply(null, years.map(function (y) { return D.filter(function (x) { return x.year === y; }).length; }));
+    function draw() {
+      yc.innerHTML = ['all'].concat(years).map(function (y) {
+        var c = y === "all" ? D.length : D.filter(function (x) { return x.year === y; }).length;
+        var hh = y === "all" ? 100 : Math.round(c / max * 100);
+        return '<button type="button" data-y="' + y + '" aria-pressed="' + (String(cur) === String(y)) + '"><b>' + (y === "all" ? "ทั้งหมด" : y) + '</b><span class="meta" style="color:inherit">(' + c + ')</span><i style="--h:' + hh + '%"></i></button>';
+      }).join("");
+      L.innerHTML = D.filter(function (x) { return cur === "all" || x.year === +cur; }).slice(0, 6).map(rowHTML).join("");
+    }
+    yc.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { cur = b.dataset.y; draw(); } });
+    draw();
+  })();
+
+  /* 3 palette */
+  (function () {
+    var ovl = $("ovl"), inp = $("palIn"), ul = $("palList"), sel = 0, res = [];
+    function hi(t, q) { if (!q) return esc(t); var i = t.toLowerCase().indexOf(q.toLowerCase()); return i < 0 ? esc(t) : esc(t.slice(0, i)) + "<mark>" + esc(t.slice(i, i + q.length)) + "</mark>" + esc(t.slice(i + q.length)); }
+    function draw() {
+      var q = inp.value.trim();
+      res = D.filter(function (x) { return !q || (x.title + " " + x.year + " " + x.no).toLowerCase().indexOf(q.toLowerCase()) > -1; }).slice(0, 8);
+      if (sel >= res.length) sel = 0;
+      ul.innerHTML = res.length ? res.map(function (x, i) { return '<li role="option" data-i="' + i + '" aria-selected="' + (i === sel) + '"><span>' + hi(x.title.replace("คำสั่งมหาวิทยาลัยพะเยา เรื่อง ", ""), q) + "</span>" + tag(x) + "</li>"; }).join("") : '<li class="empty">ไม่พบรายการ</li>';
+    }
+    function open() { ovl.classList.add("on"); inp.value = ""; sel = 0; draw(); setTimeout(function () { inp.focus(); }, 0); }
+    function close() { ovl.classList.remove("on"); $("palBtn").focus(); }
+    function pick(i) { if (res[i]) { $("palLast").textContent = "เลือกล่าสุด: ฉบับที่ " + res[i].no + " ปี " + res[i].year + " (" + (res[i].type === "s" ? "พิเศษ" : "บัณฑิตศึกษา") + ")"; close(); } }
+    $("palBtn").addEventListener("click", open);
+    ovl.addEventListener("click", function (e) { if (e.target === ovl) close(); });
+    ul.addEventListener("click", function (e) { var li = e.target.closest("li[data-i]"); if (li) pick(+li.dataset.i); });
+    inp.addEventListener("input", function () { sel = 0; draw(); });
+    inp.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown") { sel = (sel + 1) % Math.max(res.length, 1); draw(); e.preventDefault(); }
+      else if (e.key === "ArrowUp") { sel = (sel - 1 + res.length) % Math.max(res.length, 1); draw(); e.preventDefault(); }
+      else if (e.key === "Enter") pick(sel);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && ovl.classList.contains("on")) close();
+      else if (e.key === "/" && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); open(); }
+    });
+  })();
+
+  /* 4 มุมพับ */
+  $("m4").innerHTML = D.slice(0, 6).map(function (x) {
+    return '<div class="fold">' + tag(x) + '<div class="ttl" style="margin-top:6px;padding-right:30px">' + esc(x.title.replace("คำสั่งมหาวิทยาลัยพะเยา เรื่อง ", "")) + '</div><div class="meta">' + date(x) + '</div><div class="acts"><button class="btn ' + (x.type === "s" ? "gold" : "") + '" type="button">⬇ ดาวน์โหลด</button><button class="btn ghost" type="button">ดูตัวอย่าง</button></div></div>';
+  }).join("");
+
+  /* 5 split */
+  (function () {
+    var L = $("m5"), P = $("m5p"), cur = 0, items = D.slice(0, 10);
+    function draw() {
+      L.innerHTML = items.map(function (x, i) { return '<div class="row" data-i="' + i + '" role="option" aria-selected="' + (i === cur) + '"><div>' + tag(x) + '<div class="ttl">ฉบับที่ ' + x.no + " · " + date(x) + "</div></div><span>›</span></div>"; }).join("");
+      var x = items[cur];
+      P.innerHTML = '<div class="crest"></div><h4>คำสั่งมหาวิทยาลัยพะเยา<br>ที่ ' + (1000 + x.id * 17) + "/" + x.year + '</h4><div style="text-align:center;margin-bottom:14px">เรื่อง ' + esc(x.title.replace("คำสั่งมหาวิทยาลัยพะเยา เรื่อง ", "")) + '</div>' + '<div class="ln"></div><div class="ln" style="width:92%"></div><div class="ln" style="width:97%"></div><div class="ln" style="width:70%"></div><div class="ln" style="margin-top:20px"></div><div class="ln" style="width:88%"></div><div class="ln" style="width:60%"></div><p class="meta" style="margin-top:20px;text-align:center">(ภาพตัวอย่างจำลอง ไม่ใช่เอกสารจริง)</p>';
+    }
+    L.addEventListener("click", function (e) { var r = e.target.closest(".row"); if (r) { cur = +r.dataset.i; draw(); L.focus(); } });
+    L.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown") { cur = Math.min(cur + 1, items.length - 1); draw(); e.preventDefault(); }
+      if (e.key === "ArrowUp") { cur = Math.max(cur - 1, 0); draw(); e.preventDefault(); }
+    });
+    draw();
+  })();
+
+  /* 6 bento */
+  (function () {
+    var a = D[0], rest = D.slice(1, 7), h = '<div class="big"><div><span class="tag s">ล่าสุด</span></div><div><div class="ttl">' + esc(a.title.replace("คำสั่งมหาวิทยาลัยพะเยา เรื่อง ", "")) + '</div><div class="meta" style="color:#EBD8F7">' + date(a) + ' · 👁 ' + a.views + '</div><button class="btn gold" type="button" style="margin-top:10px">⬇ ดาวน์โหลด</button></div></div>';
+    h += '<div class="stat"><span class="meta" style="opacity:1">คำสั่งทั้งหมด</span><b>' + D.length + '*</b></div>';
+    h += '<div class="stat" style="background:linear-gradient(150deg,#EBD8F7,#C9A6EE)"><span class="meta" style="opacity:1">ปรับปรุงล่าสุด</span><b style="font-size:24px">19 ต.ค.</b></div>';
+    rest.forEach(function (x, i) { h += '<div class="' + (i === 2 ? "wide" : "") + '">' + tag(x) + '<div class="ttl" style="font-size:13px">' + esc(x.title.replace("คำสั่งมหาวิทยาลัยพะเยา เรื่อง แต่งตั้ง", "แต่งตั้ง")) + '</div><div class="meta">' + date(x) + "</div></div>"; });
+    $("m6").innerHTML = h + '<div class="wide" style="background:var(--surf);align-items:center;justify-content:center"><b>ดูทั้งหมด ›</b></div>';
+  })();
+
+  /* 7 สัดส่วน */
+  (function () {
+    var g = D.filter(function (x) { return x.type === "g"; }).length, s = D.length - g, f = "all", R = $("m7r"), L = $("m7");
+    function draw() {
+      R.innerHTML = '<button class="a" type="button" data-t="g" aria-pressed="' + (f === "all" || f === "g") + '" style="flex:' + (f === "s" ? 0.35 : g) + '"><span>บัณฑิตศึกษา</span><b class="num" data-n="' + g + '">0</b></button>' +
+        '<button class="b" type="button" data-t="s" aria-pressed="' + (f === "all" || f === "s") + '" style="flex:' + (f === "g" ? 0.35 : s) + '"><span>พิเศษ</span><b class="num" data-n="' + s + '">0</b></button>';
+      L.innerHTML = D.filter(function (x) { return f === "all" || x.type === f; }).slice(0, 5).map(rowHTML).join("");
+      R.querySelectorAll("[data-n]").forEach(function (el) {
+        var to = +el.dataset.n, t0 = performance.now();
+        (function step(t) { var p = Math.min((t - t0) / 700, 1); el.textContent = Math.round(to * p); if (p < 1) requestAnimationFrame(step); })(t0);
+      });
+    }
+    R.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { f = f === b.dataset.t ? "all" : b.dataset.t; draw(); } });
+    draw();
+  })();
+
+  /* 8 แฟ้ม */
+  (function () {
+    var M = $("m8");
+    M.innerHTML = years.map(function (y, k) {
+      var it = D.filter(function (x) { return x.year === y; });
+      return '<div class="folder ' + (k === 0 ? "open " : "") + (k % 2 ? "s" : "") + '"><button type="button" aria-expanded="' + (k === 0) + '"><span><b>ปีการศึกษา ' + y + '</b> <span class="meta">(' + it.length + ' ฉบับ)</span></span><span class="chev">›</span></button><div class="in"><div><div class="pad">' + it.slice(0, 4).map(function (x) { return '<div class="row" style="border-style:dashed"><div>' + tag(x) + '<div class="ttl" style="font-size:13px">ฉบับที่ ' + x.no + " · " + date(x) + '</div></div><button class="btn ' + (x.type === "s" ? "gold" : "") + '" type="button" style="min-height:34px">⬇</button></div>'; }).join("") + "</div></div></div></div>";
+    }).join("");
+    M.addEventListener("click", function (e) { var b = e.target.closest(".folder > button"); if (b) { var f = b.parentNode, o = f.classList.toggle("open"); b.setAttribute("aria-expanded", o); } });
+  })();
+
+  /* 9 scrubber */
+  (function () {
+    var C = $("m9"), R = $("m9r"), by = {};
+    D.forEach(function (x) { (by[x.m] = by[x.m] || []).push(x); });
+    var order = [12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
+    C.innerHTML = order.filter(function (m) { return by[m]; }).map(function (m) { return '<h5 id="mo' + m + '">' + MON[m - 1] + "</h5><div class='list' style='margin-bottom:10px'>" + by[m].map(rowHTML).join("") + "</div>"; }).join("");
+    R.innerHTML = order.map(function (m) { return '<button type="button" data-m="' + m + '"' + (by[m] ? "" : " disabled") + ">" + MON[m - 1].replace(".", "") + "</button>"; }).join("");
+    R.addEventListener("click", function (e) { var b = e.target.closest("button:not(:disabled)"); if (b) { C.scrollTo({ top: $("mo" + b.dataset.m).offsetTop - C.offsetTop, behavior: "smooth" }); R.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); }); } });
+  })();
+
+  /* 10 สลับมุมมอง */
+  (function () {
+    var V = $("v10");
+    V.innerHTML = D.map(rowHTML).join("");
+    document.querySelectorAll(".seg button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        V.className = "list box " + (b.dataset.v === "list" ? "" : b.dataset.v);
+        document.querySelectorAll(".seg button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      });
+    });
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+/* ==========================================================================
+   Design Tokens
+   อ้างอิงจาก DESIGN.md (Purple – Gold – Black – Soft Ivory)
+   ค่าที่เพิ่มจาก DESIGN.md คือโทนที่ใช้เป็น hover / ข้อความรอง / เส้นขอบ
+   ซึ่ง derive มาจากสีหลักเพื่อรักษา contrast ตาม WCAG 2.2 AA
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* --- สีหลัก (Light Mode) --- */
+  --color-bg: #FAF9F6;
+  --color-primary: #3B0A6B;
+  --color-primary-hover: #2A0750;
+  /* ใช้กับข้อความ/ลิงก์ที่ต้องอ่านชัดบนพื้นสว่าง */
+  --color-primary-ink: #3B0A6B;
+  --color-primary-soft: #EDE5F4;
+  --color-accent: #FBBF24;
+  --color-accent-strong: #FBBF24;
+  /* ข้อความเน้นบนพื้นสว่าง: DESIGN.md §2.2 ห้ามใช้ทองเป็นข้อความเล็กบน Ivory */
+  --color-accent-text: #3B0A6B;
+  --color-surface: #EDE5F4;
+  --color-surface-secondary: #EDE5F4;
+  /* พื้นที่ Section หลัก (DESIGN.md §2: Primary Section) */
+  --color-section: #3B0A6B;
+  /* พื้นผิวการ์ด/พาเนล (DESIGN.md §2.1: Surface #FFFFFF) — ใช้กับส่วนข่าวและป๊อปอัพ */
+  --color-panel: #FFFFFF;
+  --color-text: #3B0A6B;
+  --color-text-secondary: #5C3B82;
+  --color-border: #D9CDE6;
+  --color-on-primary: #FAF9F6;
+
+  /* --- Focus ring (ต้องมี contrast >= 3:1 กับพื้นข้างเคียง) --- */
+  --color-focus: #3B0A6B;
+
+  /* --- Typography --- */
+  /* DESIGN.md §3: ไทย = IBM Plex Sans Thai, อังกฤษ = IBM Plex Sans, Editorial = Noto Serif Thai */
+  --font-thai-ui: "IBM Plex Sans Thai", "IBM Plex Sans", sans-serif;
+  --font-english-ui: "IBM Plex Sans", "IBM Plex Sans Thai", sans-serif;
+  --font-thai-editorial: "Noto Serif Thai", serif;
+  --font-sans: "IBM Plex Sans Thai", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: "IBM Plex Sans Thai", "IBM Plex Sans", system-ui, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.5rem;
+  --text-display: 3.5rem;
+
+  --leading-tight: 1.3;
+  --leading-normal: 1.7;
+
+  /* --- Spacing (8px base) --- */
+  --space-xs: 0.25rem;
+  /* 4px  */
+  --space-sm: 0.5rem;
+  /* 8px  */
+  --space-md: 1rem;
+  /* 16px */
+  --space-lg: 1.5rem;
+  /* 24px */
+  --space-xl: 2rem;
+  /* 32px */
+  --space-2xl: 3rem;
+  /* 48px */
+  --space-3xl: 4rem;
+  /* 64px */
+  --space-4xl: 5rem;
+  /* 80px */
+
+  /* DESIGN.md §8 – Space 1..24 (ขั้นละ 4px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* --- Radius / Shadow --- */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(36, 27, 50, 0.08);
+  --shadow-md: 0 8px 24px rgba(36, 27, 50, 0.12);
+  --shadow-lg: 0 18px 44px rgba(24, 16, 40, 0.28);
+
+  /* --- Layout --- */
+  --container-max: 75rem;
+  /* 1200px */
+  --container-pad: 1.25rem;
+  --header-height: 4.5rem;
+  /* ระยะขอบซ้าย–ขวาของแถบนำทาง (โลโก้ / ไอคอนเมนู)
+     ใช้ค่าเดียวกันกับส่วนข่าว เพื่อให้เนื้อหาชิดขอบตรงกับ Tab bar */
+  --edge-pad: clamp(0.75rem, 1.2vw, 1.25rem);
+
+  /* --- Motion --- */
+  --duration: 180ms;
+  --ease: cubic-bezier(0.2, 0, 0.2, 1);
+
+  /* --- Z-index --- */
+  --z-header: 100;
+  --z-drawer: 200;
+  /* ประชาสัมพันธ์ลอย: อยู่เหนือ header แต่ใต้ drawer */
+  --z-promo: 150;
+  /* ป๊อปอัพประชาสัมพันธ์: อยู่เหนือทุกเลเยอร์ */
+  --z-promo-modal: 330;
+
+  /* --- Search field ---
+     ช่องค้นหาลอยอยู่บนภาพฮีโร่ จึงใช้ชุดสีชุดเดียวกันทั้ง Light/Dark
+     เพื่อให้หน้าตาเหมือนกันทุกโหมด (ไม่ถูก override ในธีมมืด) */
+  --search-field-bg: #EDE5F4;
+  --search-field-border: #FFFFFF;
+  --search-field-text: #3B0A6B;
+  --search-field-placeholder: #6B6375;
+  --search-field-focus: #3B0A6B;
+  --search-field-ring: rgba(59, 10, 107, 0.2);
+  --search-btn-bg: #3B0A6B;
+  --search-btn-bg-hover: #2A0750;
+  --search-btn-text: #FAF9F6;
+
+  /* --- Font size control (A- / A / A+) ---
+     ขอบม่วง + พื้นขาว ใช้หน้าตาเดียวกันทั้ง Light/Dark */
+  --font-scale: 1;
+  --font-control-bg: #FFFFFF;
+  --font-control-border: #CBBBE8;
+  --font-control-text: #3B0A6B;
+  --font-control-hover: #EDE5F4;
+
+  /* --- เส้นใต้ header --- */
+  --header-line: #3B0A6B;
+}
+
+/* ==========================================================================
+   Dark Mode – Deep Amethyst & Soft Gold
+   ========================================================================== */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #050505;
+  /* DESIGN.md §2.1: ปุ่มหลัก ลิงก์ ไอคอน และสถานะ Active ใช้ Golden Amber */
+  --color-primary: #FBBF24;
+  --color-primary-hover: #FCD05C;
+  --color-primary-ink: #FBBF24;
+  --color-primary-soft: #1B1025;
+  --color-accent: #FBBF24;
+  --color-accent-strong: #FBBF24;
+  --color-accent-text: #FBBF24;
+  --color-accent-soft: rgba(251, 191, 36, 0.18);
+  --color-surface: #1B1025;
+  --color-surface-secondary: #1B1025;
+  --color-panel: #1B1025;
+  --color-section: #3B0A6B;
+  --color-text: #FAF9F6;
+  --color-text-secondary: #CFC4DB;
+  --color-border: #3B0A6B;
+  --color-on-primary: #050505;
+
+  --color-focus: #FBBF24;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.6);
+
+  /* โหมดมืด: ไม่เพิ่มเส้นใต้ header (ตามที่ระบุให้เพิ่มเฉพาะโหมดสว่าง) */
+  --header-line: transparent;
+}

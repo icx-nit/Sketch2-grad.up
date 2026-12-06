@@ -1,0 +1,80 @@
+/* ==========================================================================
+   intro.css
+   อินโทรก่อนเข้าสู่เว็บไซต์ (เข้าครั้งแรกหรือรีเฟรชหน้า)
+   ลำดับ: วิดีโอเต็มจอ 1.5 วินาที → ม่านวิดีโอเปิดออกเข้าหน้าแรก
+   ภาพม่านวาดบน canvas ใน js/core/intro.js (ใช้ภาพวิดีโอเองเป็นผืนม่าน)
+   ========================================================================== */
+
+html[data-intro="on"] {
+  overflow: hidden;
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: block;
+  overflow: hidden;
+  background: #1B1025;
+  cursor: pointer;
+}
+
+.intro[hidden] {
+  display: none;
+}
+
+/* ก่อน JS ทำงาน: แสดงโปสเตอร์ (เฟรมแรกของวิดีโอ) เพื่อไม่ให้เห็นภาพอื่นแวบก่อน */
+html[data-intro-mode="full"] .intro {
+  background: #1B1025 url("../../assets/images/hero/intro-cover-desktop-v2.webp?v=20261206a") center / cover no-repeat;
+}
+
+/* จอแนวตั้ง (มือถือ): โปสเตอร์แนวตั้งของวิดีโอมือถือ */
+@media (max-aspect-ratio: 1/1) {
+  html[data-intro-mode="full"] .intro {
+    background-image: url("../../assets/images/hero/intro-cover-mobile-v2.webp?v=20261206a");
+    background-size: cover;
+    background-position: center;
+  }
+}
+
+/* เริ่มวาดม่านแล้ว: พื้นโปร่งใส ให้เห็นหน้าแรกจริงตอนม่านเปิด */
+html[data-intro-mode="full"] .intro.intro--curtain {
+  background: transparent !important;
+}
+
+.intro__curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* วิดีโอต้นฉบับ: ไม่แสดงตรงๆ ใช้เป็นแหล่งภาพให้ผืนม่าน */
+.intro__source {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 2px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* จางหายเข้าสู่หน้าเว็บ (เมื่อจบหรือผู้ใช้กดข้าม) */
+.intro--done {
+  opacity: 0;
+  transition: opacity 440ms var(--ease);
+}
+
+/* เปลี่ยนหน้าในแท็บเดิม: ไม่แสดงอินโทร */
+html[data-intro-mode="none"] .intro {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro--done {
+    transition: none;
+  }
+}

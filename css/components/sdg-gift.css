@@ -1,0 +1,67 @@
+/* MOCKUP: SDG กล่องของขวัญ (ย่อไว้ซ้าย) + การ์ดกระโดดออกทางขวา — ไม่ใช่ไฟล์จริงของโปรเจกต์ */
+/* แสดงเฉพาะหน้า "ข่าวทั้งหมด" (js/components/news-book.js ใส่คลาส nv-list ให้ html) */
+.sdgs{display:none}
+html.nv-list .sdgs{display:block}
+.sdgs{--cw:clamp(56px,6vw,84px);--gap:10px;position:relative;padding:44px 16px 59px;overflow-x:clip}
+html.nv-mode .sdgs{margin-top:-85px}
+.sdgs__in{position:relative;display:flex;align-items:center;justify-content:flex-start;gap:clamp(14px,2.4vw,36px);width:100%;max-width:1206px;margin:0 auto}
+.sdgs__cards{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:var(--gap);flex:0 1 calc(7*var(--cw) + 6*var(--gap));min-width:0;margin:0;padding:0;list-style:none}
+.sdgs__li{width:var(--cw);height:var(--cw)}
+.sdgs__c{display:block;width:100%;height:100%;overflow:hidden;border-radius:9px;border:1.5px solid rgba(255,255,255,.95);background:#fff;box-shadow:0 8px 16px -10px rgba(40,6,70,.55);opacity:0;will-change:transform,opacity}
+.sdgs__c img{display:block;width:100%;height:100%;object-fit:cover}
+.gb{order:-1;flex:none;position:relative;width:clamp(116px,14vw,196px);aspect-ratio:1}
+.gb>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.gb__in{z-index:1}
+.gb__body{z-index:3}
+.gb__lid{z-index:4;transform-origin:50% 55%;transition:transform .7s cubic-bezier(.3,1.35,.5,1)}
+.sdgs.is-open .gb__lid{transform:translate(-8%,-26%) rotate(-12deg)}
+/* ประกายดาววิบวับรอบกล่อง */
+.gb__fx{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:visible}
+.gb__st{position:absolute;display:block;aspect-ratio:1;fill:#FBBF24;opacity:.4;transform:scale(.5);animation:gbTw 2.4s ease-in-out infinite}
+.gb__st--w{fill:#FFF6D6}
+.gb__st svg{display:block;width:100%;height:100%}
+@keyframes gbTw{0%,100%{opacity:.25;transform:scale(.35) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+@media (max-width:600px){.sdgs{--cw:58px;--gap:8px;padding:34px 12px 52px}.sdgs__in{gap:10px}.gb{width:104px}.sdgs__cards{flex:1 1 0}}
+@media (prefers-reduced-motion:reduce){.gb__lid{transition:none}.gb__st{animation:none;opacity:1;transform:scale(.8)}}
+.sdgs.is-static .sdgs__c{opacity:1}
+@media (max-width:600px){html.nv-mode .sdgs{margin-top:-66px}}
+
+/* ===== SDG ในหน้าซ้ายของสมุดข่าวทั้งหมด (ใต้ช่องค้นหา ผ่าน slot="sdg-book") ===== */
+html.nv-mode .sdgs[slot="sdg-book"]{
+  --cw:clamp(42px,3.3vw,56px);
+  --gap:7px;
+  margin-top:0 !important;
+  padding:14px 14px 12px !important;
+  border-radius:16px;
+  background:rgba(59,10,107,.035);
+  border:1px dashed rgba(217,119,6,.36);
+  overflow:visible;
+}
+html[data-theme="dark"].nv-mode .sdgs[slot="sdg-book"]{
+  background:rgba(255,255,255,.04);
+  border-color:rgba(251,191,36,.34);
+}
+html.nv-mode .sdgs[slot="sdg-book"] .sdgs__in{
+  gap:clamp(10px,1.2vw,18px);
+  max-width:none;
+}
+html.nv-mode .sdgs[slot="sdg-book"] .gb{
+  width:clamp(88px,7.8vw,132px);
+}
+html.nv-mode .sdgs[slot="sdg-book"] .sdgs__cards{
+  flex:1 1 0;
+  gap:var(--gap);
+}
+html.nv-mode .sdgs[slot="sdg-book"] .sdgs__c{
+  border-radius:7px;
+  border-width:1px;
+}
+@media (max-width:680px){
+  html.nv-mode .sdgs[slot="sdg-book"]{
+    --cw:38px;
+    --gap:6px;
+    padding:12px 10px 10px !important;
+  }
+  html.nv-mode .sdgs[slot="sdg-book"] .sdgs__in{gap:10px}
+  html.nv-mode .sdgs[slot="sdg-book"] .gb{width:82px}
+}

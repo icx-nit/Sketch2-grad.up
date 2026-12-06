@@ -12,31 +12,38 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=K2D:wght@600;700;800&family=Noto+Serif+Thai:wght@400;600;700&display=swap"
     rel="stylesheet">
 
   <!-- โหลดภาพอนิเมชั่นเปิดหน้าและโลโก้ล่วงหน้า -->
-  <link rel="preload" as="image" href="assets/images/ปก.png" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/images/grad-logo.png">
+  <link rel="preload" as="image" href="assets/images/hero/intro-cover-desktop-v2.webp?v=20261206a" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/images/hero/intro-cover-mobile-v2.webp?v=20261206a" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/images/brand/grad-logo.png?v=20261130">
 
-  <link rel="stylesheet" href="css/variables.css?v=20261123a">
-  <link rel="stylesheet" href="css/reset.css?v=20261121b">
-  <link rel="stylesheet" href="css/style.css?v=20261126a">
-  <link rel="stylesheet" href="css/components.css?v=20261125b">
-  <link rel="stylesheet" href="css/promo.css?v=20261125c">
-  <link rel="stylesheet" href="css/news.css?v=20261125k">
-  <link rel="stylesheet" href="css/calendar.css?v=20261126a">
-  <link rel="stylesheet" href="css/stats.css?v=20261119d">
-  <link rel="stylesheet" href="css/stats-dashboard.css?v=20261123f">
-  <link rel="stylesheet" href="css/support.css?v=20261119b">
-  <link rel="stylesheet" href="css/footer.css?v=20261126a">
-  <link rel="stylesheet" href="css/intro.css?v=20261122a">
-  <link rel="stylesheet" href="css/animations.css?v=20261125b">
-  <link rel="stylesheet" href="css/responsive.css?v=20261119a">
-  <link rel="stylesheet" href="css/header.css?v=20261123j">
+  <link rel="stylesheet" href="css/base/variables.css?v=20261130p19">
+  <link rel="stylesheet" href="css/base/reset.css?v=20261130p19">
+  <link rel="stylesheet" href="css/base/style.css?v=20261205a">
+  <link rel="stylesheet" href="css/components/components.css?v=20261130p19">
+  <link rel="stylesheet" href="css/components/promo.css?v=20261204a">
+  <link rel="stylesheet" href="css/components/news.css?v=20261202ic">
+  <link rel="stylesheet" href="css/components/calendar.css?v=20261206b">
+  <link rel="stylesheet" href="css/components/stats.css?v=20261202a">
+  <link rel="stylesheet" href="css/components/stats-dashboard.css?v=20261202id">
+  <link rel="stylesheet" href="css/components/support.css?v=20261130p19">
+  <link rel="stylesheet" href="css/components/footer.css?v=20261130p19">
+  <link rel="stylesheet" href="css/components/intro.css?v=20261206a">
+  <link rel="stylesheet" href="css/base/animations.css?v=20261130p19">
+  <link rel="stylesheet" href="css/base/responsive.css?v=20261130p19">
+  <link rel="stylesheet" href="css/components/header.css?v=20261205a">
+  <link rel="stylesheet" href="css/components/news-book.css?v=20261206a">
+  <link rel="stylesheet" href="css/components/news-grad.css?v=20261202i">
+  <link rel="stylesheet" href="css/components/sdg-gift.css?v=20261206a">
+  <link rel="stylesheet" href="css/components/stats-board.css?v=20261202o">
+  <link id="nv-shadow-css" rel="prefetch" as="style" href="css/components/news-book-shadow.css?v=20261206e">
+  <link id="nv-detail-css" rel="prefetch" as="style" href="css/components/news-detail.css?v=20261206b">
 
   <!-- โหลดก่อน paint เพื่อไม่ให้จอกระพริบตอนสลับธีม -->
-  <script src="js/theme.js?v=20261121b"></script>
+  <script src="js/core/theme.js?v=20261121b"></script>
 
   <!-- ซ่อนประกาศไว้ก่อน แล้วค่อยให้เลื่อนขึ้นเมื่อผู้ใช้เริ่มเลื่อนเว็บ -->
   <script>
@@ -85,7 +92,22 @@
   </script>
   <!-- ล็อกการเลื่อนหน้าตั้งแต่ก่อน paint จนอนิเมชั่นเปิดหน้าเสร็จ -->
   <script>
-    document.documentElement.setAttribute("data-intro", "on");
+    /* โหมดอินโทร: full = เข้าครั้งแรกหรือรีเฟรชหน้า (วิดีโอ 1.5 วินาที + ม่านวิดีโอเปิด), none = เปลี่ยนหน้าในแท็บเดิม (ไม่แสดง) */
+    (function () {
+      var mode = "full";
+      try {
+        var seen = window.sessionStorage.getItem("gu-intro-seen") === "1";
+        var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        var reload = nav ? nav.type === "reload" : !!(window.performance && performance.navigation && performance.navigation.type === 1);
+        if (seen) { mode = reload ? "full" : "none"; }
+        window.sessionStorage.setItem("gu-intro-seen", "1");
+      } catch (e) { }
+      /* ลิงก์เข้ารายละเอียดข่าวโดยตรง (#news-...) ไม่แสดงอินโทร/ม่านโชว: ม่านแสดงเฉพาะตอนเปิดเว็บ */
+      if (/^#news-(?!links$)/.test(window.location.hash || "")) { mode = "none"; }
+      var root = document.documentElement;
+      root.setAttribute("data-intro-mode", mode);
+      if (mode !== "none") { root.setAttribute("data-intro", "on"); }
+    })();
   </script>
   <noscript>
     <style>
@@ -101,24 +123,8 @@
 </head>
 
 <body>
-  <!-- อนิเมชั่นก่อนเข้าสู่เว็บไซต์: ภาพเต็ม → เปิดกลาง → โลโก้บนพื้นขาว + กลีบดอกไม้ -->
-  <div class="intro" data-intro-screen aria-hidden="true">
-    <div class="intro__half intro__half--left" aria-hidden="true"></div>
-    <div class="intro__half intro__half--right" aria-hidden="true"></div>
-    <div class="intro__logo" aria-hidden="true">
-      <img src="assets/images/grad-logo.png" alt="" width="400" height="200" decoding="async">
-    </div>
-    <div class="intro__petals" aria-hidden="true">
-      <span class="intro__petal intro__petal--1"></span>
-      <span class="intro__petal intro__petal--2"></span>
-      <span class="intro__petal intro__petal--3"></span>
-      <span class="intro__petal intro__petal--4"></span>
-      <span class="intro__petal intro__petal--5"></span>
-      <span class="intro__petal intro__petal--6"></span>
-      <span class="intro__petal intro__petal--7"></span>
-      <span class="intro__petal intro__petal--8"></span>
-    </div>
-  </div>
+  <!-- อินโทรก่อนเข้าเว็บไซต์: วิดีโอ 1.5 วินาที → ม่านวิดีโอเปิดเข้าหน้าแรก (วาดบน canvas โดย js/core/intro.js) -->
+  <div class="intro" data-intro-screen aria-hidden="true"></div>
 
   <!-- SVG clip-path สำหรับขอบโค้ง Tab bar -->
   <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
@@ -139,7 +145,7 @@
 
       <!-- โลโก้ GRAD UP -->
       <a class="brand" href="index.html">
-        <img class="brand__logo" src="assets/images/grad-logo.png" alt="GRAD UP">
+        <picture class="brand__picture"><img class="brand__logo" src="assets/images/brand/grad-logo.png?v=20261130" alt="GRAD UP"></picture>
       </a>
 
       <!-- เมนูกลาง -->
@@ -156,9 +162,7 @@
               aria-controls="menu-announcements">
               <span data-i18n="nav.announcements">บริการวิชาการ</span>
               <svg class="nav-link__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
             </button>
             <ul class="dropdown" id="menu-announcements">
               <li>
@@ -217,9 +221,7 @@
               aria-controls="menu-systems">
               <span data-i18n="nav.systems">ระบบอื่นๆ</span>
               <svg class="nav-link__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
             </button>
             <ul class="dropdown" id="menu-systems">
               <li>
@@ -241,9 +243,7 @@
               aria-controls="menu-journal">
               <span data-i18n="nav.journal">ฐานข้อมูล</span>
               <svg class="nav-link__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
             </button>
             <ul class="dropdown dropdown--wide" id="menu-journal">
               <li>
@@ -324,7 +324,7 @@
           <button class="font-size__act" type="button" data-font="reset" data-font-act
             aria-label="ขนาดตัวอักษรปกติ" data-i18n-aria-label="action.fontReset">A</button>
           <button class="font-size__chev" type="button" aria-expanded="false" aria-controls="font-size-menu"
-            aria-label="เลือกขนาดตัวอักษร" data-i18n-aria-label="action.fontGroup" data-font-toggle><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+            aria-label="เลือกขนาดตัวอักษร" data-i18n-aria-label="action.fontGroup" data-font-toggle><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
           <div class="font-size__menu" id="font-size-menu" hidden>
             <button class="font-size__btn" type="button" data-font-pick="increase" aria-label="เพิ่มขนาดตัวอักษร"
               data-i18n-aria-label="action.fontIncrease">A+</button>
@@ -337,11 +337,7 @@
 
         <button class="lang-btn" type="button" data-lang-toggle>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="9"></circle>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"></path>
-          </svg>
+            stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
           <span class="visually-hidden" data-i18n="action.language">เปลี่ยนภาษา</span>
           <span class="lang-btn__badge" data-lang-badge lang="th" aria-hidden="true">TH</span>
         </button>
@@ -349,28 +345,18 @@
         <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="สลับโหมดมืดและสว่าง"
           data-i18n-aria-label="action.theme">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3A6.5 6.5 0 0 0 21 12.8Z"></path>
-          </svg>
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path
-              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41">
-            </path>
-          </svg>
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
         </button>
 
         <button class="icon-btn" type="button" data-search-toggle aria-expanded="false" aria-controls="site-search"
           aria-label="ค้นหา" data-i18n-aria-label="action.search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <circle cx="11" cy="11" r="7"></circle>
-            <line x1="16.65" y1="16.65" x2="21" y2="21"></line>
-          </svg>
+            stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
         </button>
 
-        <a class="btn btn--primary header-login" href="login.html" data-i18n="drawer.login">เข้าสู่ระบบ</a>
+        <a class="btn btn--primary header-login" href="pages/login.html" data-i18n="drawer.login">เข้าสู่ระบบ</a>
       </div>
     </div>
 
@@ -402,8 +388,14 @@
           <h1 class="visually-hidden" data-i18n="hero.title">มหาวิทยาลัยพะเยา</h1>
           <p class="visually-hidden">UP GRADUATE · UNIVERSITY OF PHAYAO</p>
           <p class="visually-hidden" data-i18n="hero.tagline">ก้าวสู่อนาคต...ไปด้วยกัน</p>
-          <img class="hero__image" src="assets/images/hero-cover-2569-v3.png?v=20261125c"
-            alt="บัณฑิตมหาวิทยาลัยพะเยากระทบหมวกในพิธีสำเร็จการศึกษา">
+          <!-- ปกหน้าแรกเป็นภาพนิ่ง (เดิมเป็นวิดีโอดอกฟ้ามุ่ย ไฟล์ยังอยู่ใน assets/video/) -->
+          <!-- มือถือ (≤767px) ใช้ภาพแนวตั้ง hero-cover-mobile-2569.webp -->
+          <picture>
+            <source media="(max-width: 767px)" srcset="assets/images/hero/hero-cover-mobile-2569-v2.webp?v=20261206a" width="941" height="1672">
+            <img class="hero__image" src="assets/images/hero/hero-cover-2569-v9.webp?v=20261206b"
+              width="1672" height="941" fetchpriority="high"
+              alt="บัณฑิตมหาวิทยาลัยพะเยากระทบหมวกหน้าอาคารมหาวิทยาลัยในยามเช้า">
+          </picture>
         </div>
       </div>
 
@@ -414,18 +406,16 @@
             <span class="announce__title-text" data-i18n="section.announceTitle">ประกาศ</span>
           </h2>
 
+          <div class="announce__carousel" data-announce-carousel>
+            <button class="announce__arrow announce__arrow--prev" type="button" data-announce-prev aria-label="ประกาศก่อนหน้า" data-i18n-aria-label="announce.prev" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
           <ul class="announce__grid">
             <li>
-              <a class="announce-card" href="announce-command.html">
+              <a class="announce-card" href="pages/announcements/announce-command.html">
                 <span class="announce-card__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round" focusable="false">
-                    <path d="M5 22h14"></path>
-                    <path
-                      d="M19.27 13.73A2.5 2.5 0 0 0 17.5 13h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5c0-.66-.26-1.3-.73-1.77Z">
-                    </path>
-                    <path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13"></path>
-                  </svg>
+                    stroke-linejoin="round" focusable="false"><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13"/><path d="M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z"/><path d="M5 22h14"/></svg>
                 </span>
                 <span class="announce-card__label"
                   data-i18n="section.appointment">คำสั่งแต่งตั้งอาจารย์บัณฑิตศึกษา</span>
@@ -433,73 +423,56 @@
             </li>
 
             <li>
-              <a class="announce-card" href="announce-form.html" rel="noopener noreferrer">
+              <a class="announce-card" href="pages/announcements/announce-form.html" rel="noopener noreferrer">
                 <span class="announce-card__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round" focusable="false">
-                    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
-                    <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
-                    <path d="M10 9H8"></path>
-                    <path d="M16 13H8"></path>
-                    <path d="M16 17H8"></path>
-                  </svg>
+                    stroke-linejoin="round" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
                 </span>
                 <span class="announce-card__label" data-i18n="section.forms">แบบฟอร์ม</span>
               </a>
             </li>
 
             <li>
-              <a class="announce-card" href="announce-guidebook.html" rel="noopener noreferrer">
+              <a class="announce-card" href="pages/announcements/announce-guidebook.html" rel="noopener noreferrer">
                 <span class="announce-card__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round" focusable="false">
-                    <path d="M12 7v14"></path>
-                    <path
-                      d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z">
-                    </path>
-                  </svg>
+                    stroke-linejoin="round" focusable="false"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg>
                 </span>
                 <span class="announce-card__label" data-i18n="section.manual">คู่มือบัณฑิตศึกษา</span>
               </a>
             </li>
 
             <li>
-              <a class="announce-card" href="announce-scholarship.html" rel="noopener noreferrer">
+              <a class="announce-card" href="pages/announcements/announce-scholarship.html" rel="noopener noreferrer">
                 <span class="announce-card__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round" focusable="false">
-                    <rect width="20" height="12" x="2" y="6" rx="2"></rect>
-                    <circle cx="12" cy="12" r="2"></circle>
-                    <path d="M6 12h.01M18 12h.01"></path>
-                  </svg>
+                    stroke-linejoin="round" focusable="false"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
                 </span>
                 <span class="announce-card__label" data-i18n="section.grant">ทุนอุดหนุนการทำวิทยานิพนธ์</span>
               </a>
             </li>
 
             <li>
-              <a class="announce-card" href="announce-exam.html" rel="noopener noreferrer">
+              <a class="announce-card" href="pages/announcements/announce-exam.html" rel="noopener noreferrer">
                 <span class="announce-card__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round" focusable="false">
-                    <path d="M8 2v4"></path>
-                    <path d="M16 2v4"></path>
-                    <rect width="18" height="18" x="3" y="4" rx="2"></rect>
-                    <path d="M3 10h18"></path>
-                    <path d="m9 16 2 2 4-4"></path>
-                  </svg>
+                    stroke-linejoin="round" focusable="false"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="m9 15 2 2 4-4"/></svg>
                 </span>
                 <span class="announce-card__label" data-i18n="section.exams">การสอบต่าง ๆ</span>
               </a>
             </li>
           </ul>
+            <button class="announce__arrow announce__arrow--next" type="button" data-announce-next aria-label="ประกาศถัดไป" data-i18n-aria-label="announce.next">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
         </div>
       </section>
     </div>
 
     <!-- ชั้นที่ 2: ข่าวสารและประกาศ (การ์ดเดียว: หัวข้อ + "ดูข่าวทั้งหมด" + รายการข่าว)
-         คู่กับลิงก์ที่เกี่ยวข้อง — เนื้อหาสร้างด้วย js/news.js
-         เข้าถึงได้หลังประกาศเลื่อนขึ้นแล้วเท่านั้น (ดู js/main.js) -->
+         คู่กับลิงก์ที่เกี่ยวข้อง — เนื้อหาสร้างด้วย js/components/news.js
+         เข้าถึงได้หลังประกาศเลื่อนขึ้นแล้วเท่านั้น (ดู js/core/main.js) -->
     <section class="news news--links" id="news-links" aria-labelledby="news-links-title" data-news-links-section>
   <div class="news-flowers" aria-hidden="true">
       <span class="news-flower" style="--x:2%;--y:12%;--s:96px;--d:18s;--delay:0s;--rot:-12deg;--op:0.55" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#orchid-flower"/></svg></span>
@@ -573,24 +546,97 @@
           <aside class="news-links" aria-labelledby="news-links-title">
             <h3 class="news-links__title" id="news-links-title">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <path d="M9.5 14.5 14.5 9.5"></path>
-                <path d="M11 6.5 12.4 5a4.2 4.2 0 0 1 6 6L17 12.4"></path>
-                <path d="M13 17.5 11.6 19a4.2 4.2 0 0 1-6-6L7 11.6"></path>
-              </svg>
+                stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 6 1.5-1.5a5 5 0 018.415 3.51A5 5 0 0119.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 01-8.415-3.51A5 5 0 014.5 12.5L6 11"/><path d="m9 15 6-6"/></svg>
               <span data-i18n="news.linksTitle">หน่วยงานอื่นๆ</span>
             </h3>
             <ul class="news-links__list" data-news-links></ul>
           </aside>
 
-          <aside class="news-contact" aria-labelledby="news-contact-title">
+            <aside class="news-announce" aria-labelledby="news-announce-title">
+              <h3 class="news-links__title" id="news-announce-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/></svg>
+                <span data-i18n="section.announceTitle">ประกาศ</span>
+              </h3>
+              <ul class="news-box__list">
+              <li>
+                <a class="news-box__item" href="pages/announcements/announce-command.html">
+                  <span class="news-box__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13"/><path d="M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z"/><path d="M5 22h14"/></svg></span>
+                  <span class="news-box__text">
+                    <span class="news-box__name" data-i18n="section.appointment">คำสั่งแต่งตั้งอาจารย์บัณฑิตศึกษา</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="news-box__item" href="pages/announcements/announce-form.html">
+                  <span class="news-box__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span>
+                  <span class="news-box__text">
+                    <span class="news-box__name" data-i18n="section.forms">แบบฟอร์ม</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="news-box__item" href="pages/announcements/announce-guidebook.html">
+                  <span class="news-box__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg></span>
+                  <span class="news-box__text">
+                    <span class="news-box__name" data-i18n="section.manual">คู่มือบัณฑิตศึกษา</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="news-box__item" href="pages/announcements/announce-scholarship.html">
+                  <span class="news-box__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></span>
+                  <span class="news-box__text">
+                    <span class="news-box__name" data-i18n="section.grant">ทุนอุดหนุนการทำวิทยานิพนธ์</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="news-box__item" href="pages/announcements/announce-exam.html">
+                  <span class="news-box__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="m9 15 2 2 4-4"/></svg></span>
+                  <span class="news-box__text">
+                    <span class="news-box__name" data-i18n="section.exams">การสอบต่าง ๆ</span>
+                  </span>
+                </a>
+              </li>
+              </ul>
+            </aside>
+
+          <div class="news-side">
+            <aside class="news-systems" aria-labelledby="news-systems-title">
+              <h3 class="news-links__title" id="news-systems-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                <span data-i18n="nav.systems">ระบบอื่นๆ</span>
+              </h3>
+              <ul class="news-box__list">
+              <li>
+                <a class="news-box__item" href="https://app.ithesis.co/" target="_blank" rel="noopener noreferrer">
+                  <span class="news-box__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span>
+                  <span class="news-box__text">
+                    <span class="news-box__name" data-i18n="drawer.ithesis">iThesis</span>
+                    <span class="news-box__host">app.ithesis.co</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="news-box__item" href="https://doga.up.ac.th/emeeting" target="_blank" rel="noopener noreferrer">
+                  <span class="news-box__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></span>
+                  <span class="news-box__text">
+                    <span class="news-box__name" data-i18n="drawer.upmeeting">UP-Meeting</span>
+                    <span class="news-box__host">doga.up.ac.th/emeeting</span>
+                  </span>
+                </a>
+              </li>
+              </ul>
+            </aside>
+
+            <aside class="news-contact" aria-labelledby="news-contact-title">
             <h3 class="news-links__title" id="news-contact-title">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
               <span><span class="lang-th">ติดต่อเรา</span><span class="lang-en">Contact Us</span></span>
             </h3>
             <ul class="news-contact__list">
               <li class="news-contact__item">
-                <span class="news-links__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+                <span class="news-links__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span>
                 <div class="news-contact__text">
                   <span class="news-contact__label"><span class="lang-th">ที่อยู่</span><span class="lang-en">Address</span></span>
                   <p class="news-contact__value"><span class="lang-th">กองบริการการศึกษา มหาวิทยาลัยพะเยา</span><span class="lang-en">Division of Educational Services, University of Phayao</span></p>
@@ -598,14 +644,14 @@
                 </div>
               </li>
               <li class="news-contact__item">
-                <span class="news-links__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+                <span class="news-links__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg></span>
                 <div class="news-contact__text">
                   <span class="news-contact__label"><span class="lang-th">โทรศัพท์</span><span class="lang-en">Phone</span></span>
                   <p class="news-contact__value"><a href="tel:+6654466666">054-466-666 ต่อ 1831, 1832</a></p>
                 </div>
               </li>
               <li class="news-contact__item">
-                <span class="news-links__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+                <span class="news-links__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></span>
                 <div class="news-contact__text">
                   <span class="news-contact__label"><span class="lang-th">อีเมล</span><span class="lang-en">Email</span></span>
                   <p class="news-contact__value"><a href="mailto:grad@up.ac.th">grad@up.ac.th</a></p>
@@ -613,6 +659,7 @@
               </li>
             </ul>
           </aside>
+          </div>
         </div>
       </div>
     </section>
@@ -626,75 +673,84 @@
           <span class="calendar-section__rule" aria-hidden="true"></span>
         </div>
 
-        <div class="calendar__layout" data-calendar-layout>
-          <div class="calendar__panel">
-            <div class="calendar__toolbar">
-              <button class="calendar__month-button" type="button" data-calendar-prev aria-label="เดือนก่อนหน้า"
-                data-i18n-aria-label="calendar.previous">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" aria-hidden="true" focusable="false">
-                  <path d="m15 18-6-6 6-6"></path>
-                </svg>
-              </button>
-              <h3 class="calendar__month" id="calendar-month-label" data-calendar-month aria-live="polite"></h3>
-              <button class="calendar__month-button" type="button" data-calendar-next aria-label="เดือนถัดไป"
-                data-i18n-aria-label="calendar.next">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" aria-hidden="true" focusable="false">
-                  <path d="m9 18 6-6-6-6"></path>
-                </svg>
-              </button>
-            </div>
+        <div class="cb" data-calendar-layout>
+          <div class="cb__frame">
+            <div class="cb__coil" aria-hidden="true"></div>
+            <div class="cb__book" data-calendar-book>
 
-            <div class="calendar__subhead">
-              <p class="calendar__prompt" data-calendar-prompt data-i18n="calendar.prompt">
-                เลือกวันที่เพื่อดูรายละเอียดกำหนดการ
-              </p>
-            </div>
+              <!-- หน้าซ้าย: ปฏิทินรายเดือน -->
+              <div class="cb__leaf cb__leaf--grid">
+                <div class="cb__head">
+                  <div class="cb__year" aria-hidden="true"><small data-i18n="calendar.academicYear">ปีการศึกษา</small><b data-calendar-year></b></div>
+                  <div class="cb__titlecol">
+                    <p class="cb__title" data-i18n="calendar.cover">ปฏิทินการศึกษา มหาวิทยาลัยพะเยา</p>
+                    <h3 class="cb__month" id="calendar-month-label" data-calendar-month aria-live="polite"></h3>
+                  </div>
+                  <div class="cb__nav">
+                    <button class="cb__round" type="button" data-calendar-prev aria-label="เดือนก่อนหน้า"
+                      data-i18n-aria-label="calendar.previous">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
+                    <button class="cb__round" type="button" data-calendar-next aria-label="เดือนถัดไป"
+                      data-i18n-aria-label="calendar.next">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>
+                    </button>
+                  </div>
+                </div>
 
-            <ul class="calendar__legend" aria-label="สีของกำหนดการ">
-              <li><span class="calendar__legend-dot calendar__legend-dot--holiday" aria-hidden="true"></span><span data-i18n="calendar.legend.holiday">วันหยุดราชการ / นักขัตฤกษ์ / งดการเรียนการสอน</span></li>
-              <li><span class="calendar__legend-dot calendar__legend-dot--registrar" aria-hidden="true"></span><span data-i18n="calendar.legend.registrar">ช่วงเวลาสำคัญทางทะเบียน</span></li>
-              <li><span class="calendar__legend-dot calendar__legend-dot--term" aria-hidden="true"></span><span data-i18n="calendar.legend.term">เปิด-ปิดภาคเรียน / ช่วงสอบ</span></li>
-              <li><span class="calendar__legend-dot calendar__legend-dot--activity" aria-hidden="true"></span><span data-i18n="calendar.legend.activity">กิจกรรมนักศึกษา / คำร้องทั่วไป</span></li>
-            </ul>
-            <div class="calendar__weekdays" data-calendar-weekdays role="row"></div>
-            <div class="calendar__grid" data-calendar-grid role="grid" aria-labelledby="calendar-month-label"></div>
+                <div class="cb__promptrow">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
+                  <p class="cb__prompt" data-calendar-prompt data-i18n="calendar.prompt">
+                    เลือกวันที่เพื่อดูรายละเอียดกำหนดการ
+                  </p>
+                </div>
+                <p class="cb__hint" data-i18n="calendar.swipe">เลื่อนซ้าย-ขวาเพื่อดูครบทุกวัน</p>
+
+                <div class="cb__scroll">
+                  <div class="cb__weekdays" data-calendar-weekdays role="row"></div>
+                  <div class="cb__grid" data-calendar-grid role="grid" aria-labelledby="calendar-month-label"></div>
+                </div>
+
+                <ul class="cb__legend" aria-label="สีของกำหนดการ" data-i18n-aria-label="calendar.legend.title">
+                  <li class="cb__legend-title" data-i18n="calendar.legend.title">สีของกิจกรรม</li>
+                  <li class="cb__lg cb__cat--holiday"><i aria-hidden="true"></i><span data-i18n="calendar.legend.holiday">วันหยุดราชการ / นักขัตฤกษ์ / งดการเรียนการสอน</span></li>
+                  <li class="cb__lg cb__cat--registrar"><i aria-hidden="true"></i><span data-i18n="calendar.legend.registrar">ช่วงเวลาสำคัญทางทะเบียน</span></li>
+                  <li class="cb__lg cb__cat--term"><i aria-hidden="true"></i><span data-i18n="calendar.legend.term">เปิด-ปิดภาคเรียน / ช่วงสอบ</span></li>
+                  <li class="cb__lg cb__cat--activity"><i aria-hidden="true"></i><span data-i18n="calendar.legend.activity">กิจกรรมนักศึกษา / คำร้องทั่วไป</span></li>
+                </ul>
+              </div>
+
+              <!-- หน้าขวา: ภาพตกแต่ง ↔ หน้ารายละเอียดกิจกรรม (พลิกหน้า) -->
+              <div class="cb__leaf cb__leaf--side" data-calendar-side>
+                <div class="cb__face cb__face--photo">
+                  <img src="assets/images/calendar/calendar-art-gradup-v3.webp?v=20261206a" alt="ภาพตกแต่ง: อาคารมหาวิทยาลัยพะเยา ดอกกล้วยไม้ และบัณฑิตโยนหมวก" width="1672" height="941" loading="lazy" decoding="async">
+                </div>
+
+                <aside class="cb__face cb__face--detail" data-calendar-details aria-labelledby="calendar-selected-date" hidden>
+                  <div class="cb__dh">
+                    <button class="cb__back" type="button" data-calendar-back aria-label="กลับไปปฏิทิน" data-i18n-aria-label="calendar.back">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                      <span class="visually-hidden" data-i18n="calendar.back">กลับไปปฏิทิน</span>
+                    </button>
+                    <h3 class="cb__selected" id="calendar-selected-date" data-calendar-selected-date aria-live="polite"></h3>
+                    <p class="cb__count"><span data-i18n="calendar.detailsKicker">กำหนดการของวันที่เลือก</span> <b data-calendar-count></b></p>
+                  </div>
+                  <div class="cb__dlist" data-calendar-events></div>
+
+                  <div class="cb__empty" data-calendar-empty>
+                    <span class="cb__empty-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></svg>
+                    </span>
+                    <h4 data-i18n="calendar.emptyTitle">ยังไม่มีข้อมูลกำหนดการ</h4>
+                    <p data-i18n="calendar.emptyDescription">
+                      ขณะนี้ยังไม่มีข้อมูลกิจกรรมที่ยืนยันได้สำหรับวันที่นี้
+                    </p>
+                  </div>
+                </aside>
+              </div>
+
+            </div>
           </div>
-
-          <aside class="calendar__details" data-calendar-details aria-labelledby="calendar-selected-date" hidden>
-            <div class="calendar__details-head">
-              <button class="calendar__back" type="button" data-calendar-back>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" aria-hidden="true" focusable="false">
-                  <path d="m15 18-6-6 6-6"></path>
-                </svg>
-                <span data-i18n="calendar.back">กลับไปปฏิทิน</span>
-              </button>
-              <p class="calendar__details-kicker" data-i18n="calendar.detailsKicker">
-                กำหนดการของวันที่เลือก
-              </p>
-            </div>
-
-            <h3 class="calendar__selected-date" id="calendar-selected-date" data-calendar-selected-date
-              aria-live="polite"></h3>
-            <div class="calendar__event-list" data-calendar-events></div>
-
-            <div class="calendar__empty" data-calendar-empty>
-              <span class="calendar__empty-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                  stroke-linejoin="round" focusable="false">
-                  <rect x="3" y="5" width="18" height="16" rx="2"></rect>
-                  <path d="M16 3v4M8 3v4M3 10h18"></path>
-                  <path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01"></path>
-                </svg>
-              </span>
-              <h4 data-i18n="calendar.emptyTitle">ยังไม่มีข้อมูลกำหนดการ</h4>
-              <p data-i18n="calendar.emptyDescription">
-                ขณะนี้ยังไม่มีข้อมูลกิจกรรมที่ยืนยันได้สำหรับวันที่นี้
-              </p>
-            </div>
-          </aside>
         </div>
 
         <!-- Staff Management Modal -->
@@ -709,10 +765,7 @@
               </div>
               <button class="calendar-dialog__close" type="button" data-calendar-dialog-close aria-label="ปิดหน้าต่าง">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" aria-hidden="true" width="20" height="20">
-                  <line x1="18" y1="6" x2="6" y2="18"></line>
-                  <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
+                  stroke-linejoin="round" aria-hidden="true" width="20" height="20"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
               </button>
             </div>
 
@@ -749,7 +802,7 @@
                 <div class="calendar-form__field">
                   <label for="cal-event-link">ลิงก์บริการ / แบบฟอร์ม</label>
                   <input type="text" id="cal-event-link" data-form-link
-                    placeholder="เช่น announce-form.html หรือ https://reg.up.ac.th" />
+                    placeholder="เช่น pages/announcements/announce-form.html หรือ https://reg.up.ac.th" />
                 </div>
 
                 <div class="calendar-form__field">
@@ -788,7 +841,7 @@
             <div class="calendar-dialog__list-wrap">
               <div class="calendar-dialog__list-header">
                 <h4>รายการกำหนดการทั้งหมด (<span data-calendar-event-count>0</span> รายการ)</h4>
-                <input class="calendar-dialog__search" type="search" data-calendar-search
+                <input class="calendar-dialog__search" type="search" data-calendar-search aria-label="ค้นหากำหนดการ"
                   placeholder="ค้นหากำหนดการ..." />
               </div>
               <div class="calendar-dialog__list" data-calendar-table-list></div>
@@ -798,7 +851,7 @@
       </div>
     </section>
 
-    <section class="news" id="news" aria-labelledby="news-title" data-news>
+    <section class="news news--v2" id="news" aria-labelledby="news-title" data-news>
       <div class="news__inner">
         <!-- หัวข้อด้านบนของหน้าข่าว -->
         <div class="news__head">
@@ -806,7 +859,7 @@
           <span class="news__rule" aria-hidden="true"></span>
         </div>
 
-        <div class="news__layout news__layout--list">
+        <div class="news__layout news__layout--list" data-news-legacy hidden>
           <div class="news__feed">
             <section class="news-new" aria-label="ข่าวสารล่าสุด" data-news-new>
               <div class="news-new__head">
@@ -826,24 +879,19 @@
                 </div>
 
               <div class="news-new__ribbon" aria-hidden="true">
-                <img src="assets/images/news-ribbon-v3.png?v=20261125b" alt="" width="320" height="329" decoding="async">
+                <img src="assets/images/news/news-ribbon-v3.png?v=20261125b" alt="" width="320" height="329" decoding="async">
                 <span class="news-new__ribbon-text"><span class="is-th">ใหม่</span><span class="is-en">NEW</span></span>
               </div>
               <div class="news-new__mascot" aria-hidden="true">
-                <img src="assets/images/news-mascot-anim.png?v=20261125c" alt="" width="240" height="295" loading="lazy" decoding="async">
+                <img src="assets/images/news/news-mascot-anim.png?v=20261125c" alt="" width="240" height="295" loading="lazy" decoding="async">
               </div>
             </section>
 
             <section class="news-row" aria-label="ประกาศและข่าวสารทั่วไป" data-news-row>
               <div class="news-row__head">
-                <p class="news__panel-label"><span>ประกาศและข่าวสารทั่วไป</span></p>
+                <p class="news__panel-label"><span>ข่าวสาร</span></p>
                 <button class="news__more news-row__all" type="button" data-news-open>
                   <span data-i18n="news.all">ดูข่าวทั้งหมด</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round" aria-hidden="true" focusable="false">
-                    <path d="M4 12h15"></path>
-                    <path d="m13 6 6 6-6 6"></path>
-                  </svg>
                 </button>
               </div>
               <div class="news-row__body">
@@ -856,8 +904,41 @@
             </section>
           </div>
         </div>
+
+        <!-- ส่วนข่าวแบบสมุดโน้ต (js/components/news-book.js เป็นผู้แสดงผล) -->
+        <div id="nv-home" style="margin-top:1.5rem"></div>
       </div>
     </section>
+
+    <!-- หน้า "ข่าวทั้งหมด" และ "รายละเอียดข่าว" (แสดงแทนเนื้อหาหน้าแรกเมื่อ URL เป็น #news-all หรือ #news-<id>) -->
+    <div id="nv-view">
+      <!-- กล่องของขวัญ SDG (แสดงด้านล่างช่องค้นหาในหน้าซ้ายของสมุดข่าวทั้งหมดผ่าน slot="sdg-book") -->
+      <section class="sdgs" id="sdg-gift" slot="sdg-book" aria-label="เป้าหมายการพัฒนาที่ยั่งยืน (SDG)">
+        <div class="sdgs__in">
+          <ul class="sdgs__cards">
+            <li class="sdgs__li"><span class="sdgs__c"><img src="assets/images/sdg/sdg-1.jpg" width="360" height="360" alt="SDG 1: No Poverty" loading="lazy" decoding="async"></span></li>
+            <li class="sdgs__li"><span class="sdgs__c"><img src="assets/images/sdg/sdg-2.jpg" width="360" height="360" alt="SDG 2: Zero Hunger" loading="lazy" decoding="async"></span></li>
+            <li class="sdgs__li"><span class="sdgs__c"><img src="assets/images/sdg/sdg-3.jpg" width="360" height="360" alt="SDG 3: Good Health and Well-being" loading="lazy" decoding="async"></span></li>
+            <li class="sdgs__li"><span class="sdgs__c"><img src="assets/images/sdg/sdg-4.jpg" width="360" height="360" alt="SDG 4: Quality Education" loading="lazy" decoding="async"></span></li>
+            <li class="sdgs__li"><span class="sdgs__c"><img src="assets/images/sdg/sdg-5.jpg" width="360" height="360" alt="SDG 5: Gender Equality" loading="lazy" decoding="async"></span></li>
+            <li class="sdgs__li"><span class="sdgs__c"><img src="assets/images/sdg/sdg-7.jpg" width="360" height="360" alt="SDG 7: Affordable and Clean Energy" loading="lazy" decoding="async"></span></li>
+            <li class="sdgs__li"><span class="sdgs__c"><img src="assets/images/sdg/sdg-8.jpg" width="360" height="360" alt="SDG 8: Decent Work and Economic Growth" loading="lazy" decoding="async"></span></li>
+            <li class="sdgs__li"><span class="sdgs__c"><img src="assets/images/sdg/sdg-9.jpg" width="360" height="360" alt="SDG 9: Industry, Innovation and Infrastructure" loading="lazy" decoding="async"></span></li>
+            <li class="sdgs__li"><span class="sdgs__c"><img src="assets/images/sdg/sdg-10.jpg" width="360" height="360" alt="SDG 10: Reduced Inequalities" loading="lazy" decoding="async"></span></li>
+            <li class="sdgs__li"><span class="sdgs__c"><img src="assets/images/sdg/sdg-11.jpg" width="360" height="360" alt="SDG 11: Sustainable Cities and Communities" loading="lazy" decoding="async"></span></li>
+            <li class="sdgs__li"><span class="sdgs__c"><img src="assets/images/sdg/sdg-12.jpg" width="360" height="360" alt="SDG 12: Responsible Consumption and Production" loading="lazy" decoding="async"></span></li>
+            <li class="sdgs__li"><span class="sdgs__c"><img src="assets/images/sdg/sdg-16.jpg" width="360" height="360" alt="SDG 16: Peace, Justice and Strong Institutions" loading="lazy" decoding="async"></span></li>
+            <li class="sdgs__li"><span class="sdgs__c"><img src="assets/images/sdg/sdg-17.jpg" width="360" height="360" alt="SDG 17: Partnerships for the Goals" loading="lazy" decoding="async"></span></li>
+          </ul>
+          <div class="gb" role="img" aria-label="กล่องของขวัญ SDG">
+            <div class="gb__fx" aria-hidden="true"><span class="gb__st gb__st--g" style="left:2%;top:20%;width:13%;animation-delay:0s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z"/></svg></span><span class="gb__st gb__st--w" style="left:92%;top:10%;width:11%;animation-delay:0.6s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z"/></svg></span><span class="gb__st gb__st--g" style="left:98%;top:52%;width:12%;animation-delay:1.2s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z"/></svg></span><span class="gb__st gb__st--w" style="left:-2%;top:58%;width:9%;animation-delay:1.8s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z"/></svg></span><span class="gb__st gb__st--g" style="left:46%;top:-2%;width:10%;animation-delay:0.9s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z"/></svg></span><span class="gb__st gb__st--w" style="left:76%;top:92%;width:11%;animation-delay:0.3s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z"/></svg></span><span class="gb__st gb__st--g" style="left:18%;top:98%;width:9%;animation-delay:1.5s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z"/></svg></span><span class="gb__st gb__st--g" style="left:90%;top:88%;width:9%;animation-delay:2.1s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z"/></svg></span></div>
+            <img class="gb__in" src="assets/images/sdg/gift4-in.svg" alt="" width="1000" height="1000">
+            <img class="gb__body" src="assets/images/sdg/gift4-body.webp" alt="" width="700" height="700">
+            <img class="gb__lid" src="assets/images/sdg/gift4-lid.webp" alt="" width="700" height="700">
+          </div>
+        </div>
+      </section>
+    </div>
 
     <!-- Pop-up: ข่าวสารและประกาศทั้งหมด -->
     <div class="news-modal" data-news-modal hidden>
@@ -873,14 +954,21 @@
 
     <section class="stats-section" id="statistics" aria-labelledby="statistics-title" data-stats-home>
       <div class="stats-section__inner">
-        <div class="stats-section__head">
-          <h2 class="stats-section__title" id="statistics-title" data-i18n="stats.title">ภาพรวมสถิติ</h2>
-          <span class="stats-section__rule" aria-hidden="true"></span>
-        </div>
+        <!-- บอร์ดห้อย: ห่วง/ไม้เลื้อย/ดอกไม้ สร้างโดย js/components/stats-board.js (ตกแต่งอย่างเดียว) -->
+        <div class="sb" data-stats-board>
+          <div class="sb-tier sb-tier--1">
+            <div class="sb-plaque">
+              <h2 class="stats-section__title" id="statistics-title" data-i18n="stats.title">ภาพรวมสถิติ</h2>
+            </div>
+          </div>
+          <div class="sb-hangers sb-hangers--2" aria-hidden="true"></div>
+          <div class="sb-tier sb-tier--2">
+            <div class="sb-board">
+              <div class="sb-board__in">
 
         <div class="stats-summary">
           <article class="stats-card stats-card--applicants">
-            <span class="stats-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>
+            <span class="stats-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></span>
             <div class="stats-card__content">
               <h3 data-i18n="stats.applicants.label">จำนวนผู้ยื่นคำร้อง บศ.1</h3>
               <p class="stats-card__value"><strong data-stat="applicants">-</strong><span data-i18n="stats.people">คน</span></p>
@@ -889,7 +977,7 @@
           </article>
 
           <article class="stats-card stats-card--total">
-            <span class="stats-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path><path d="M14 2v6h6M8 13h8M8 17h8"></path></svg></span>
+            <span class="stats-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span>
             <div class="stats-card__content">
               <h3 data-i18n="stats.total.label">จำนวนคำร้องทั้งหมด</h3>
               <p class="stats-card__value"><strong data-stat="requests">-</strong><span data-i18n="stats.requests">คำร้อง</span></p>
@@ -898,7 +986,7 @@
           </article>
 
           <article class="stats-card stats-card--completed">
-            <span class="stats-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 2.5 2.5L16 9"></path></svg></span>
+            <span class="stats-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg></span>
             <div class="stats-card__content">
               <h3 data-i18n="stats.completed.label">จำนวนคำร้องที่ดำเนินการสำเร็จ</h3>
               <p class="stats-card__value"><strong data-stat="completed">-</strong><span data-i18n="stats.requests">คำร้อง</span></p>
@@ -915,7 +1003,6 @@
             <div class="stats-panel__head">
               <div>
                 <h3 id="stats-monthly-title" data-i18n="stats.monthly.title">สถิติการยื่นคำร้อง บศ.1 รายเดือน</h3>
-                <p class="stats-panel__subtitle" data-stat="period"></p>
               </div>
               <ul class="stats-legend" aria-label="คำอธิบายกราฟ" data-i18n-aria-label="stats.chart.legend"><li><span class="stats-legend__dot"></span><span data-i18n="stats.monthly.requests">จำนวน บศ.1</span></li><li><span class="stats-legend__line"></span><span data-i18n="stats.monthly.trend">ดำเนินการสำเร็จ</span></li></ul>
             </div>
@@ -929,7 +1016,6 @@
             <div class="stats-panel__head">
               <div>
                 <h3 id="stats-faculty-title">สถิติการยื่นคำร้อง บศ.1 แยกตามคณะ</h3>
-                <p class="stats-panel__subtitle" data-stat="facultyPeriod"></p>
               </div>
               <ul class="stats-legend" aria-label="คำอธิบายกราฟ" data-i18n-aria-label="stats.chart.legend"><li><span class="stats-legend__dot"></span><span data-i18n="stats.monthly.requests">จำนวน บศ.1</span></li><li><span class="stats-legend__line"></span><span data-i18n="stats.monthly.trend">ดำเนินการสำเร็จ</span></li></ul>
             </div>
@@ -938,13 +1024,11 @@
                 <ol class="stats-rank" data-stats-faculty></ol>
               </div>
             </div>
-            <p class="stats-panel__note">เรียงตามจำนวนคำร้องที่ยื่นจากมากไปน้อย</p>
           </article>
           <article class="stats-panel" aria-labelledby="stats-status-title">
             <div class="stats-panel__head">
               <div>
                 <h3 id="stats-status-title" data-i18n="stats.status.title">สัดส่วนคำร้องที่ดำเนินการสำเร็จ</h3>
-                <p class="stats-panel__subtitle" data-i18n="stats.status.subtitle">เทียบกับจำนวนคำร้องที่ยื่นทั้งหมด</p>
               </div>
               <span class="stats-panel__badge">
                 <strong data-stat="badgeTotal">-</strong>
@@ -979,13 +1063,16 @@
               </ul>
             </div>
 
-            <p class="stats-panel__note">อัตราความสำเร็จ = คำร้องที่ดำเนินการสำเร็จ ÷ คำร้องที่ยื่นทั้งหมด × 100</p>
           </article>
 
         </div>
 
         <div class="stats-actions">
-          <a class="btn btn--primary" href="statistics.html">ดูสถิติทั้งหมด</a>
+          <a class="btn btn--primary" href="pages/statistics.html">ดูสถิติทั้งหมด</a>
+        </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1009,7 +1096,7 @@
       <div class="foot-main">
         <div class="foot-brand">
           <div class="foot-brand__head">
-            <img class="foot-logo" src="assets/images/grad-logo.png" alt="GRAD UP" width="72" height="auto" loading="lazy">
+            <img class="foot-logo" src="assets/images/brand/grad-logo.png?v=20261130" alt="GRAD UP" width="72" height="auto" loading="lazy">
             <header class="support-hero">
             <h2 class="support-hero__title" id="support-title" data-i18n="support.heroTitle">
               พร้อมให้บริการ ทำงานเป็น⁠ทีม ยิ้มแย้มแจ่มใส ใส่ใจคุณภาพ
@@ -1019,7 +1106,7 @@
           </div>
           <p class="foot-desc" data-i18n="foot.desc">ศูนย์บริการและส่งเสริมการศึกษา มหาวิทยาลัยพะเยา มุ่งมั่นพัฒนาการให้บริการด้วย ระบบดิจิทัลที่ทันสมัย สะดวก รวดเร็ว และตรวจสอบได้</p>
           <p class="foot-hours">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
             <span class="foot-hours__text"><span data-i18n="foot.hoursMain">เวลาทำการ 08:30 - 16:30 น.</span><span class="foot-hours__note" data-i18n="foot.hoursNote">(ยกเว้น : วันหยุดราชการ)</span></span>
           </p>
         </div>
@@ -1050,10 +1137,7 @@
         <div class="support-visitors">
         <span class="support-visitors__icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-        stroke-linejoin="round" focusable="false">
-        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
-        <circle cx="12" cy="12" r="3"></circle>
-        </svg>
+        stroke-linejoin="round" focusable="false"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
         </span>
         <span class="support-visitors__label" data-i18n="support.visitors">จำนวนผู้เข้าชม</span>
         <strong class="support-visitors__count" data-visitor-count>15,121</strong>
@@ -1085,9 +1169,9 @@
         <a href="https://www.logodesign.net/" target="_blank" rel="noopener noreferrer">Logodesign.net</a>
         </span>
         <span class="site-footer__sep" aria-hidden="true"></span>
-        <a href="cookie-policy.html"><span data-i18n="footer.cookies">นโยบายคุกกี้</span></a>
+        <a href="pages/cookie-policy.html"><span data-i18n="footer.cookies">นโยบายคุกกี้</span></a>
         <span class="site-footer__sep" aria-hidden="true"></span>
-        <a href="login.html" target="_blank" rel="noopener noreferrer">
+        <a href="pages/login.html" target="_blank" rel="noopener noreferrer">
         <span data-i18n="footer.admin">ผู้ดูแลระบบ</span>
         <span data-i18n="footer.login">เข้าสู่ระบบ</span>
         </a>
@@ -1095,23 +1179,27 @@
     </div>
   </footer>
 
-  <!-- ประชาสัมพันธ์: ป๊อปอัพเปิดเว็บ + กล่องการ์ดมุมขวาล่าง (สร้างเนื้อหาด้วย js/promo.js) -->
+  <!-- ประชาสัมพันธ์: ป๊อปอัพเปิดเว็บ + กล่องการ์ดมุมขวาล่าง (สร้างเนื้อหาด้วย js/components/promo.js) -->
   <div class="promo" data-promo></div>
 
-  <script src="js/intro.js?v=20261122a" defer></script>
-  <script src="js/i18n.js?v=20261126a" defer></script>
-  <script src="js/stats-data.js?v=20261123k" defer></script>
-  <script src="js/stats-dashboard.js?v=20261123j" defer></script>
-  <script src="js/font-size.js?v=20261125e" defer></script>
-  <script src="js/navigation.js?v=20261123b" defer></script>
-  <script src="js/components.js?v=20261121b" defer></script>
-  <script src="js/main.js?v=20261123a" defer></script>
-  <script src="js/promo.js?v=20261125f" defer></script>
-  <script src="js/news.js?v=20261125e" defer></script>
-  <script src="js/calendar.js?v=20261126a" defer></script>
-  <script src="js/animations.js?v=20261125b" defer></script>
-  <script src="js/search.js?v=20261123b" defer></script>
-  <script src="js/stats-chart.js?v=20261119a" defer></script>
+  <script src="js/core/intro.js?v=20261206a" defer></script>
+  <script src="js/core/i18n.js?v=20261130cb1" defer></script>
+  <script src="js/components/stats-data.js?v=20261123k" defer></script>
+  <script src="js/components/stats-dashboard.js?v=20261130p19" defer></script>
+  <script src="js/core/font-size.js?v=20261202a" defer></script>
+  <script src="js/core/navigation.js?v=20261123b" defer></script>
+  <script src="js/core/components.js?v=20261121b" defer></script>
+  <script src="js/core/main.js?v=20261129b" defer></script>
+  <script src="js/components/promo.js?v=20261202ic" defer></script>
+  <script src="js/components/news.js?v=20261202ic" defer></script>
+  <script src="js/components/news-book.js?v=20261206b" defer></script>
+  <script src="js/components/sdg-gift.js?v=20261202a" defer></script>
+  <script src="js/components/stats-board.js?v=20261202c" defer></script>
+  <script src="js/components/hanging-signs.js?v=20261130h1" defer></script>
+  <script src="js/components/calendar.js?v=20261202ic" defer></script>
+  <script src="js/core/animations.js?v=20261129b" defer></script>
+  <script src="js/core/search.js?v=20261202ic" defer></script>
+  <script src="js/components/stats-chart.js?v=20261130p19" defer></script>
 </body>
 
 </html>

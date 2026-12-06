@@ -1,0 +1,2238 @@
+/* ==========================================================================
+   Shared header / tab bar — ใช้เหมือนกันทั้งเว็บ (หน้าแรก .site-header
+   และหน้าคำสั่ง .tabbar) โหลดเป็นไฟล์สุดท้ายเพื่อทับสไตล์เดิม
+   สีอ้างอิง DESIGN.md:
+   - สว่าง: primary #3B0A6B, accent #FBBF24, text #3B0A6B
+   - มืด:   bg #050505, panel #1B1025, primary #B064DF, accent #FBBF24, text #FAF9F6
+   - เมนูไม่มีพื้นหลังวงรี มีเพียงขีดทองใต้เมนูที่เลือก
+   ========================================================================== */
+
+/* ---------- แถบ (โหมดสว่าง): ม่วงเข้มเด่นกว่าพื้นหลัง ---------- */
+
+.site-header,
+.tabbar__inner {
+  width: auto;
+  margin: 0.75rem 40px 0;
+  border-radius: 1.75rem;
+}
+
+/* ใช้ selector [data-theme] เพื่อให้เฉพาะเจาะจงเท่ากับ style.css และโหลดทีหลังจึงทับได้ */
+[data-theme="light"] .site-header,
+[data-theme="light"] .tabbar__inner {
+  border: 1px solid rgba(59, 10, 107, 0.22);
+  background-color: transparent;
+  background-image: linear-gradient(120deg, #FFFFFF 0%, #F7F3FD 60%, #F3E7FB 100%);
+  box-shadow: 0 14px 30px -14px rgba(28, 8, 40, 0.55),
+    inset 0 1px 0 #FFFFFF;
+}
+
+/* ---------- เมนู (โหมดสว่าง) ---------- */
+
+.nav-link,
+.tabbar__link {
+  background: none;
+  color: #3B0A6B;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.nav-link:hover,
+.tabbar__link:hover,
+.nav-item--dropdown > .nav-link__toggle:hover,
+.nav-item--dropdown.is-open > .nav-link__toggle,
+.tabbar__dropdown.open > .tabbar__link {
+  background: none;
+  color: #3B0A6B;
+}
+
+.nav-link.is-active,
+.tabbar__link.is-active {
+  background: none;
+  color: #3B0A6B;
+  font-weight: 600;
+}
+
+/* ---------- ปุ่มขวา (โหมดสว่าง) ---------- */
+
+.font-size,
+.tabbar__font-sizes {
+  background: #FFFFFF;
+  border: 1px solid rgba(59, 10, 107, 0.28);
+}
+
+.font-size__btn,
+.tabbar__size-btn,
+.icon-btn,
+.tabbar__icon-btn,
+.tabbar__menu-btn {
+  color: #3B0A6B;
+  font-weight: 600;
+}
+
+.font-size__btn:hover,
+.tabbar__size-btn:hover {
+  background: rgba(59, 10, 107, 0.08);
+  color: #3B0A6B;
+}
+
+.icon-btn:hover,
+.tabbar__icon-btn:hover,
+.tabbar__menu-btn:hover {
+  background: rgba(59, 10, 107, 0.1);
+  color: #3B0A6B;
+}
+
+/* ป้าย TH ของปุ่มภาษา: ม่วงเข้มตัดกับแถบขาว */
+.tabbar__language-btn::after {
+  background: #3B0A6B;
+  color: #FFFFFF;
+}
+
+/* ---------- แถบ (โหมดมืด): เข้มกว่าพื้นหลัง ขอบม่วงเรืองแสง ---------- */
+
+[data-theme="dark"] .site-header,
+[data-theme="dark"] .tabbar__inner {
+  border: 0;
+  background-color: transparent;
+  background-image: linear-gradient(90deg, #B097BF 0%, #331248 15%, #220B30 100%);
+  /* ขอบบนสว่าง ขอบล่างเข้ม ให้แถบดูนูนขึ้นจากพื้นหลัง */
+  box-shadow: 0 16px 28px -10px rgba(0, 0, 0, 0.75),
+    inset 0 2px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- เมนู (โหมดมืด) ---------- */
+
+[data-theme="dark"] .nav-link,
+[data-theme="dark"] .tabbar__link {
+  background: none;
+  color: #FFFFFF;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+[data-theme="dark"] .nav-link:hover,
+[data-theme="dark"] .nav-link:focus-visible,
+[data-theme="dark"] .nav-link.is-active,
+[data-theme="dark"] .nav-item--dropdown > .nav-link__toggle:hover,
+[data-theme="dark"] .nav-item--dropdown.is-open > .nav-link__toggle,
+[data-theme="dark"] .tabbar__link:hover,
+[data-theme="dark"] .tabbar__link.is-active,
+[data-theme="dark"] .tabbar__dropdown.open > .tabbar__link {
+  background: none;
+  color: #FBBF24;
+}
+
+/* ---------- ปุ่มขวา (โหมดมืด) ไม่มีกรอบ ---------- */
+
+[data-theme="dark"] .font-size,
+[data-theme="dark"] .tabbar__font-sizes {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: transparent;
+}
+
+[data-theme="dark"] .font-size__btn,
+[data-theme="dark"] .tabbar__size-btn,
+[data-theme="dark"] .icon-btn,
+[data-theme="dark"] .tabbar__icon-btn,
+[data-theme="dark"] .tabbar__menu-btn {
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .font-size__btn:hover,
+[data-theme="dark"] .tabbar__size-btn:hover,
+[data-theme="dark"] .icon-btn:hover,
+[data-theme="dark"] .tabbar__icon-btn:hover,
+[data-theme="dark"] .tabbar__menu-btn:hover {
+  background: rgba(251, 191, 36, 0.14);
+  color: #FBBF24;
+}
+
+/* โลโก้ในโหมดมืด: ไม่มีกรอบ ใช้แสงขอบบาง ๆ ให้เห็นชัดบนพื้นมืด */
+[data-theme="dark"] .brand__logo,
+[data-theme="dark"] .tabbar__brand img {
+  filter: brightness(1.4) saturate(1.1);
+}
+
+.tabbar__brand {
+  padding: 0.25rem 0.5rem;
+  border-radius: 1rem;
+}
+
+[data-theme="dark"] .tabbar__language-btn::after {
+  background: #B064DF;
+  color: #180C1F;
+}
+
+/* ---------- ขีดใต้เมนูที่เลือก (ไม่มีวงรี) ---------- */
+
+.nav-link.is-active[href]::after,
+.tabbar__link.is-active::after {
+  background-color: #FBBF24;
+}
+
+[data-theme="dark"] .nav-link.is-active[href]::after,
+[data-theme="dark"] .tabbar__link.is-active::after {
+  background-color: #FBBF24;
+}
+
+/* ---------- หน้าแรก: ภาพปกเต็มหน้า ไม่มีขอบขาว ----------
+   ดึงภาพปกขึ้นไปอยู่ใต้ header ที่ลอยทับ แล้วให้สูงเต็มจอ */
+
+.hero-stage {
+  margin: calc(-1 * (var(--header-height) + 0.75rem)) 0 0;
+  height: 100vh;
+  height: 100svh;
+  border-radius: 0;
+}
+
+/* ---------- มือถือ ---------- */
+
+@media (max-width: 767px) {
+  .site-header,
+  .tabbar__inner {
+    margin-inline: 0.5rem;
+    border-radius: 1.25rem;
+  }
+}
+
+/* ---------- แถบ (โหมดสว่าง) ไล่สีให้เด่นกว่าพื้นหลัง: ขาว–ลาเวนเดอร์ มีแสงทองมุมซ้าย ---------- */
+[data-theme="light"] .site-header,
+[data-theme="light"] .tabbar__inner {
+  background-image:
+    radial-gradient(120% 160% at 0% 0%, rgba(251, 191, 36, 0.20) 0%, rgba(251, 191, 36, 0) 46%),
+    linear-gradient(105deg, #FFFFFF 0%, #FBF7FF 34%, #F5E6FF 68%, #EDCFFF 100%);
+  border: 1px solid rgba(184, 107, 232, 0.38);
+  box-shadow: 0 18px 34px -16px rgba(55, 15, 80, 0.70),
+    0 0 0 4px rgba(255, 255, 255, 0.32),
+    inset 0 1px 0 #FFFFFF,
+    inset 0 -1px 0 rgba(184, 107, 232, 0.25);
+}
+
+/* ---------- แถบ (โหมดมืด) ไล่สีให้เด่นกว่าพื้นหลัง: โทนอ่อนอยู่ฝั่งโลโก้ให้โลโก้เห็นชัด ค่อยเข้มไปทางเมนูและไอคอน ---------- */
+[data-theme="dark"] .site-header,
+[data-theme="dark"] .tabbar__inner {
+  background-image:
+    radial-gradient(90% 140% at 0% 50%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(90deg, #C7A2DE 0%, #8B4FB0 10%, #542373 20%, #301143 62%, #1C0828 100%);
+  border: 1px solid rgba(219, 160, 255, 0.45);
+  box-shadow: 0 18px 34px -12px rgba(0, 0, 0, 0.80),
+    0 0 0 4px rgba(176, 100, 223, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.40);
+}
+
+/* ==========================================================================
+   Mobile (≤767px): responsive fixes only. Desktop and design are unchanged.
+   - The menu row scrolls sideways on one line instead of wrapping into rows.
+   - The hero picture fills its panel and is cropped, never pushed off-screen.
+   ========================================================================== */
+@media (max-width: 767px) {
+  .nav-list {
+    width: 100%;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .nav-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-list > li {
+    flex: 0 0 auto;
+  }
+
+  /* ภาพปกเต็มจอ และประกาศลอยทับภาพปกด้านล่างเหมือนเดสก์ท็อป */
+  .hero-stage {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .hero__image {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+    /* ครอปกลางภาพ ให้โลโก้และข้อความ UP GRADUATE อยู่กึ่งกลางจอมือถือ */
+    /* ภาพมือถือเป็นแนวตั้ง: โฟกัสล่างภาพ ให้เห็นบัณฑิตและอาคาร */
+    object-position: 50% 78%;
+  }
+
+  .announce {
+    position: absolute;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: auto;
+    padding-block: 0 clamp(1.25rem, 4.5vh, 2.5rem);
+  }
+}
+
+
+/* ---------- มือถือ: ภาพปกเริ่มจากขอบบนของจอพอดี (ใช้ความสูงจริงของ header ที่วัดด้วย JS) ---------- */
+@media (max-width: 767px) {
+  .hero-stage {
+    margin: calc(-1 * (var(--header-h, var(--header-height)) + 0.75rem)) 0 0;
+  }
+}
+
+/* มือถือ: แถบเมนูต้องไม่กว้างเกินจอ (ป้องกันแถบดำด้านข้างจากการล้นแนวนอน 14px) */
+@media (max-width: 767px) {
+  .site-header__inner,
+  .primary-nav {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+/* ---------- มือถือ: ประกาศแบบเดียวกับเดสก์ท็อป (การ์ดขนาดเดิม เรียงแนวนอนเลื่อนได้) ---------- */
+@media (max-width: 767px) {
+  .announce > .container {
+    max-width: 100%;
+  }
+
+  .announce__grid {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: var(--space-md);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 0.5rem var(--container-pad) 0.75rem;
+  }
+
+  .announce__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .announce__grid li {
+    flex: 0 0 10.5rem;
+    max-width: none;
+    scroll-snap-align: start;
+  }
+}
+
+/* ---------- มือถือ: กล่องข่าวลอยย่อลงและย้ายขึ้นไปใต้เมนู ไม่ทับแถวประกาศ ---------- */
+@media (max-width: 767px) {
+  /* กลางจอแนวตั้ง ทับชื่อมหาวิทยาลัยบนภาพปก */
+  .promo {
+    top: 55%;
+    bottom: auto;
+    inset-block-start: 55%;
+    inset-block-end: auto;
+    inset-inline-start: auto;
+    left: auto;
+    right: 1.25rem;
+    inset-inline-end: 1.25rem;
+    width: 14rem;
+    max-width: calc(100vw - 1.5rem);
+    /* ย่อทั้งการ์ดตามสัดส่วนเดิม (รูปแบบเดิมไม่เปลี่ยน) ให้ขอบขวาอยู่ที่เดิม */
+    transform: translateY(-50%) scale(0.8);
+    transform-origin: right center;
+    /* ตัดส่วนที่เลยกรอบกล่องออก ไม่ให้ขอบที่เกินโผล่ออกนอกหน้าจอ */
+    overflow: hidden;
+  }
+
+  .promo__stage,
+  .promo__dock {
+    max-width: 100%;
+  }
+}
+
+/* ---------- มือถือ: ป๊อปอัพประชาสัมพันธ์ย่อให้พอดีจอ (ขนาดเดสก์ท็อปไม่เปลี่ยน) ---------- */
+@media (max-width: 767px) {
+  .promo__modal {
+    padding: 1.25rem;
+  }
+
+  /* กล่องอยู่กึ่งกลางคอลัมน์ของป๊อปอัพ ระยะซ้ายขวาจึงเท่ากันเสมอ */
+  .promo__dialog {
+    width: 100%;
+    max-width: 24rem;
+    justify-self: center;
+    margin-inline: auto;
+  }
+}
+
+/* ---------- มือถือ: ภาพปกเต็มจอถึงขอบล่างและขอบขวา (ไม่มีช่องว่างเหลือจากการคำนวณความสูงเดิม) ---------- */
+@media (max-width: 767px) {
+  .hero-stage {
+    height: 100svh;
+    min-height: 0;
+  }
+
+  .hero {
+    border-radius: 0;
+  }
+}
+
+/* Mobile: no reserved scrollbar gutter, so the page fills the full width */
+@media (max-width: 767px) {
+  html {
+    scrollbar-gutter: auto;
+  }
+}
+
+/* มือถือ: โลโก้และไอคอนลดตามปุ่ม A- ได้ แต่ล็อกไม่ขยายเกินขนาดเริ่มต้น (16px) เพื่อให้ทั้งแถวอยู่บรรทัดเดียวเสมอ */
+@media (max-width: 767px) {
+  .brand__logo {
+    height: min(3rem, 48px);
+  }
+
+  .icon-btn,
+  .lang-btn,
+  .font-size {
+    height: min(2.5rem, 40px);
+  }
+
+  .icon-btn,
+  .lang-btn {
+    width: min(2.5rem, 40px);
+  }
+
+  .icon-btn svg,
+  .lang-btn svg {
+    width: min(1.25rem, 20px);
+    height: min(1.25rem, 20px);
+  }
+
+  .font-size__btn {
+    font-size: min(0.8125rem, 13px);
+    min-width: min(1.75rem, 28px);
+  }
+
+  .header-actions {
+    gap: 4px;
+  }
+
+  .site-header__inner {
+    padding-inline: 12px;
+    column-gap: 8px;
+  }
+}
+
+/* มือถือ: กดเมนูประกาศแล้วเฉพาะรายการย่อยลอยทับเนื้อหา กรอบแถบเมนูไม่ขยายตาม */
+@media (max-width: 767px) {
+  .nav-item--dropdown {
+    position: static;
+  }
+
+  .nav-item--dropdown .dropdown {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    right: 0;
+    z-index: 60;
+    width: max-content;
+    min-width: 15rem;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0.5rem;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 16px 30px -14px rgba(55, 15, 80, 0.55);
+  }
+}
+
+/* มือถือ: โลโก้กับไอคอนอยู่แถวเดียวกันเสมอเมื่อเพิ่ม/ลดตัวอักษร (ใช้กริด: โลโก้หดได้ ไอคอนไม่หดและไม่ตกแถว, เมนูอยู่แถวล่างเต็มความกว้าง) */
+@media (max-width: 767px) {
+  .site-header__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .brand {
+    min-width: 0;
+    align-items: flex-start;
+  }
+
+  .brand__logo {
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .header-actions {
+    grid-column: 2;
+  }
+
+  .primary-nav {
+    grid-column: 1 / -1;
+  }
+}
+
+/* มือถือ: ประกาศซ่อนไว้ตอนเปิดหน้า/รีเฟรช และจะขึ้นเมื่อผู้ใช้เลื่อนขึ้น (เหมือนเดสก์ท็อป) */
+@media (max-width: 767px) {
+  html[data-announce="wait"] .announce {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(4rem);
+    transition: opacity 220ms var(--ease), transform 220ms var(--ease);
+  }
+
+  html[data-announce="wait"] .announce > .container {
+    pointer-events: none;
+  }
+
+  html[data-announce="wait"] .announce-card {
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   Desktop ≥1200px: สมดุลระยะขอบและช่องไฟของ Navbar
+   - padding ซ้าย-ขวา 28px (โลโก้ถึงขอบซ้าย = ปุ่มเข้าสู่ระบบถึงขอบขวา)
+   - margin ซ้าย-ขวาของแถบเท่ากัน 40px
+   - กริด 3 คอลัมน์: โลโก้ชิดซ้าย / เมนูกึ่งกลาง / ไอคอนชิดขวา
+   - เมนูกลางเว้นช่อง 24px ไม่ตัดบรรทัด และห่างจากกลุ่มไอคอนอย่างน้อย 32px
+   - กลุ่มไอคอนฝั่งขวาเว้นช่อง 12px
+   มือถือและแท็บเล็ตไม่เปลี่ยน
+   ========================================================================== */
+@media (min-width: 1200px) {
+  .site-header {
+    margin-inline: 40px;
+  }
+
+  .site-header .site-header__inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding-inline: 28px;
+  }
+
+  .site-header .brand {
+    justify-self: start;
+  }
+
+  .site-header .primary-nav {
+    justify-self: center;
+    margin-inline: 32px;
+  }
+
+  .site-header .nav-list {
+    flex-wrap: nowrap;
+    gap: 24px;
+  }
+
+  .site-header .nav-link {
+    white-space: nowrap;
+  }
+
+  .site-header .header-actions {
+    justify-self: end;
+    gap: 12px;
+  }
+}
+
+/* ปุ่มเข้าสู่ระบบ (โหมดมืด): พื้นอ่อนเด่น ตัวหนังสือม่วงเข้มหนา — ใช้ทุกหน้าที่มีส่วนหัว */
+html[data-theme="dark"] .site-header .header-login,
+html[data-theme="dark"] a.btn--primary.header-login {
+  background: linear-gradient(135deg, #F2DCFF 0%, #E3B5FF 100%) !important;
+  color: #2B0F3D !important;
+  border: 1px solid #F7EAFF !important;
+  font-weight: 600 !important;
+  box-shadow: 0 0 0 3px rgba(227, 181, 255, 0.28), 0 8px 22px rgba(0, 0, 0, 0.45) !important;
+  text-shadow: none !important;
+}
+
+html[data-theme="dark"] .site-header .header-login:hover,
+html[data-theme="dark"] .site-header .header-login:focus-visible,
+html[data-theme="dark"] a.btn--primary.header-login:hover {
+  background: linear-gradient(135deg, #F7EAFF 0%, #EBCBFF 100%) !important;
+  color: #2B0F3D !important;
+}
+
+/* ปุ่มเข้าสู่ระบบ: ตัวหนังสือบรรทัดเดียวเสมอ (ไม่ตัดเป็นสองบรรทัด) */
+.site-header .header-login {
+  white-space: nowrap;
+  width: auto;
+}
+
+/* ==========================================================================
+   Desktop 1200–1919px: แถบเมนูเต็มความกว้างเลยขอบบน และเมนูอยู่บรรทัดเดียวกับโลโก้/ไอคอน
+   - ไม่มีช่องว่างด้านบนและด้านข้าง (แถบติดขอบบนจอ)
+   - กริด 1 แถว: โลโก้ซ้าย / เมนูกึ่งกลาง / ไอคอนขวา
+   - ลดขนาดตัวอักษรและระยะห่างเมนูลงเล็กน้อยให้พอดีบรรทัดเดียว
+   ========================================================================== */
+@media (min-width: 1200px) and (max-width: 1919px) {
+  .site-header {
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .site-header .site-header__inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 16px;
+    padding-inline: 24px;
+  }
+
+  .site-header .primary-nav {
+    grid-row: auto;
+    grid-column: auto;
+    justify-self: center;
+    margin-inline: 0;
+    min-width: 0;
+  }
+
+  .site-header .nav-list {
+    flex-wrap: nowrap;
+    gap: 16px;
+    justify-content: center;
+  }
+
+  .site-header .nav-link {
+    font-size: 0.875rem;
+    padding-inline: 0.5rem;
+  }
+
+  .site-header .header-actions {
+    gap: 8px;
+  }
+}
+
+/* จอ 1920px ขึ้นไป: เมนูและตัวอักษรเล็กลงเล็กน้อยให้พอดีบรรทัดเดียว */
+@media (min-width: 1920px) {
+  .site-header .nav-list {
+    gap: 12px;
+  }
+
+  .site-header .nav-link {
+    font-size: 0.875rem;
+    padding-inline: 0.5rem;
+  }
+}
+
+/* ==========================================================================
+   Navbar เด่นเหนือพื้นหลังวิดีโอ — ปรับเฉพาะรูปลักษณ์แถบ (ไม่แตะข้อมูล/เมนู)
+   ใช้ selector ชุดเดียวกับทุกหน้า (.site-header หน้าแรก / .tabbar__inner หน้าอื่น)
+   ========================================================================== */
+[data-theme="light"] .site-header,
+[data-theme="light"] .tabbar__inner {
+  background-image:
+    radial-gradient(120% 160% at 0% 0%, rgba(251, 191, 36, 0.22) 0%, rgba(251, 191, 36, 0) 46%),
+    linear-gradient(105deg, #FFFFFF 0%, #FFFFFF 38%, #F8EEFF 72%, #F0D9FF 100%);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 1px rgba(59, 10, 107, 0.55),
+    0 22px 44px -10px rgba(20, 4, 30, 0.85),
+    0 6px 14px rgba(20, 4, 30, 0.45),
+    inset 0 -3px 0 rgba(184, 107, 232, 0.35);
+}
+
+[data-theme="dark"] .site-header,
+[data-theme="dark"] .tabbar__inner {
+  background-image:
+    radial-gradient(90% 140% at 0% 50%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(90deg, #C7A2DE 0%, #8B4FB0 10%, #461A62 20%, #240B33 62%, #110518 100%);
+  border: 2px solid #E1B0FF;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.7),
+    0 0 26px 2px rgba(176, 100, 223, 0.55),
+    0 22px 44px -10px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* ==========================================================================
+   ชื่อหัวข้อส่วนต่าง ๆ (ภาพรวมสถิติ / ปฏิทินกำหนดการสำคัญ / ข่าวสารและประกาศ / สถิติหน้ารวม)
+   ไม่มีกรอบ ตัวใหญ่หนา ไล่สีให้เด่นกว่าพื้นหลัง และมีขีดทองใต้ชื่อ — เหมือนกันทุกส่วน
+   ========================================================================== */
+html[data-theme] .stats-section .stats-section__head .stats-section__title,
+html[data-theme] .calendar-section .calendar-section__head .calendar-section__title,
+html[data-theme] .news .news__head .news__title {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  padding: 0.1rem 0 0.5rem;
+  margin: 0;
+  background: linear-gradient(100deg, #3B095A 0%, #5D1B86 60%, #7A2FA8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0;
+  filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.7));
+}
+
+html[data-theme] .stats-section .stats-section__head .stats-section__title::before,
+html[data-theme] .calendar-section .calendar-section__head .calendar-section__title::before,
+html[data-theme] .news .news__head .news__title::before {
+  display: none;
+}
+
+html[data-theme] .stats-section .stats-section__head .stats-section__title::after,
+html[data-theme] .calendar-section .calendar-section__head .calendar-section__title::after,
+html[data-theme] .news .news__head .news__title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 3.5rem;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #FBBF24, #FBBF24);
+  box-shadow: 4.2rem 0 0 -1px rgba(251, 191, 36, 0.55), 4.9rem 0 0 -1px rgba(251, 191, 36, 0.3);
+}
+
+html[data-theme="dark"] .stats-section .stats-section__head .stats-section__title,
+html[data-theme="dark"] .calendar-section .calendar-section__head .calendar-section__title,
+html[data-theme="dark"] .news .news__head .news__title {
+  background: linear-gradient(95deg, #FFF0C9 0%, #FBBF24 50%, #F0D8FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 16px rgba(251, 191, 36, 0.28));
+}
+
+/* ผีเสื้อบินวนรอบชื่อหัวข้อใหญ่ทุกส่วน (ภาพรวมสถิติ / ปฏิทินกำหนดการสำคัญ / ข่าวสารและประกาศ / หน้าสถิติ)
+   ตกแต่งอย่างเดียว คลิกทะลุได้ ไม่แตะข้อมูล ใช้เหมือนกันทุกหัวข้อ */
+.stats-section__head,
+.calendar-section__head,
+.news__head {
+  position: relative;
+}
+
+.stats-section__head::before,
+.calendar-section__head::before,
+.news__head::before,
+.stats-section__head::after,
+.calendar-section__head::after,
+.news__head::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  width: 3.6rem;
+  height: 2.9rem;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  filter: drop-shadow(0 0 8px rgba(185, 85, 247, 0.6)) drop-shadow(0 5px 5px rgba(49, 16, 70, 0.28));
+}
+
+.stats-section__head::before,
+.calendar-section__head::before,
+.news__head::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 64'%3E%3Cdefs%3E%3ClinearGradient id='u' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236D28D9'/%3E%3Cstop offset='.55' stop-color='%23A855F7'/%3E%3Cstop offset='1' stop-color='%23F0ABFC'/%3E%3C/linearGradient%3E%3ClinearGradient id='l' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23F59E0B'/%3E%3Cstop offset='1' stop-color='%23FDE68A'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%234B2A8F'/%3E%3Cstop offset='1' stop-color='%231C0B44'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg id='w'%3E%3Cpath d='M40 30C34 10 16 0 6 6 -2 12 4 28 18 34 26 37 34 36 40 32z' fill='url(%23u)' stroke='%23FFFFFF' stroke-opacity='.75' stroke-width='1.2'/%3E%3Cpath d='M40 32C32 36 20 38 14 48 10 56 18 62 26 58 34 54 38 44 40 32z' fill='url(%23l)' stroke='%23FFFFFF' stroke-opacity='.75' stroke-width='1.2'/%3E%3Cpath d='M40 30C30 22 20 16 9 11M40 31C30 30 20 30 8 27M40 33C34 40 28 48 24 56' fill='none' stroke='%23FFFFFF' stroke-opacity='.5' stroke-width='.9' stroke-linecap='round'/%3E%3Cellipse cx='19' cy='15' rx='8' ry='3.6' transform='rotate(-28 19 15)' fill='%23FFFFFF' fill-opacity='.38'/%3E%3Ccircle cx='14' cy='27' r='2.4' fill='%23FFFFFF' fill-opacity='.85'/%3E%3Ccircle cx='22' cy='52' r='2' fill='%23FFFFFF' fill-opacity='.85'/%3E%3C/g%3E%3Cuse href='%23w' transform='translate(80 0) scale(-1 1)'/%3E%3Cellipse cx='40' cy='33' rx='2.3' ry='13' fill='url(%23b)'/%3E%3Ccircle cx='40' cy='19' r='3' fill='%234B2A8F'/%3E%3Cpath d='M39 17C37 9 32 5 28 4M41 17C43 9 48 5 52 4' fill='none' stroke='%234B2A8F' stroke-width='1.3' stroke-linecap='round'/%3E%3Ccircle cx='28' cy='4' r='1.6' fill='%23D6A83F'/%3E%3Ccircle cx='52' cy='4' r='1.6' fill='%23D6A83F'/%3E%3C/svg%3E");
+  animation: hd-bf-flap 0.46s ease-in-out infinite alternate,
+    hd-bf-fly-a 14s ease-in-out infinite;
+}
+
+.stats-section__head::after,
+.calendar-section__head::after,
+.news__head::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 64'%3E%3Cdefs%3E%3ClinearGradient id='u' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23EC4899'/%3E%3Cstop offset='.55' stop-color='%23C084FC'/%3E%3Cstop offset='1' stop-color='%2360A5FA'/%3E%3C/linearGradient%3E%3ClinearGradient id='l' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23A855F7'/%3E%3Cstop offset='1' stop-color='%23F9A8D4'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%234B2A8F'/%3E%3Cstop offset='1' stop-color='%231C0B44'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg id='w'%3E%3Cpath d='M40 30C34 10 16 0 6 6 -2 12 4 28 18 34 26 37 34 36 40 32z' fill='url(%23u)' stroke='%23FFFFFF' stroke-opacity='.75' stroke-width='1.2'/%3E%3Cpath d='M40 32C32 36 20 38 14 48 10 56 18 62 26 58 34 54 38 44 40 32z' fill='url(%23l)' stroke='%23FFFFFF' stroke-opacity='.75' stroke-width='1.2'/%3E%3Cpath d='M40 30C30 22 20 16 9 11M40 31C30 30 20 30 8 27M40 33C34 40 28 48 24 56' fill='none' stroke='%23FFFFFF' stroke-opacity='.5' stroke-width='.9' stroke-linecap='round'/%3E%3Cellipse cx='19' cy='15' rx='8' ry='3.6' transform='rotate(-28 19 15)' fill='%23FFFFFF' fill-opacity='.38'/%3E%3Ccircle cx='14' cy='27' r='2.4' fill='%23FFFFFF' fill-opacity='.85'/%3E%3Ccircle cx='22' cy='52' r='2' fill='%23FFFFFF' fill-opacity='.85'/%3E%3C/g%3E%3Cuse href='%23w' transform='translate(80 0) scale(-1 1)'/%3E%3Cellipse cx='40' cy='33' rx='2.3' ry='13' fill='url(%23b)'/%3E%3Ccircle cx='40' cy='19' r='3' fill='%234B2A8F'/%3E%3Cpath d='M39 17C37 9 32 5 28 4M41 17C43 9 48 5 52 4' fill='none' stroke='%234B2A8F' stroke-width='1.3' stroke-linecap='round'/%3E%3Ccircle cx='28' cy='4' r='1.6' fill='%23D6A83F'/%3E%3Ccircle cx='52' cy='4' r='1.6' fill='%23D6A83F'/%3E%3C/svg%3E");
+  width: 2.7rem;
+  height: 2.15rem;
+  animation: hd-bf-flap 0.55s ease-in-out -0.12s infinite alternate,
+    hd-bf-fly-b 18s ease-in-out -6s infinite;
+}
+
+@keyframes hd-bf-flap {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0.42); }
+}
+
+@keyframes hd-bf-fly-a {
+  0%   { translate: -1rem 1.6rem;  rotate: 60deg; }
+  20%  { translate: 7rem -1.3rem; rotate: 95deg; }
+  40%  { translate: 16rem 0.9rem;  rotate: 40deg; }
+  60%  { translate: 24rem -1rem;   rotate: 100deg; }
+  80%  { translate: 12rem 2.1rem;  rotate: -60deg; }
+  100% { translate: -1rem 1.6rem;  rotate: 60deg; }
+}
+
+@keyframes hd-bf-fly-b {
+  0%   { translate: 21rem 0.4rem;  rotate: -70deg; }
+  25%  { translate: 13rem -1.4rem; rotate: -100deg; }
+  50%  { translate: 4rem 1.8rem;  rotate: -60deg; }
+  75%  { translate: 10rem 0.2rem;  rotate: 70deg; }
+  100% { translate: 21rem 0.4rem;  rotate: -70deg; }
+}
+
+@media (max-width: 767px) {
+  @keyframes hd-bf-fly-a {
+    0%, 100% { translate: -0.5rem 1.4rem; rotate: 60deg; }
+    50% { translate: 11rem -1rem; rotate: 95deg; }
+  }
+  @keyframes hd-bf-fly-b {
+    0%, 100% { translate: 12rem 0.4rem; rotate: -70deg; }
+    50% { translate: 3rem 1.6rem; rotate: -60deg; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stats-section__head::before,
+.calendar-section__head::before,
+.news__head::before,
+  .stats-section__head::after,
+.calendar-section__head::after,
+.news__head::after {
+    animation: none;
+  }
+  .stats-section__head::before,
+.calendar-section__head::before,
+.news__head::before { translate: 12rem -1rem; rotate: 20deg; }
+  .stats-section__head::after,
+.calendar-section__head::after,
+.news__head::after { translate: 15rem 1rem; rotate: -20deg; }
+}
+
+/* มือถือเท่านั้น: ใช้โลโก้สัญลักษณ์ (grad-logo-mark.png) และจัดขนาด/ระยะห่างแถบบนตามมาตรฐาน
+   - ปุ่มกดทุกปุ่มสูง 40px (เท่ากันทั้งแถว) ไอคอน 20px ระยะห่างระหว่างปุ่ม 8px
+   - โลโก้สูง 3.25rem (52px) กรอบแถบบนเว้นขอบ 12px แนวตั้ง 10px และห่างแถวเมนู 8px */
+.brand__picture { display: contents; }
+
+@media (max-width: 767px) {
+  .site-header .site-header__inner {
+    padding: 12px 12px;
+    column-gap: 8px;
+    row-gap: 8px;
+  }
+
+  .site-header .brand {
+    padding: 0;
+    align-items: center;
+  }
+
+  .site-header .brand__logo {
+    width: auto;
+    max-width: none;
+    height: 3.25rem;
+    object-fit: contain;
+  }
+
+  .site-header .header-actions {
+    gap: 8px;
+  }
+
+  .site-header .icon-btn,
+  .site-header .lang-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .site-header .icon-btn svg,
+  .site-header .lang-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .site-header .font-size {
+    height: 40px;
+  }
+
+  .site-header .font-size__act,
+  .site-header .font-size__chev {
+    min-width: 32px;
+    font-size: 0.875rem;
+  }
+
+  .site-header .header-login {
+    height: 40px;
+    min-height: 0;
+    padding-inline: 16px;
+    font-size: 0.875rem;
+    line-height: 1;
+  }
+
+  .site-header .nav-link {
+    min-height: 40px;
+  }
+}
+
+/* จอมือถือแคบ (<= 400px): ลดปุ่มเหลือ 36px ให้โลโก้และไอคอนอยู่แถวเดียวกันโดยไม่ทับกัน */
+@media (max-width: 400px) {
+  .site-header .header-actions { gap: 8px; }
+
+  .site-header .icon-btn,
+  .site-header .lang-btn { width: 36px; height: 36px; }
+
+  .site-header .font-size { height: 36px; }
+
+  .site-header .font-size__act,
+  .site-header .font-size__chev { min-width: 28px; }
+
+  .site-header .header-login {
+    height: 36px;
+    padding-inline: 12px;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .site-header .icon-btn,
+  .site-header .lang-btn { width: 32px; height: 32px; }
+
+  .site-header .font-size,
+  .site-header .header-login { height: 32px; }
+
+  .site-header .brand__logo { height: 2.75rem; }
+}
+
+/* มือถือ: กลุ่มไอคอนชิดขวา ระยะห่างระหว่างปุ่มเท่ากันทุกช่อง (ปุ่มกึ่งกลางทุกปุ่มห่างเท่ากัน) */
+@media (max-width: 767px) {
+  .site-header .site-header__inner {
+    padding-inline: 12px 8px;
+  }
+
+  .site-header .header-actions {
+    justify-self: end;
+    margin-inline-start: auto;
+    gap: 12px;
+  }
+
+  .site-header .header-actions > * {
+    flex: 0 0 auto;
+    margin: 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .site-header .header-actions { gap: 8px; }
+}
+
+/* มือถือ: ลดขนาดหัวข้อใหญ่ของแต่ละส่วนให้พอดีจอ ไม่ล้นขอบและไม่ถูกตัด (ตัดบรรทัดได้เมื่อยาวเกิน) */
+@media (max-width: 767px) {
+  html[data-theme] .stats-section__head .stats-section__title,
+  html[data-theme] .calendar-section__head .calendar-section__title,
+  html[data-theme] .news__head .news__title,
+  html[data-theme] .stats-page .stats-section__title {
+    max-width: 100%;
+    font-size: 1.5rem !important; /* DESIGN.md H2 มือถือ 24px */
+    line-height: 1.3;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ผีเสื้อข้างหัวข้อ: ขยับด้วย translate/rotate (ใช้การ์ดจอ ไม่คำนวณเลย์เอาต์ใหม่ทุกเฟรม) */
+.stats-section__head::before,
+.calendar-section__head::before,
+.news__head::before,
+.stats-section__head::after,
+.calendar-section__head::after,
+.news__head::after {
+  will-change: translate, rotate, transform;
+}
+
+/* ลูกศรเลื่อนแถวการ์ดประกาศ (เฉพาะมือถือ): ปุ่มกลมซ้าย/ขวา แตะเพื่อเลื่อนดูประกาศต่อไป */
+.announce__arrow {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .announce__carousel {
+    position: relative;
+  }
+
+  .announce__arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    margin-top: -20px;
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #9747C8 0%, #3B0A6B 100%);
+    border: 2px solid #FBBF24;
+    border-radius: 50%;
+    box-shadow: 0 8px 16px -6px rgba(34, 8, 50, 0.7), 0 0 0 3px rgba(255, 255, 255, 0.18);
+    cursor: pointer;
+    transition: transform 200ms var(--ease), opacity 200ms var(--ease);
+  }
+
+  .announce__arrow[hidden] {
+    display: none;
+  }
+
+  .announce__arrow svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .announce__arrow--prev { left: 4px; }
+  .announce__arrow--next { right: 4px; }
+
+  .announce__arrow:active {
+    transform: scale(0.92);
+  }
+}
+
+/* DESIGN.md §9.1 / §9.2 / §11.3 — ความสูงปุ่ม ช่องกรอก และพื้นที่แตะ */
+:where(.btn, select, input:not([type="checkbox"], [type="radio"], [type="range"], [type="hidden"], [type="file"])) { min-height: 2.5rem; }
+@media (max-width: 767px) {
+  :where(.btn, select, input:not([type="checkbox"], [type="radio"], [type="range"], [type="hidden"], [type="file"])) { min-height: 2.75rem; }
+  .icon-btn, .lang-btn, .font-size__act, .font-size__chev { position: relative; }
+  .icon-btn::after, .lang-btn::after, .font-size__act::after, .font-size__chev::after { content: ""; position: absolute; inset: -2px; }
+}
+
+/* ==========================================================================
+   DESIGN.md §3.3 / §5 — Typography มาตรฐาน (ปรับท้ายสุดเพื่อให้ชนะค่าเดิมของ Component)
+   ========================================================================== */
+.btn, .nav-link, .dropdown__link, .drawer__link, .cmd-btn, .page-btn { font-weight: 500; }
+.btn, .cmd-btn { font-size: 1rem; }
+select { font-size: 1rem; }
+.site-footer p { font-size: 1rem; }
+html[data-theme] .news-card__title { font-size: 1.125rem; }
+
+/* Section Heading = H2: Desktop 32px / Tablet 28px / Mobile 24px, Weight 600, Line-height 1.35 */
+html[data-theme] .news__title,
+html[data-theme] .calendar-section__title,
+html[data-theme] .stats-section__title,
+html[data-theme] .stats-page .stats-section__title {
+  font-size: 2rem !important;
+  font-weight: 600;
+  line-height: 1.35;
+}
+@media (max-width: 1023px) {
+  html[data-theme] .news__title,
+  html[data-theme] .calendar-section__title,
+  html[data-theme] .stats-section__title,
+  html[data-theme] .stats-page .stats-section__title { font-size: 1.75rem !important; }
+}
+@media (max-width: 767px) {
+  html[data-theme] .news__title,
+  html[data-theme] .calendar-section__title,
+  html[data-theme] .stats-section__title,
+  html[data-theme] .stats-page .stats-section__title { font-size: 1.5rem !important; }
+}
+
+/* ป้ายภาษา TH ขนาด 12px (DESIGN.md Badge) — ขยับออกมุมไอคอนไม่ให้บังรูป */
+.lang-btn__badge { top: -0.25rem; right: -0.5rem; }
+@media (max-width: 767px) {
+  .lang-btn__badge { top: -0.375rem; right: -0.625rem; }
+}
+
+/* DESIGN.md §2.1 โหมดมืด: Primary Button / Selected State = Golden Amber, ข้อความ #050505 */
+html[data-theme="dark"] .btn--primary,
+html[data-theme="dark"] .header-login,
+html[data-theme="dark"] .cmd-btn--solid,
+html[data-theme="dark"] .chip[aria-pressed="true"],
+html[data-theme="dark"] .calendar__month-button {
+  background: #FBBF24 !important;
+  border-color: #FBBF24 !important;
+  color: #050505 !important;
+}
+html[data-theme="dark"] .btn--primary *,
+html[data-theme="dark"] .header-login *,
+html[data-theme="dark"] .cmd-btn--solid *,
+html[data-theme="dark"] .chip[aria-pressed="true"] *,
+html[data-theme="dark"] .calendar__month-button * {
+  color: #050505 !important;
+}
+html[data-theme="dark"] .btn--primary:hover,
+html[data-theme="dark"] .header-login:hover,
+html[data-theme="dark"] .cmd-btn--solid:hover,
+html[data-theme="dark"] .calendar__month-button:hover {
+  background: #FCD05C !important;
+  border-color: #FCD05C !important;
+}
+
+/* DESIGN.md §11.2 — Focus Indicator ต้องมองเห็นชัด (>= 3:1) ทุก Component */
+html body :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+html body .search-suggest__btn:focus-visible,
+html body .search-result.is-active {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+/* พื้นม่วงเข้ม (แถบท้ายเว็บ) ใช้วงโฟกัสสีทอง */
+html body .site-footer__bar :focus-visible {
+  outline: 2px solid #FBBF24;
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Navbar ไล่สี เด่นกว่าพื้นหลัง ตัวหนังสือเด่นที่สุด — ชุดเดียวกันทุกหน้า
+   (ปรับเฉพาะรูปลักษณ์แถบ ไม่แตะเมนู/ข้อมูล)
+   โหมดสว่าง: ไล่ขาว -> ม่วงลาเวนเดอร์อ่อน กรอบไล่ทอง-ม่วง ตัวอักษรม่วงเข้ม #2A0750
+   โหมดมืด:   ไล่ม่วงเข้ม กรอบไล่ทอง ตัวอักษร Ivory #FAF9F6
+   ========================================================================== */
+html[data-theme="light"] .site-header,
+html[data-theme="light"] .tabbar__inner {
+  border: 2px solid transparent;
+  background-image:
+    linear-gradient(100deg, #FFFFFF 0%, #F8F2FE 32%, #EBDDFA 68%, #DCC4F4 100%),
+    linear-gradient(100deg, #FBBF24 0%, #7A2FA8 50%, #3B0A6B 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: 0 18px 38px -12px rgba(59, 10, 107, 0.6),
+    0 4px 12px rgba(20, 4, 30, 0.28);
+}
+
+html[data-theme="dark"] .site-header,
+html[data-theme="dark"] .tabbar__inner {
+  border: 2px solid transparent;
+  background-image:
+    linear-gradient(100deg, #4A1580 0%, #2F0C52 45%, #170826 100%),
+    linear-gradient(100deg, #FBBF24 0%, #B064DF 55%, #FBBF24 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: 0 0 22px 1px rgba(251, 191, 36, 0.28),
+    0 18px 38px -12px rgba(0, 0, 0, 0.9);
+}
+
+/* ตัวหนังสือเมนูเด่นที่สุด */
+html[data-theme="light"] .site-header .nav-link,
+html[data-theme="light"] .tabbar__link {
+  color: #2A0750;
+  font-weight: 600;
+}
+
+html[data-theme="dark"] .site-header .nav-link,
+html[data-theme="dark"] .tabbar__link {
+  color: #FAF9F6;
+  font-weight: 600;
+}
+
+html[data-theme="dark"] .site-header .nav-link.is-active,
+html[data-theme="dark"] .site-header .nav-link:hover {
+  color: #FBBF24;
+}
+
+@media (min-width: 1600px) {
+  html[data-theme] .site-header .nav-link {
+    font-size: 1rem;
+  }
+}
+
+/* ==========================================================================
+   เมนูย่อย (dropdown) — ตัวหนังสือไม่เกินกรอบ และมีสีพื้นหลังเมื่อชี้/โฟกัส
+   ใช้ชุดเดียวกันทุกหน้า (ปรับเฉพาะรูปลักษณ์)
+   ========================================================================== */
+@media (min-width: 768px) {
+  html[data-theme] .site-header .dropdown {
+    width: max-content;
+    max-width: none;
+  }
+}
+
+html[data-theme] .dropdown__link {
+  box-sizing: border-box;
+  box-shadow: inset 3px 0 0 transparent;
+}
+
+html[data-theme="light"] .dropdown {
+  background-color: #FFFFFF;
+  border-color: #D9CDE6;
+}
+
+html[data-theme="light"] .dropdown__link:hover,
+html[data-theme="light"] .dropdown__link:focus-visible {
+  background-image: linear-gradient(90deg, #F3E8FC 0%, #E6D3F7 100%);
+  background-color: #EDE5F4;
+  color: #2A0750;
+  box-shadow: inset 3px 0 0 #FBBF24;
+}
+
+html[data-theme="dark"] .dropdown {
+  background-color: #1B1025;
+  border-color: #3B0A6B;
+}
+
+html[data-theme="dark"] .dropdown__link:hover,
+html[data-theme="dark"] .dropdown__link:focus-visible {
+  background-image: linear-gradient(90deg, rgba(251, 191, 36, 0.22) 0%, rgba(251, 191, 36, 0.1) 100%);
+  background-color: transparent;
+  color: #FBBF24;
+  box-shadow: inset 3px 0 0 #FBBF24;
+}
+
+html[data-theme="dark"] .dropdown__link:hover .dropdown__title,
+html[data-theme="dark"] .dropdown__link:hover .dropdown__desc,
+html[data-theme="dark"] .dropdown__link:focus-visible .dropdown__title {
+  color: #FBBF24;
+}
+
+html[data-theme="light"] .dropdown__link:hover .dropdown__title,
+html[data-theme="light"] .dropdown__link:focus-visible .dropdown__title {
+  color: #2A0750;
+}
+
+/* ==========================================================================
+   ปกวิดีโอเล่นลื่น — ให้วิดีโอมีเลเยอร์ของตัวเอง และเลิกเบลอพื้นหลังทับวิดีโอทุกเฟรม
+   (backdrop-filter บนปุ่ม/จุดของกล่องประกาศที่ลอยทับวิดีโอทำให้เบราว์เซอร์ต้องเบลอซ้ำทุกเฟรม)
+   ปรับเฉพาะการแสดงผล ไม่เปลี่ยนหน้าตาที่เห็นอย่างมีนัยสำคัญ
+   ========================================================================== */
+html body .hero__video {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform;
+  contain: paint;
+}
+
+html body .promo-card__open,
+html body .promo__dots,
+html body .promo__arrow,
+html body .promo__dock-close {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html body .promo-card__open,
+html body .promo__dots,
+html body .promo__arrow,
+html body .promo__dock-close {
+  background-color: rgba(15, 7, 20, 0.72);
+}
+
+/* ==========================================================================
+   Navbar ไล่สีอ่อนเดิม ให้เด่นกว่าพื้นหลังและตัวหนังสือเด่นที่สุด — ชุดเดียวกันทุกหน้า
+   (ปรับเฉพาะรูปลักษณ์ ไม่แตะเมนู/ข้อมูล/โลโก้)
+   - พื้นสว่างขึ้นและกรอบเงาชัดขึ้นเพื่อแยกจากท้องฟ้าสีม่วงของวิดีโอ
+   - ตัวหนังสือเมนูม่วงเข้มมาก #1E0540 ให้คอนทราสต์สูงสุดบนพื้นอ่อน
+   ========================================================================== */
+html[data-theme="light"] .site-header,
+html[data-theme="light"] .tabbar__inner {
+  background-image:
+    linear-gradient(100deg, #FFFFFF 0%, #FFFFFF 30%, #F8F1FE 62%, #EBDDFA 100%),
+    linear-gradient(100deg, #FBBF24 0%, #7A2FA8 50%, #3B0A6B 100%);
+  box-shadow: 0 0 0 1px rgba(42, 7, 80, 0.55),
+    0 0 0 6px rgba(255, 255, 255, 0.3),
+    0 22px 44px -10px rgba(20, 4, 30, 0.75),
+    0 6px 14px rgba(20, 4, 30, 0.3);
+}
+
+html[data-theme="light"] .site-header .nav-link,
+html[data-theme="light"] .site-header .nav-link__toggle,
+html[data-theme="light"] .tabbar__link {
+  color: #1E0540;
+  font-weight: 600;
+}
+
+html[data-theme="light"] .site-header .nav-link.is-active,
+html[data-theme="light"] .site-header .nav-link:hover {
+  color: #3B0A6B;
+}
+
+html[data-theme="dark"] .site-header,
+html[data-theme="dark"] .tabbar__inner {
+  box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.6),
+    0 0 0 6px rgba(251, 191, 36, 0.16),
+    0 0 26px 2px rgba(251, 191, 36, 0.3),
+    0 22px 44px -10px rgba(0, 0, 0, 0.9);
+}
+
+/* หน้าแรก: เงาไล่ลงจากขอบบนของวิดีโอ ให้แถบอ่อนลอยเด่นขึ้นโดยภาพยังสบายตา */
+html body .hero-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 11rem;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(20, 4, 30, 0.42) 0%, rgba(20, 4, 30, 0) 100%);
+}
+
+/* โหมดมืด: ไม่ใช้กรอบทองรอบ Navbar — ใช้ขอบม่วงอ่อนบางแทน (ชุดเดียวกันทุกหน้า) */
+html[data-theme="dark"] .site-header,
+html[data-theme="dark"] .tabbar__inner {
+  border: 2px solid transparent;
+  background-image:
+    linear-gradient(100deg, #4A1580 0%, #2F0C52 45%, #170826 100%),
+    linear-gradient(100deg, #8B4FB0 0%, #5B2A86 50%, #3B0A6B 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.7),
+    0 0 0 6px rgba(176, 100, 223, 0.14),
+    0 0 26px 2px rgba(176, 100, 223, 0.25),
+    0 22px 44px -10px rgba(0, 0, 0, 0.9);
+}
+
+/* ==========================================================================
+   ส่วนหน่วยงานอื่นๆ (หน้าที่ 2): เพิ่มกล่อง "ประกาศ" ข้างหน่วยงานอื่นๆ
+   และกล่อง "ระบบอื่นๆ" เหนือกล่อง "ติดต่อเรา" ด้วยสไตล์เดียวกับกล่องเดิม
+   (ปรับเฉพาะ Layout/UI ลิงก์ประกาศและข้อมูลเดิมไม่เปลี่ยน)
+   ========================================================================== */
+.news__layout--links {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+@media (max-width: 79.99rem) {
+  .news__layout--links {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .news__layout--links > .news-links {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 63.99rem) {
+  .news__layout--links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.news-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.news-announce,
+.news-systems {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBF9FE 100%);
+  border: 1px solid rgba(167, 91, 214, 0.28);
+  border-radius: 1.1rem;
+  box-shadow: 0 20px 44px rgba(119, 47, 163, 0.18),
+    0 0 0 5px rgba(217, 166, 51, 0.09);
+}
+
+.news-announce::before,
+.news-systems::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #772FA3, #A75BD6 55%, #FBBF24);
+  z-index: 1;
+}
+
+.news-box__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0.25rem 0;
+  list-style: none;
+}
+
+.news-box__item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  transition: background-color var(--duration) var(--ease);
+}
+
+.news-box__list li + li .news-box__item {
+  border-top: 1px solid rgba(59, 10, 107, 0.08);
+}
+
+.news-box__item:hover,
+.news-box__item:focus-visible {
+  background-color: #F8F1FD;
+}
+
+.news-box__icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: #3B0A6B;
+  background: linear-gradient(180deg, #F7EEFC 0%, #EFDEF9 100%);
+  border: 1px solid rgba(59, 10, 107, 0.16);
+  border-radius: 0.625rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 2px 6px rgba(41, 27, 50, 0.12);
+}
+
+.news-box__icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.news-box__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.news-box__name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #3B0A6B;
+}
+
+.news-box__host {
+  font-size: 0.75rem;
+  color: #807189;
+}
+
+html[data-theme="dark"] .news-announce,
+html[data-theme="dark"] .news-systems {
+  background: var(--news-card-bg, #261730);
+  border-color: rgba(217, 166, 51, 0.28);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35),
+    0 0 0 5px rgba(217, 166, 51, 0.08);
+}
+
+html[data-theme="dark"] .news-box__list li + li .news-box__item {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="dark"] .news-box__item:hover,
+html[data-theme="dark"] .news-box__item:focus-visible {
+  background-color: var(--color-primary-soft);
+}
+
+html[data-theme="dark"] .news-box__icon {
+  color: var(--color-text);
+  background: var(--color-primary-soft);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .news-box__name {
+  color: var(--color-text);
+}
+
+html[data-theme="dark"] .news-box__host {
+  color: var(--color-text-secondary);
+}
+
+/* อนิเมชันเข้าเหมือนกล่องอื่นในส่วนนี้ */
+.news--links.is-armed .news-announce,
+.news--links.is-armed .news-systems {
+  opacity: 0;
+}
+
+.news--links.is-in .news-announce {
+  animation: news-slide-left 680ms var(--ease) 120ms both;
+}
+
+.news--links.is-in .news-systems {
+  animation: news-slide-right 680ms var(--ease) 120ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .news--links.is-in .news-announce,
+  .news--links.is-in .news-systems {
+    animation: none;
+  }
+}
+
+/* กล่อง "ติดต่อเรา": ใช้กรอบ เงา และพื้นเดียวกับกล่อง "ระบบอื่นๆ" */
+html[data-theme] .news-side .news-contact {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBF9FE 100%);
+  border: 1px solid rgba(167, 91, 214, 0.28);
+  border-radius: 1.1rem;
+  box-shadow: 0 20px 44px rgba(119, 47, 163, 0.18),
+    0 0 0 5px rgba(217, 166, 51, 0.09);
+}
+
+html[data-theme="dark"] .news-side .news-contact {
+  background: var(--news-card-bg, #261730);
+  border-color: rgba(217, 166, 51, 0.28);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35),
+    0 0 0 5px rgba(217, 166, 51, 0.08);
+}
+
+/* กล่อง "ติดต่อเรา": กว้างเต็มคอลัมน์เท่ากับ "ระบบอื่นๆ" (เดิม align-self:start ทำให้หดตามเนื้อหา) */
+.news-side .news-contact {
+  align-self: stretch;
+  width: 100%;
+}
+
+/* ==========================================================================
+   ป้ายแขวนดอกฟ้ามุ่ย — ส่วน "หน่วยงานอื่นๆ" (4 ป้าย: หน่วยงานอื่นๆ | ประกาศ | ระบบอื่นๆ / ติดต่อเรา)
+   ปรับเฉพาะรูปลักษณ์ ไม่เปลี่ยนข้อมูล ลิงก์ หรือ logic (องค์ประกอบตกแต่งสร้างโดย js/components/hanging-signs.js)
+   ========================================================================== */
+
+/* 1) ยกเลิกอนิเมชันพื้นหลังเดิม (ดอกกล้วยไม้ลอย/หมุน) */
+.news--links .news-flowers,
+.news--links .news-petals {
+  display: none !important;
+}
+
+/* 2) รางทองด้านบน + เว้นที่ให้เชือก */
+.news--links.has-hanging-signs {
+  padding-top: 0;
+}
+
+.has-hanging-signs .news__layout--links {
+  position: relative;
+  padding-top: 65px;
+  row-gap: calc(58px + 1.5rem);
+}
+
+.has-hanging-signs .news__layout--links::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 14px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #FFE08A 0%, #FBBF24 38%, #B98A2E 100%);
+  box-shadow: 0 6px 12px -4px rgba(59, 10, 107, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.has-hanging-signs .news-side {
+  gap: calc(34px + 1.1rem);
+}
+
+/* 3) ตัวป้าย */
+html[data-theme] .has-hanging-signs .hs-sign {
+  overflow: visible;
+  transform-origin: 50% calc(var(--hs-rope, 58px) * -1);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8F2FD 100%);
+  border: 1px solid #C3A4E2;
+  border-radius: 1.15rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 3px 0 #DCC8F0,
+    0 5px 0 #C3A4E2,
+    0 30px 38px -22px rgba(59, 10, 107, 0.42),
+    0 10px 18px -10px rgba(59, 10, 107, 0.42);
+  animation: hs-sway calc(var(--hs-dur, 8s) * var(--hs-sp, 1)) ease-in-out var(--hs-delay, 0s) infinite alternate;
+}
+
+.has-hanging-signs .news-announce.hs-sign,
+.has-hanging-signs .news-systems.hs-sign,
+.has-hanging-signs .news-contact.hs-sign {
+  position: relative;
+}
+
+html[data-theme="dark"] .has-hanging-signs .hs-sign {
+  background: linear-gradient(180deg, #2C1B3B 0%, #1E1229 100%);
+  border-color: #2F1B42;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 3px 0 #43285C,
+    0 5px 0 #2F1B42,
+    0 30px 38px -22px rgba(0, 0, 0, 0.7),
+    0 10px 18px -10px rgba(0, 0, 0, 0.7);
+}
+
+/* ขอบในสีทองบาง ๆ (แทนแถบไล่สีเดิมด้านบน) */
+html[data-theme] .has-hanging-signs .hs-sign::before {
+  content: "";
+  display: block !important;
+  position: absolute;
+  inset: 6px;
+  height: auto;
+  background: none;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  border-radius: 0.85rem;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* หัวป้าย: แถบม่วงเข้ม + ชื่อสีทอง (ต่างสีจากข้อมูล และเด่นกว่า) */
+html[data-theme] .has-hanging-signs .hs-sign .news-links__title {
+  padding: 1.15rem 1.4rem 0.9rem;
+  color: #FFD766;
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  text-shadow: 0 1px 2px rgba(20, 4, 36, 0.45);
+  background: linear-gradient(135deg, #3B0A6B 0%, #5B2A86 100%);
+  border-bottom: 2px solid rgba(251, 191, 36, 0.75);
+  border-radius: 1.15rem 1.15rem 0 0;
+}
+
+html[data-theme="dark"] .has-hanging-signs .hs-sign .news-links__title {
+  background: linear-gradient(135deg, #4A1D7A 0%, #2D1050 100%);
+}
+
+html[data-theme] .has-hanging-signs .hs-sign .news-links__title svg {
+  color: #FBBF24;
+}
+
+/* โลโก้จริงของหน่วยงาน */
+.news-links__icon--logo {
+  background: #FFFFFF;
+  border-color: rgba(59, 10, 107, 0.14);
+}
+
+.news-links__icon--logo img {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+}
+
+/* 4) เชือก ห่วง ห่วงตา พวงดอกไม้ */
+.hs-deco {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hs-cords {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hs-cords line {
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+}
+
+.hs-rope {
+  stroke: #B98A2E;
+  stroke-width: 3;
+}
+
+.hs-twist {
+  stroke: #FFE9A8;
+  stroke-width: 3;
+  stroke-dasharray: 1.5 5;
+  opacity: 0.85;
+}
+
+.hs-ring {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 3px solid #FBBF24;
+  background: radial-gradient(circle at 35% 30%, #FFF3C4, #B98A2E);
+  box-shadow: 0 2px 3px rgba(59, 10, 107, 0.4);
+}
+
+.hs-garland {
+  position: absolute;
+  inset: 0;
+}
+
+.hs-bloom {
+  position: absolute;
+  filter: drop-shadow(0 2px 2px rgba(59, 10, 107, 0.35));
+}
+
+.hs-eyelet,
+.hs-deco--child::before,
+.hs-deco--child::after {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FFF3C4 0%, #FBBF24 45%, #B98A2E 100%);
+  box-shadow: 0 1px 2px rgba(59, 10, 107, 0.5),
+    inset 0 0 0 3px rgba(122, 78, 8, 0.35);
+}
+
+.hs-eyelet {
+  bottom: 0;
+  transform: translate(-50%, 50%);
+}
+
+.hs-eyelet--l { left: 8%; }
+.hs-eyelet--r { left: 92%; }
+
+.hs-deco--child::before,
+.hs-deco--child::after {
+  content: "";
+  top: 0;
+  transform: translate(-50%, -50%);
+}
+
+.hs-deco--child::before { left: 8%; }
+.hs-deco--child::after { left: 92%; }
+
+/* 5) การแกว่งช้า ๆ นุ่มนวล (ใช้ property rotate แยกจาก transform ของอนิเมชันเข้า) */
+@keyframes hs-sway {
+  from { rotate: calc(var(--hs-amp, 1deg) * -1); }
+  to { rotate: var(--hs-amp, 1deg); }
+}
+
+/* อนิเมชันเข้าเดิมของแต่ละกล่อง + การแกว่ง */
+html[data-theme] .news--links.is-in .news-links.hs-sign {
+  animation: news-slide-left 680ms var(--ease) 80ms both,
+    hs-sway calc(var(--hs-dur, 8s) * var(--hs-sp, 1)) ease-in-out var(--hs-delay, 0s) infinite alternate;
+}
+
+html[data-theme] .news--links.is-in .news-announce.hs-sign {
+  animation: news-slide-left 680ms var(--ease) 120ms both,
+    hs-sway calc(var(--hs-dur, 8s) * var(--hs-sp, 1)) ease-in-out var(--hs-delay, 0s) infinite alternate;
+}
+
+html[data-theme] .news--links.is-in .news-systems.hs-sign {
+  animation: news-slide-right 680ms var(--ease) 120ms both,
+    hs-sway calc(var(--hs-dur, 8s) * var(--hs-sp, 1)) ease-in-out var(--hs-delay, 0s) infinite alternate;
+}
+
+html[data-theme] .news--links.is-in .news-contact.hs-sign {
+  animation: news-slide-right 680ms var(--ease) 170ms both,
+    hs-sway calc(var(--hs-dur, 8s) * var(--hs-sp, 1)) ease-in-out var(--hs-delay, 0s) infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .has-hanging-signs .hs-sign,
+  html[data-theme] .news--links.is-in .hs-sign {
+    animation: none;
+  }
+}
+
+/* มือถือ/iPad: ลดความแรงการแกว่งเล็กน้อย */
+@media (max-width: 63.99rem) {
+  .has-hanging-signs .hs-sign {
+    --hs-sp: 1.15;
+  }
+}
+
+/* ปุ่มขนาดตัวอักษรที่ถึงขีดจำกัด 3 ครั้งแล้ว */
+.font-size__act:disabled,
+.font-size__btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* มือถือ 2 แถว: แถวบน = โลโก้ชิดซ้าย + ปุ่มทั้งหมด (ไม่ล้น/ไม่ทับกันแม้กด A+) · แถวล่าง = เมนูเลื่อนแนวนอนได้ */
+@media (max-width: 767px) {
+  .site-header {
+    max-width: calc(100% - 1rem);
+  }
+
+  .site-header .site-header__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.5rem;
+    row-gap: 0.25rem;
+    padding-inline: 0.5rem;
+    overflow: visible;
+  }
+
+  .site-header .brand {
+    grid-column: 1;
+    grid-row: 1;
+    order: 0;
+    justify-self: start;
+    align-items: flex-start;
+    min-width: 0 !important;
+    width: auto !important;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .site-header .header-actions {
+    grid-column: 2;
+    grid-row: 1;
+    order: 0;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    min-width: 0;
+    max-width: none;
+    gap: 4px;
+    margin: 0;
+  }
+
+  .site-header .primary-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    order: 0;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .site-header .nav-list { flex-wrap: nowrap; gap: 0.25rem; }
+  .site-header .nav-link {
+    font-size: 0.875rem;
+    padding-inline: 0.5rem;
+    min-height: 2.25rem;
+    white-space: nowrap;
+  }
+
+  .site-header .brand__logo {
+    height: min(2.75rem, 44px) !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    object-fit: contain;
+  }
+
+  .site-header .icon-btn,
+  .site-header .lang-btn { width: min(2.25rem, 36px); height: min(2.25rem, 36px); }
+  .site-header .icon-btn svg,
+  .site-header .lang-btn svg { width: min(1.25rem, 20px); height: min(1.25rem, 20px); }
+  .site-header .lang-btn__badge { top: -0.25rem; right: -0.25rem; }
+  .site-header .font-size { height: min(2.25rem, 36px); }
+  .site-header .font-size__act,
+  .site-header .font-size__chev { min-width: min(1.75rem, 28px); font-size: min(0.8125rem, 13px); }
+  .site-header .header-login {
+    height: min(2.25rem, 36px);
+    padding-inline: min(0.625rem, 10px);
+    font-size: min(0.8125rem, 13px);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 400px) {
+  .site-header .site-header__inner { column-gap: 6px; padding-inline: 8px; }
+  .site-header .brand__logo { height: min(2.375rem, 38px) !important; }
+  .site-header .icon-btn,
+  .site-header .lang-btn { width: min(2rem, 32px); height: min(2rem, 32px); }
+  .site-header .icon-btn svg,
+  .site-header .lang-btn svg { width: min(1.125rem, 18px); height: min(1.125rem, 18px); }
+  .site-header .font-size { height: min(2rem, 32px); }
+  .site-header .font-size__act,
+  .site-header .font-size__chev { min-width: min(1.5rem, 24px); font-size: min(0.75rem, 12px); }
+  .site-header .header-login {
+    height: min(2rem, 32px);
+    padding-inline: 8px;
+    font-size: min(0.75rem, 12px);
+  }
+  .site-header .header-actions { gap: 3px; }
+}
+
+@media (max-width: 340px) {
+  .site-header .site-header__inner { column-gap: 4px; padding-inline: 6px; }
+  .site-header .brand__logo { height: min(2rem, 32px) !important; }
+  .site-header .icon-btn,
+  .site-header .lang-btn { width: 28px; height: 28px; }
+  .site-header .font-size { height: 28px; }
+  .site-header .font-size__act,
+  .site-header .font-size__chev { min-width: 22px; font-size: 11px; }
+  .site-header .header-login { height: 28px; padding-inline: 6px; font-size: 11px; }
+  .site-header .header-actions { gap: 2px; }
+}
+
+/* มือถือ: เมนูย่อย (Dropdown) การ์ดม่วง-ทอง มีแถบเน้นซ้าย ลูกศรลิงก์ภายนอก และไล่ขึ้นทีละรายการตอนเปิด */
+@media (max-width: 767px) {
+  html[data-theme] .site-header .nav-item--dropdown .dropdown {
+    min-width: min(19rem, calc(100vw - 1.5rem));
+    padding: 0.375rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(251, 191, 36, 0.55);
+    background: #FAF9F6;
+    box-shadow: 0 20px 40px -16px rgba(59, 10, 107, 0.55), 0 0 0 4px rgba(59, 10, 107, 0.06);
+  }
+  html[data-theme="dark"] .site-header .nav-item--dropdown .dropdown {
+    background: #1B1025;
+    border-color: rgba(251, 191, 36, 0.45);
+    box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.7), 0 0 0 4px rgba(251, 191, 36, 0.08);
+  }
+
+  html[data-theme] .site-header .dropdown li + li { border-top: 1px solid rgba(59, 10, 107, 0.08); }
+  html[data-theme="dark"] .site-header .dropdown li + li { border-top-color: rgba(250, 249, 246, 0.1); }
+
+  html[data-theme] .site-header .dropdown__link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 0.875rem 0.75rem 1rem;
+    border-radius: 0.625rem;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    color: #3B0A6B;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+  html[data-theme="dark"] .site-header .dropdown__link { color: #F3E8FF; }
+
+  html[data-theme] .site-header .dropdown__link::before {
+    content: "";
+    position: absolute;
+    left: 0.25rem;
+    top: 28%;
+    bottom: 28%;
+    width: 0.1875rem;
+    border-radius: 99px;
+    background: #FBBF24;
+    transform: scaleY(0);
+    transition: transform 180ms ease;
+  }
+  html[data-theme] .site-header .dropdown__link::after {
+    content: "";
+    flex: 0 0 auto;
+    width: 1rem;
+    height: 1rem;
+    background: currentColor;
+    opacity: 0.45;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: opacity 160ms ease, transform 160ms ease;
+  }
+
+  html[data-theme] .site-header .dropdown__link:hover,
+  html[data-theme] .site-header .dropdown__link:focus-visible,
+  html[data-theme] .site-header .dropdown__link:active {
+    background: rgba(59, 10, 107, 0.08);
+  }
+  html[data-theme="dark"] .site-header .dropdown__link:hover,
+  html[data-theme="dark"] .site-header .dropdown__link:focus-visible,
+  html[data-theme="dark"] .site-header .dropdown__link:active {
+    background: rgba(251, 191, 36, 0.12);
+  }
+  html[data-theme] .site-header .dropdown__link:hover::before,
+  html[data-theme] .site-header .dropdown__link:focus-visible::before,
+  html[data-theme] .site-header .dropdown__link:active::before { transform: scaleY(1); }
+  html[data-theme] .site-header .dropdown__link:hover::after,
+  html[data-theme] .site-header .dropdown__link:focus-visible::after { opacity: 1; transform: translate(1px, -1px); }
+
+  .nav-item--dropdown.is-open > .dropdown > li {
+    animation: dd-in 220ms ease both;
+    animation-delay: calc(var(--i, 0) * 28ms);
+  }
+  .nav-item--dropdown.is-open > .dropdown > li:nth-child(1) { --i: 0; }
+  .nav-item--dropdown.is-open > .dropdown > li:nth-child(2) { --i: 1; }
+  .nav-item--dropdown.is-open > .dropdown > li:nth-child(3) { --i: 2; }
+  .nav-item--dropdown.is-open > .dropdown > li:nth-child(4) { --i: 3; }
+  .nav-item--dropdown.is-open > .dropdown > li:nth-child(5) { --i: 4; }
+  .nav-item--dropdown.is-open > .dropdown > li:nth-child(6) { --i: 5; }
+  .nav-item--dropdown.is-open > .dropdown > li:nth-child(n+7) { --i: 6; }
+}
+@keyframes dd-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .nav-item--dropdown.is-open > .dropdown > li { animation: none; }
+}
+
+/* มือถือ: ตอนเปิดเมนูย่อย ยกส่วนหัวให้อยู่เหนือการ์ดประกาศลอย (.promo z-index 150) */
+@media (max-width: 767px) {
+  .site-header:has(.nav-item--dropdown.is-open) { z-index: 200; }
+}
+
+/* มือถือ: ไม่แสดงลูกศรท้ายรายการเมนูย่อย */
+@media (max-width: 767px) {
+  html[data-theme] .site-header .dropdown__link::after { content: none; display: none; }
+}
+
+/* เดสก์ท็อป: ตัวหนังสือเมนูใหญ่ขึ้นเป็นขั้นตามความกว้างจอ (ไม่ให้ชนโลโก้/ปุ่ม) — หน่วย rem จึงยังย่อ/ขยายตามปุ่ม A+/A- */
+@media (min-width: 1400px) {
+  html[data-theme] .site-header .nav-link { font-size: 0.9375rem; }
+  html[data-theme] .site-header .nav-list { gap: 0.5rem; }
+}
+@media (min-width: 1500px) {
+  html[data-theme] .site-header .nav-link { font-size: 1rem; }
+}
+@media (min-width: 1600px) {
+  html[data-theme] .site-header .nav-link { font-size: 1.125rem; }
+  html[data-theme] .site-header .nav-list { gap: 0.75rem; }
+}
+@media (min-width: 1920px) {
+  html[data-theme] .site-header .nav-link { font-size: 1.1875rem; }
+}
+
+/* ==========================================================================
+   Kwan Phayao Liquid Glass Wave Navbar (แบบ 57-B — ปรับปุ่มเข้าสู่ระบบสีม่วง)
+   - ไร้กรอบสี่เหลี่ยม ใช้คลื่นแก้วโปร่งแสงซ้อนสองชั้นเต็มความกว้าง (Light & Dark)
+   - หน้าปัจจุบัน (.nav-link.is-active) เป็นแคปซูลสีม่วง ไม่มีขีดเส้นใต้
+   - ปุ่มเพิ่ม–ลดขนาดตัวอักษร (.font-size) เป็นปุ่มกดขอบมนมีเส้นคั่น เปิดเมนูดรอปดาวน์ได้ปกติ
+   - ปุ่มเข้าสู่ระบบ (.header-login) ใช้โทนสีม่วงประจำสถาบันทั้งโหมดสว่างและมืด (ไม่ใช้สีเหลือง)
+   ========================================================================== */
+html[data-theme] .site-header {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  /* เว้นใต้แถบเมนูให้คลื่นแก้วสูงกว่าหมวดหมู่เล็กน้อย (เดิม 18px) */
+  padding: 0 0 28px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+
+html[data-theme] .site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+html[data-theme="light"] .site-header::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 114' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='w1' x1='0%25' y1='0%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%23EDE2FF' stop-opacity='0.88'/%3E%3Cstop offset='50%25' stop-color='%23FFFFFF' stop-opacity='0.93'/%3E%3Cstop offset='100%25' stop-color='%23FEF3C7' stop-opacity='0.88'/%3E%3C/linearGradient%3E%3ClinearGradient id='w2' x1='0%25' y1='0%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%23C084FC' stop-opacity='0.44'/%3E%3Cstop offset='50%25' stop-color='%23FBBF24' stop-opacity='0.50'/%3E%3Cstop offset='100%25' stop-color='%23A855F7' stop-opacity='0.44'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,0 L1440,0 L1440,88 C1120,116 860,68 560,98 C300,118 120,80 0,96 Z' fill='url(%23w2)'/%3E%3Cpath d='M0,0 L1440,0 L1440,78 C1160,98 900,58 620,86 C340,108 140,68 0,86 Z' fill='url(%23w1)'/%3E%3Cpath d='M0,86 C140,68 340,108 620,86 C900,58 1160,98 1440,78' fill='none' stroke='%23FFFFFF' stroke-width='2.2' stroke-opacity='0.95'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 12px 24px rgba(42, 10, 78, 0.32));
+}
+
+html[data-theme="dark"] .site-header::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 114' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='wd1' x1='0%25' y1='0%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%2318052E' stop-opacity='0.94'/%3E%3Cstop offset='50%25' stop-color='%23290A4D' stop-opacity='0.90'/%3E%3Cstop offset='100%25' stop-color='%231A072E' stop-opacity='0.94'/%3E%3C/linearGradient%3E%3ClinearGradient id='wd2' x1='0%25' y1='0%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%239333EA' stop-opacity='0.44'/%3E%3Cstop offset='50%25' stop-color='%23FBBF24' stop-opacity='0.34'/%3E%3Cstop offset='100%25' stop-color='%23A855F7' stop-opacity='0.44'/%3E%3C/linearGradient%3E%3ClinearGradient id='wdrim' x1='0%25' y1='0%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%23C084FC' stop-opacity='0.65'/%3E%3Cstop offset='50%25' stop-color='%23FDE68A' stop-opacity='0.88'/%3E%3Cstop offset='100%25' stop-color='%23C084FC' stop-opacity='0.65'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,0 L1440,0 L1440,88 C1120,116 860,68 560,98 C300,118 120,80 0,96 Z' fill='url(%23wd2)'/%3E%3Cpath d='M0,0 L1440,0 L1440,78 C1160,98 900,58 620,86 C340,108 140,68 0,86 Z' fill='url(%23wd1)'/%3E%3Cpath d='M0,86 C140,68 340,108 620,86 C900,58 1160,98 1440,78' fill='none' stroke='url(%23wdrim)' stroke-width='2'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.72));
+}
+
+/* หน้าแรก: ดึงภาพปกขึ้นชิดขอบบนสุดใต้คลื่นแก้วพอดีทุกขนาดจอและเมื่อปรับขนาดฟอนต์ */
+html[data-theme] .hero-stage {
+  margin: calc(-1 * var(--header-h, var(--header-height))) 0 0;
+}
+
+@media (min-width: 1200px) {
+  html[data-theme] .site-header .site-header__inner {
+    padding-inline: 32px;
+  }
+}
+
+html[data-theme="dark"] .site-header .brand__logo {
+  filter: brightness(1.42) drop-shadow(0 2px 10px rgba(255, 255, 255, 0.36));
+}
+
+/* ---------- เมนูหลักและสถานะหน้าปัจจุบัน (ไม่ขีดเส้นใต้ ใช้แคปซูลสีม่วง) ---------- */
+html[data-theme] .site-header .nav-link,
+html[data-theme] .site-header .nav-link__toggle {
+  border-radius: 999px;
+  transition: background-color 160ms var(--ease), color 160ms var(--ease), box-shadow 160ms var(--ease);
+}
+
+html[data-theme] .site-header .nav-link::after,
+html[data-theme] .site-header .nav-link.is-active::after,
+html[data-theme] .site-header .nav-link.is-active[href]::after {
+  display: none;
+  content: none;
+}
+
+html[data-theme="light"] .site-header .nav-link,
+html[data-theme="light"] .site-header .nav-link__toggle {
+  color: #240647;
+  font-weight: 600;
+  text-shadow: none;
+}
+
+html[data-theme="light"] .site-header .nav-link:hover,
+html[data-theme="light"] .site-header .nav-link:focus-visible,
+html[data-theme="light"] .site-header .nav-item--dropdown.is-open > .nav-link__toggle {
+  background-color: rgba(59, 10, 107, 0.09);
+  color: #3B0A6B;
+}
+
+html[data-theme="light"] .site-header .nav-link.is-active,
+html[data-theme="light"] .site-header .nav-link.is-active:hover,
+html[data-theme="light"] .site-header .nav-link.is-active:focus-visible {
+  background: linear-gradient(135deg, #581C87 0%, #3B0A6B 100%);
+  color: #FAF9F6;
+  font-weight: 600;
+  padding-inline: 1rem;
+  box-shadow: 0 5px 14px -4px rgba(59, 10, 107, 0.45);
+}
+
+html[data-theme="dark"] .site-header .nav-link,
+html[data-theme="dark"] .site-header .nav-link__toggle {
+  color: #FAF9F6;
+  font-weight: 500;
+  text-shadow: none;
+}
+
+html[data-theme="dark"] .site-header .nav-link:hover,
+html[data-theme="dark"] .site-header .nav-link:focus-visible,
+html[data-theme="dark"] .site-header .nav-item--dropdown.is-open > .nav-link__toggle {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .site-header .nav-link.is-active,
+html[data-theme="dark"] .site-header .nav-link.is-active:hover,
+html[data-theme="dark"] .site-header .nav-link.is-active:focus-visible {
+  background: linear-gradient(135deg, #7E22CE 0%, #581C87 100%);
+  color: #FAF9F6;
+  font-weight: 600;
+  padding-inline: 1rem;
+  border: 1px solid rgba(233, 213, 255, 0.48);
+  box-shadow: 0 4px 16px -4px rgba(168, 85, 247, 0.55);
+}
+
+/* ---------- กลุ่มเครื่องมือขวา: ปุ่มเพิ่ม–ลดขนาดตัวอักษร (A v) และปุ่มไอคอน ---------- */
+html[data-theme="light"] .site-header .icon-btn,
+html[data-theme="light"] .site-header .lang-btn {
+  color: #2B0752;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+html[data-theme="light"] .site-header .icon-btn:hover,
+html[data-theme="light"] .site-header .lang-btn:hover {
+  background: rgba(59, 10, 107, 0.10);
+  color: #3B0A6B;
+}
+
+html[data-theme="dark"] .site-header .icon-btn,
+html[data-theme="dark"] .site-header .lang-btn {
+  color: #FAF9F6;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .site-header .icon-btn:hover,
+html[data-theme="dark"] .site-header .lang-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .site-header .lang-btn__badge {
+  background: #9333EA;
+  color: #FAF9F6;
+}
+
+html[data-theme="light"] .site-header .font-size {
+  background: #FFFFFF;
+  border: 1px solid rgba(59, 10, 107, 0.22);
+  border-radius: 10px;
+  box-shadow: 0 3px 10px -2px rgba(59, 10, 107, 0.16), inset 0 1px 0 #FFFFFF;
+  overflow: visible;
+}
+
+html[data-theme="light"] .site-header .font-size__act,
+html[data-theme="light"] .site-header .font-size__chev {
+  color: #2B0752;
+  background: transparent;
+  font-weight: 600;
+}
+
+html[data-theme="light"] .site-header .font-size__act {
+  border-right: 1px solid rgba(59, 10, 107, 0.15);
+  border-radius: 9px 0 0 9px;
+}
+
+html[data-theme="light"] .site-header .font-size__chev {
+  border-radius: 0 9px 9px 0;
+}
+
+html[data-theme="light"] .site-header .font-size__act:hover,
+html[data-theme="light"] .site-header .font-size__chev:hover {
+  background: rgba(59, 10, 107, 0.08);
+}
+
+html[data-theme="dark"] .site-header .font-size {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(233, 213, 255, 0.32);
+  border-radius: 10px;
+  box-shadow: 0 3px 10px -2px rgba(0, 0, 0, 0.45);
+  overflow: visible;
+}
+
+html[data-theme="dark"] .site-header .font-size__act,
+html[data-theme="dark"] .site-header .font-size__chev {
+  color: #FAF9F6;
+  background: transparent;
+  font-weight: 600;
+}
+
+html[data-theme="dark"] .site-header .font-size__act {
+  border-right: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 9px 0 0 9px;
+}
+
+html[data-theme="dark"] .site-header .font-size__chev {
+  border-radius: 0 9px 9px 0;
+}
+
+html[data-theme="dark"] .site-header .font-size__act:hover,
+html[data-theme="dark"] .site-header .font-size__chev:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* ---------- ปุ่มเข้าสู่ระบบ (โทนม่วงประจำสถาบัน — ไม่ใช้สีเหลืองทั้ง 2 โหมด) ---------- */
+html[data-theme="light"] .site-header .header-login,
+html[data-theme="light"] .site-header a.btn--primary.header-login {
+  background: linear-gradient(135deg, #5B199E 0%, #3B0A6B 100%);
+  color: #FAF9F6;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 10px;
+  padding-inline: 1.25rem;
+  font-weight: 600;
+  box-shadow: 0 8px 18px -6px rgba(59, 10, 107, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  transition: background 160ms var(--ease), transform 160ms var(--ease), box-shadow 160ms var(--ease);
+}
+
+html[data-theme="light"] .site-header .header-login:hover,
+html[data-theme="light"] .site-header .header-login:focus-visible,
+html[data-theme="light"] .site-header a.btn--primary.header-login:hover {
+  background: linear-gradient(135deg, #6E22BC 0%, #4A0E85 100%);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -6px rgba(59, 10, 107, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+html[data-theme="dark"] .site-header .header-login,
+html[data-theme="dark"] .site-header a.btn--primary.header-login {
+  background: linear-gradient(135deg, #8B35E0 0%, #5B199E 100%) !important;
+  color: #FAF9F6 !important;
+  border: 1px solid rgba(233, 213, 255, 0.52) !important;
+  border-radius: 10px !important;
+  padding-inline: 1.25rem;
+  font-weight: 600 !important;
+  box-shadow: 0 8px 20px -5px rgba(139, 53, 224, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+  text-shadow: none !important;
+  transition: background 160ms var(--ease), transform 160ms var(--ease), box-shadow 160ms var(--ease);
+}
+
+html[data-theme="dark"] .site-header .header-login *,
+html[data-theme="dark"] .site-header a.btn--primary.header-login * {
+  color: #FAF9F6 !important;
+}
+
+html[data-theme="dark"] .site-header .header-login:hover,
+html[data-theme="dark"] .site-header .header-login:focus-visible,
+html[data-theme="dark"] .site-header a.btn--primary.header-login:hover {
+  background: linear-gradient(135deg, #9F4AF0 0%, #6E22BC 100%) !important;
+  border-color: rgba(243, 232, 255, 0.72) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .site-header .header-login:hover,
+  html[data-theme] .site-header .header-login:focus-visible {
+    transform: none;
+  }
+}
+
+/* ---------- มือถือ (<= 767px): คลื่นแก้วเต็มขอบจอและรักษาขนาดปุ่มไม่ให้ชนโลโก้ ---------- */
+@media (max-width: 767px) {
+  html[data-theme] .site-header {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    /* เว้นใต้แถบหมวดหมู่ให้คลื่นแก้วสูงกว่าเมนูเล็กน้อย (เดิม 14px) */
+    padding: 0 0 24px;
+    border-radius: 0;
+  }
+
+  html[data-theme] .site-header .nav-link.is-active {
+    padding-inline: 0.75rem;
+  }
+
+  html[data-theme] .site-header .header-login,
+  html[data-theme] .site-header a.btn--primary.header-login {
+    height: min(2.25rem, 36px);
+    min-height: 0;
+    padding-inline: min(0.625rem, 10px);
+    font-size: min(0.8125rem, 13px);
+  }
+}
+
+@media (max-width: 400px) {
+  html[data-theme] .site-header .header-login,
+  html[data-theme] .site-header a.btn--primary.header-login {
+    height: min(2rem, 32px);
+    padding-inline: 8px;
+    font-size: min(0.75rem, 12px);
+  }
+}
+
+@media (max-width: 340px) {
+  html[data-theme] .site-header .header-login,
+  html[data-theme] .site-header a.btn--primary.header-login {
+    height: 28px;
+    padding-inline: 6px;
+    font-size: 11px;
+  }
+}

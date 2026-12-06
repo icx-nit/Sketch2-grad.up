@@ -1,0 +1,115 @@
+/* Mockup: Split View หน้าคำสั่งแต่งตั้ง — ใช้ร่วมกับ css/pages/announce-command.css ของจริง (ไม่แก้ไฟล์จริง) */
+.mock-flag { position: fixed; z-index: 90; left: 12px; bottom: 12px; max-width: min(420px, calc(100vw - 24px)); padding: 8px 14px; border-radius: 12px; background: #3B0A6B; color: #FAF9F6; border: 1px solid #FBBF24; font-size: 12px; line-height: 1.5; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .6); }
+.mock-flag b { color: #FBBF24; }
+
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 20px; align-items: start; margin-top: 14px; }
+.split__list { max-height: min(74vh, 760px); overflow-y: auto; overscroll-behavior: contain; padding: 4px 6px 4px 2px; display: grid; gap: 10px; align-content: start; scrollbar-width: thin; }
+.split__list:focus-visible { outline: 3px solid #FBBF24; outline-offset: 2px; border-radius: 12px; }
+
+/* แถวรายการแบบกระชับ (ใช้ class จริง doc-row ... แต่ไม่มีปุ่มด้านขวา) */
+.doc-row--pick { cursor: pointer; grid-template-columns: auto minmax(0, 1fr); padding-block: 12px; scroll-margin-block: 8px; }
+.doc-row--pick .doc-row__title { font-size: 0.9375rem; line-height: 1.45; }
+html[data-theme] .command-page .doc-list .doc-row--pick[aria-selected="true"],
+html[data-theme] .doc-row--pick[aria-selected="true"] { box-shadow: 0 0 0 3px #FBBF24, 0 12px 24px -14px rgba(59, 10, 107, .55); background-image: linear-gradient(rgba(251, 191, 36, .14), rgba(251, 191, 36, .14)); }
+html[data-theme="light"] .doc-row--pick[aria-selected="true"] { box-shadow: 0 0 0 3px #3B0A6B, 0 12px 24px -14px rgba(59, 10, 107, .55); }
+.doc-row--pick .doc-row__go { align-self: center; opacity: .5; }
+.doc-row--pick[aria-selected="true"] .doc-row__go { opacity: 1; }
+
+/* แผงดูตัวอย่างฝั่งขวา */
+.split__pane { position: sticky; top: 96px; display: flex; flex-direction: column; height: min(74vh, 760px); min-height: 460px; border-radius: 16px; overflow: hidden; background: #FFFFFF; border: 1px solid rgba(59, 10, 107, .2); box-shadow: 0 24px 40px -24px rgba(59, 10, 107, .55); }
+.pane__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 12px 14px; border-bottom: 1px solid rgba(59, 10, 107, .14); background: linear-gradient(180deg, #FFFFFF, #F6EFFB); }
+.pane__ttl { flex: 1 1 240px; min-width: 0; margin: 0; color: #3B0A6B; font-size: 0.9375rem; font-weight: 700; line-height: 1.4; }
+.pane__acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.pane__acts .cmd-btn, .pane__nav { min-height: 40px; }
+.pane__nav { display: inline-grid; place-items: center; width: 40px; border-radius: 10px; border: 1px solid rgba(59, 10, 107, .3); background: #FFFFFF; color: #3B0A6B; cursor: pointer; }
+.pane__nav:hover:not(:disabled) { background: #3B0A6B; color: #FBBF24; }
+.pane__nav:disabled { opacity: .35; cursor: default; }
+.pane__nav svg { width: 18px; height: 18px; }
+.pane__body { position: relative; flex: 1; min-height: 0; background: #EDE5F4; }
+.pane__body iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #FFFFFF; }
+.pane__state { position: absolute; inset: 0; display: grid; place-content: center; gap: 10px; padding: 28px; text-align: center; color: #3B0A6B; font-size: 0.875rem; line-height: 1.7; }
+.pane__state b { font-size: 1rem; }
+.pane__close { display: none; }
+.pane__skel { width: min(320px, 80%); margin: 0 auto; padding: 18px; border-radius: 6px; background: #FFFFFF; box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .4); }
+.pane__skel i { display: block; height: 7px; margin: 8px 0; border-radius: 4px; background: #E6DCF1; }
+.pane__skel i:nth-child(3n) { width: 72%; }
+.split__empty { padding: 28px 12px; text-align: center; color: #3B0A6B; }
+
+[data-theme="dark"] .split__pane { background: #1B1025; border-color: rgba(251, 191, 36, .35); }
+[data-theme="dark"] .pane__bar { background: #251338; border-color: rgba(251, 191, 36, .25); }
+[data-theme="dark"] .pane__ttl, [data-theme="dark"] .pane__state, [data-theme="dark"] .split__empty { color: #FAF9F6; }
+[data-theme="dark"] .pane__body { background: #120A1C; }
+[data-theme="dark"] .pane__nav { background: transparent; color: #FBBF24; border-color: rgba(251, 191, 36, .5); }
+[data-theme="dark"] .pane__skel { background: #2A1A40; }
+[data-theme="dark"] .pane__skel i { background: rgba(255, 255, 255, .14); }
+
+/* จอแคบ: แผงตัวอย่างเป็นแผ่นเต็มจอเลื่อนขึ้นจากด้านล่าง */
+@media (max-width: 900px) {
+  .split { grid-template-columns: 1fr; }
+  .split__list { max-height: none; overflow: visible; }
+  .split__pane { position: fixed; z-index: 2001; inset: 0; top: 8vh; height: auto; min-height: 0; border-radius: 18px 18px 0 0; transform: translateY(105%); transition: transform .35s cubic-bezier(.4, .1, .2, 1); visibility: hidden; }
+  .split__pane.is-open { transform: none; visibility: visible; }
+  .pane__close { display: inline-grid; }
+  .mock-flag { bottom: auto; top: 8px; left: 8px; }
+}
+.split-scrim { position: fixed; z-index: 2000; inset: 0; background: rgba(20, 4, 42, .55); opacity: 0; pointer-events: none; transition: opacity .3s; }
+.split-scrim.on { opacity: 1; pointer-events: auto; }
+@media (min-width: 901px) { .split-scrim { display: none; } }
+@media (prefers-reduced-motion: reduce) { .split__pane, .split-scrim { transition: none; } }
+
+/* ===== รอบปรับแต่ง: ตัวหนังสือเด่น + เนื้อหาน่าสนใจ (mock เท่านั้น) ===== */
+/* แถบเลือกปีการศึกษา: วางบนแคปซูลทึบ ให้ตัวหนังสือและปุ่มเด่นกว่าพื้นหลังที่ไล่สี */
+html[data-theme] .command-page .panel__years { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 8px 10px 8px 18px; margin-bottom: 14px; border-radius: 999px; }
+html[data-theme="light"] .command-page .panel__years { background: #FFFFFF; border: 2px solid #3B0A6B; box-shadow: 0 10px 24px -12px rgba(59, 10, 107, .6); }
+html[data-theme="dark"] .command-page .panel__years { background: #1B0E2B; border: 2px solid #FBBF24; box-shadow: 0 10px 28px -10px rgba(0, 0, 0, .9), 0 0 0 4px rgba(251, 191, 36, .12); }
+html[data-theme] .command-page .panel__label { font-size: 1.0625rem; font-weight: 800; text-shadow: none; }
+html[data-theme="light"] .command-page .panel__label { color: #3B0A6B; }
+html[data-theme="dark"] .command-page .panel__label { color: #FBBF24; }
+html[data-theme] .command-page .year-select select { min-height: 44px; font-size: 1rem; font-weight: 800; border-radius: 999px; border-width: 2px; }
+html[data-theme="light"] .command-page .year-select select { background: #3B0A6B; color: #FFFFFF; border-color: #3B0A6B; }
+html[data-theme="dark"] .command-page .year-select select { background: #FBBF24; color: #1A0436; border-color: #FBBF24; }
+html[data-theme="light"] .command-page .year-select svg { color: #FBBF24; }
+html[data-theme="dark"] .command-page .year-select svg { color: #1A0436; }
+html[data-theme] .command-page .year-select select option { background: #FFFFFF; color: #1A0436; }
+
+/* พื้นที่เนื้อหา: การ์ดใหญ่มีแถบหัวสีม่วง-ทอง */
+html[data-theme] .split { position: relative; padding: 0; border-radius: 20px; overflow: hidden; gap: 0; align-items: stretch; margin-top: 4px; }
+html[data-theme="light"] .split { background: #FFFFFF; border: 2px solid #3B0A6B; box-shadow: 0 28px 50px -26px rgba(59, 10, 107, .7); }
+html[data-theme="dark"] .split { background: #140A22; border: 2px solid rgba(251, 191, 36, .75); box-shadow: 0 28px 50px -22px rgba(0, 0, 0, .9); }
+.split::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, #FBBF24, #C084FC, #FBBF24); z-index: 3; }
+.split__list { padding: 18px 14px 14px 18px; max-height: min(76vh, 780px); }
+html[data-theme="light"] .split__list { background: linear-gradient(180deg, #F6EFFB, #FFFFFF 40%); }
+html[data-theme="dark"] .split__list { background: linear-gradient(180deg, #1F1033, #140A22 40%); }
+.split__pane { top: 90px; border-radius: 0; border: 0; border-left: 2px solid rgba(251, 191, 36, .8); box-shadow: none; height: min(76vh, 780px); margin-top: 5px; }
+html[data-theme="light"] .split__pane { background: #EDE5F4; border-left-color: #3B0A6B; }
+.pane__bar { background: linear-gradient(135deg, #3B0A6B, #5B1A9A); border-bottom: 3px solid #FBBF24; padding: 14px 16px; }
+.pane__ttl, html[data-theme] .pane__ttl { color: #FFFFFF; font-size: 1rem; font-weight: 800; }
+.pane__nav, html[data-theme] .pane__nav { background: rgba(255, 255, 255, .12); color: #FFFFFF; border-color: rgba(255, 255, 255, .45); }
+.pane__nav:hover:not(:disabled) { background: #FBBF24; color: #1A0436; }
+.pane__acts .cmd-btn--solid { background: #FBBF24; color: #1A0436; font-weight: 800; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .5); }
+.pane__acts #pane-ext { color: #FFFFFF; border-color: rgba(255, 255, 255, .7) !important; }
+.pane__body { background: #D9CBE8; padding: 14px; }
+.pane__body iframe { inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); border-radius: 6px; box-shadow: 0 16px 34px -14px rgba(20, 4, 42, .7); }
+html[data-theme="dark"] .pane__body { background: #0C0614; }
+
+/* แถวรายการ: ตัวหนังสือเข้มชัด หัวข้อตัวหนา */
+.doc-row--pick .doc-row__title { font-size: 1rem; font-weight: 700; line-height: 1.5; }
+html[data-theme="light"] .doc-row--pick .doc-row__title { color: #1A0436; }
+html[data-theme="dark"] .doc-row--pick .doc-row__title { color: #FFFFFF; }
+html[data-theme="light"] .doc-row--pick .doc-row__meta { color: #3B0A6B; font-weight: 600; }
+html[data-theme="dark"] .doc-row--pick .doc-row__meta { color: #F0E4FF; font-weight: 600; }
+html[data-theme] .doc-row--pick { border-radius: 14px; border: 1px solid rgba(59, 10, 107, .22); padding: 14px 14px; transition: transform .2s, box-shadow .2s; }
+html[data-theme="light"] .doc-row--pick { background-color: #FFFFFF; }
+html[data-theme="dark"] .doc-row--pick { background-color: #22123A; border-color: rgba(233, 213, 255, .22); }
+html[data-theme] .doc-row--pick:hover:not([aria-selected="true"]) { transform: translateX(4px); box-shadow: 0 10px 22px -14px rgba(59, 10, 107, .6); }
+@media (prefers-reduced-motion: reduce) { html[data-theme] .doc-row--pick { transition: none; } html[data-theme] .doc-row--pick:hover:not([aria-selected="true"]) { transform: none; } }
+html[data-theme="dark"] .doc-row--pick[aria-selected="true"] { background-color: #3A1C63; }
+#split-caption { font-weight: 700; margin-bottom: 8px; }
+html[data-theme="light"] #split-caption { color: #3B0A6B; }
+html[data-theme="dark"] #split-caption { color: #FBBF24; }
+@media (max-width: 900px) {
+  html[data-theme] .split { border-radius: 16px; display: block; }
+  .split__list { max-height: none; padding: 14px; }
+  .split__pane { border-left: 0; margin-top: 0; border-radius: 18px 18px 0 0; }
+  html[data-theme] .command-page .panel__years { border-radius: 24px; }
+}

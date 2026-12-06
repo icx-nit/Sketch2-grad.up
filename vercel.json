@@ -1,0 +1,13 @@
+{
+  "redirects": [
+    { "source": "/announce-command.html", "destination": "/pages/announcements/announce-command.html", "permanent": true },
+    { "source": "/announce-exam.html", "destination": "/pages/announcements/announce-exam.html", "permanent": true },
+    { "source": "/announce-form.html", "destination": "/pages/announcements/announce-form.html", "permanent": true },
+    { "source": "/announce-guidebook.html", "destination": "/pages/announcements/announce-guidebook.html", "permanent": true },
+    { "source": "/announce-other.html", "destination": "/pages/announcements/announce-other.html", "permanent": true },
+    { "source": "/announce-scholarship.html", "destination": "/pages/announcements/announce-scholarship.html", "permanent": true },
+    { "source": "/login.html", "destination": "/pages/login.html", "permanent": true },
+    { "source": "/cookie-policy.html", "destination": "/pages/cookie-policy.html", "permanent": true },
+    { "source": "/statistics.html", "destination": "/pages/statistics.html", "permanent": true }
+  ]
+}

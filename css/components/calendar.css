@@ -1,0 +1,2446 @@
+/* ==========================================================================
+   Academic calendar
+   ========================================================================== */
+
+.calendar-section {
+  position: relative;
+  padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(4rem, 7vw, 6rem);
+  background-color: var(--color-bg);
+  border-top: 1px solid var(--calendar-border);
+  scroll-margin-top: calc(var(--header-h, var(--header-height)) + 0.5rem);
+  --calendar-surface: #FFFFFF;
+  --calendar-cell: #FFFFFF;
+  --calendar-border: #E2D8E8;
+  --calendar-soft: #F5EFF9;
+  --calendar-muted: #6F687A;
+  --calendar-shadow: 0 18px 42px -24px rgba(41, 27, 50, 0.36);
+}
+
+.calendar-section__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 5rem);
+}
+
+.calendar-section__head {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 1.4vw, 1.25rem);
+  margin-bottom: clamp(1rem, 1.7vw, 1.5rem);
+}
+
+.calendar-section__title {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  color: var(--color-primary-ink);
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(59, 10, 107, 0.16);
+  border-radius: 0.75rem;
+  box-shadow: 0 3px 12px rgba(41, 27, 50, 0.14);
+  font-size: clamp(1.1875rem, 1.9vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.calendar-section__title::before {
+  content: "";
+  width: 0.25rem;
+  height: 1.15em;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, var(--color-accent), var(--color-primary));
+}
+
+.calendar-section__rule {
+  flex: 1 1 auto;
+  height: 1px;
+  min-width: 1.5rem;
+  background: linear-gradient(
+    90deg,
+    rgba(251, 191, 36, 0.55),
+    rgba(251, 191, 36, 0) 65%
+  );
+}
+
+.calendar__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 1.5vw, 1.5rem);
+  align-items: start;
+}
+
+.calendar__panel,
+.calendar__details {
+  min-width: 0;
+  background: var(--calendar-surface);
+  border: 1px solid var(--calendar-border);
+  border-radius: 1.125rem;
+  box-shadow: var(--calendar-shadow);
+}
+
+.calendar__panel {
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.calendar__toolbar {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem;
+  align-items: center;
+  gap: clamp(0.5rem, 2vw, 1rem);
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--calendar-border);
+}
+
+.calendar__month-button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--color-primary);
+  background: var(--calendar-surface);
+  border: 1px solid var(--calendar-border);
+  border-radius: 50%;
+  transition: color var(--duration) var(--ease),
+    background-color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
+}
+
+.calendar__month-button:hover {
+  color: var(--color-on-primary);
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  transform: scale(1.04);
+}
+
+.calendar__month-button svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.calendar__month {
+  justify-self: center;
+  max-width: 100%;
+  padding: 0.5rem clamp(0.75rem, 2.2vw, 1.5rem);
+  color: var(--color-primary-ink);
+  background: var(--calendar-soft);
+  border: 1px solid rgba(59, 10, 107, 0.28);
+  border-radius: var(--radius-pill);
+  font-size: clamp(0.9rem, 2vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.calendar__subhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: 2.75rem;
+  margin-block: 0.75rem;
+}
+
+.calendar__prompt {
+  color: var(--calendar-muted);
+  font-size: var(--text-sm);
+}
+
+.calendar__today,
+.calendar__back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0.5rem 0.75rem;
+  color: var(--color-primary-ink);
+  background: var(--calendar-surface);
+  border: 1px solid var(--calendar-border);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: color var(--duration) var(--ease),
+    background-color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease);
+}
+
+.calendar__today:hover,
+.calendar__back:hover {
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.calendar__weekdays,
+.calendar__week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(0.2rem, 0.55vw, 0.5rem);
+}
+
+.calendar__weekdays {
+  margin-bottom: 0.5rem;
+}
+
+.calendar__weekday {
+  display: grid;
+  place-items: center;
+  min-height: 2.5rem;
+  padding-inline: 0.125rem;
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+  font-size: clamp(0.65rem, 1.2vw, 0.8125rem);
+  font-weight: 600;
+  text-align: center;
+}
+
+.calendar__grid {
+  display: grid;
+  gap: clamp(0.2rem, 0.55vw, 0.5rem);
+}
+
+.calendar__week {
+  min-width: 0;
+}
+
+.calendar__cell {
+  min-width: 0;
+}
+
+.calendar__day,
+.calendar__outside-day {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  min-height: clamp(3.5rem, 5.2vw, 5.25rem);
+  padding: clamp(0.3rem, 0.7vw, 0.625rem);
+  color: var(--color-text);
+  background: var(--calendar-cell, var(--calendar-surface));
+  border: 1px solid var(--calendar-border);
+  border-radius: 0.7rem;
+  text-align: left;
+}
+
+.calendar__day {
+  cursor: pointer;
+  transition: background-color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
+}
+
+.calendar__day:hover {
+  background: var(--calendar-soft);
+  border-color: var(--color-primary);
+  transform: translateY(-1px);
+}
+
+.calendar__day[aria-pressed="true"] {
+  background: var(--calendar-soft);
+  border: 2px solid var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(59, 10, 107, 0.1);
+}
+
+.calendar__day--today .calendar__day-number {
+  color: var(--color-primary-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.calendar__day-number {
+  font-size: clamp(0.75rem, 1.35vw, 1rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.calendar__outside-day {
+  color: var(--calendar-muted);
+  background: var(--calendar-soft);
+  border-style: dashed;
+  opacity: 0.7;
+}
+
+.calendar__event-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-top: 0.5rem;
+  background: var(--color-accent-strong);
+  border-radius: 50%;
+}
+
+.calendar__event-label {
+  display: block;
+  max-width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.125rem 0.25rem;
+  overflow: hidden;
+  color: var(--color-primary-ink);
+  background: var(--calendar-soft);
+  border-radius: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar__source-note {
+  margin-top: 1rem;
+  color: var(--calendar-muted);
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+}
+
+.calendar__details {
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+.calendar__details-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.calendar__back svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.calendar__details-kicker {
+  color: var(--calendar-muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.calendar__selected-date {
+  margin-bottom: 1rem;
+  color: var(--color-primary-ink);
+  font-size: clamp(1.1rem, 2vw, 1.375rem);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+}
+
+.calendar__empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: clamp(1.25rem, 3vw, 2rem) 1rem;
+  color: var(--calendar-muted);
+  background: var(--calendar-soft);
+  border: 1px dashed var(--calendar-border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.calendar__empty-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  color: var(--color-primary-ink);
+  background: var(--calendar-surface);
+  border: 1px solid var(--calendar-border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.calendar__empty-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.calendar__empty h4 {
+  color: var(--color-text);
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+.calendar__empty p {
+  max-width: 34rem;
+  font-size: var(--text-sm);
+}
+
+.calendar-event {
+  margin-bottom: 0.75rem;
+  padding: 1rem;
+  background: var(--calendar-soft);
+  border: 1px solid var(--calendar-border);
+  border-inline-start: 4px solid var(--color-primary);
+  border-radius: var(--radius-md);
+}
+
+.calendar-event__category {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  color: var(--color-primary-ink);
+  background: var(--calendar-surface);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.calendar-event h4 {
+  margin-bottom: 0.5rem;
+  color: var(--color-text);
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+.calendar-event p {
+  color: var(--calendar-muted);
+  font-size: var(--text-sm);
+}
+
+.calendar-event__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.calendar-event__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0.5rem 0.75rem;
+  color: var(--color-primary-ink);
+  background: var(--calendar-surface);
+  border: 1px solid var(--calendar-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.calendar-event__link:hover {
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+[data-theme="dark"] .calendar-section {
+  --color-text: #F8F5FF;
+  --color-text-secondary: #DDCDE7;
+  --color-primary: #BB79E4;
+  --color-primary-hover: #C88CED;
+  --color-primary-ink: #F6E7FF;
+  --color-primary-soft: #453052;
+  --color-on-primary: #21122B;
+  --calendar-surface: #32213C;
+  --calendar-cell: #432D50;
+  --calendar-border: #7B5E8D;
+  --calendar-soft: #4F375E;
+  --calendar-muted: #E3D3ED;
+  --calendar-shadow: 0 20px 46px -24px rgba(0, 0, 0, 0.8),
+    0 0 28px -18px rgba(176, 100, 223, 0.72);
+  background-color: var(--color-bg);
+}
+
+[data-theme="dark"] .calendar-section__title {
+  color: #EFD4FF;
+  background-color: rgba(50, 33, 60, 0.94);
+  border-color: rgba(251, 191, 36, 0.34);
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.36);
+}
+
+[data-theme="dark"] .calendar__month-button {
+  color: #FBBF24;
+  background: #352440;
+  border-color: #7F6093;
+}
+
+[data-theme="dark"] .calendar__month-button:hover {
+  color: #3B0A6B;
+  background: #FBBF24;
+  border-color: #FFE6A5;
+}
+
+[data-theme="dark"] .calendar__weekday {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #9755C0, #693589);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+}
+
+[data-theme="dark"] .calendar__month {
+  border-color: #A77BC3;
+}
+
+[data-theme="dark"] .calendar__day,
+[data-theme="dark"] .calendar__outside-day {
+  border-color: #6D517F;
+}
+
+[data-theme="dark"] .calendar__day:hover {
+  background: #4F365F;
+  border-color: #D19BF2;
+}
+
+[data-theme="dark"] .calendar__day[aria-pressed="true"] {
+  background: #533764;
+  border-color: #E3B7FF;
+  box-shadow: 0 0 0 3px rgba(209, 155, 242, 0.3);
+}
+
+[data-theme="dark"] .calendar__day--today:not([aria-pressed="true"]) {
+  border-color: rgba(251, 191, 36, 0.82);
+}
+
+[data-theme="dark"] .calendar__day--today[aria-pressed="true"] {
+  border-color: #FBBF24;
+}
+
+[data-theme="dark"] .calendar__day--today .calendar__day-number {
+  color: #FBBF24;
+}
+
+[data-theme="dark"] .calendar__event-label {
+  color: #F6E7FF;
+  background: #4F365F;
+}
+
+.calendar-section.is-armed .calendar-section__head,
+.calendar-section.is-armed .calendar__panel {
+  opacity: 0;
+}
+
+.calendar-section.is-in .calendar-section__head {
+  animation: calendar-rise 500ms var(--ease) both;
+}
+
+.calendar-section.is-in .calendar__panel {
+  animation: calendar-rise 640ms var(--ease) 90ms both;
+}
+
+@keyframes calendar-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 64rem) {
+  .calendar__layout.is-selected {
+    grid-template-columns: minmax(0, 1.2fr) minmax(19rem, 0.8fr);
+  }
+
+  .calendar__layout.is-selected .calendar__day {
+    min-height: clamp(3.5rem, 4.2vw, 4.5rem);
+  }
+
+  /* กล่องรายละเอียด: สูงเท่ากล่องปฏิทินเสมอ (height:0 ทำให้ไม่ดันความสูงแถว) และเลื่อนดูรายการภายในกล่อง */
+  .calendar__layout.is-selected {
+    align-items: stretch;
+  }
+
+  .calendar__layout.is-selected .calendar__details:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    height: 0;
+    min-height: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .calendar__layout.is-selected .calendar__details-head,
+  .calendar__layout.is-selected .calendar__selected-date {
+    flex-shrink: 0;
+  }
+
+  .calendar__layout.is-selected .calendar__event-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 0.5rem;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-primary-ink) 35%, transparent) transparent;
+  }
+
+  .calendar__layout.is-selected .calendar__event-list::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .calendar__layout.is-selected .calendar__event-list::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .calendar__layout.is-selected .calendar__event-list::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--color-primary-ink) 35%, transparent);
+    border-radius: 999px;
+  }
+
+  .calendar__layout.is-selected .calendar__event-list::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--color-primary-ink) 55%, transparent);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .calendar-section {
+    padding-block: 2.5rem 4rem;
+  }
+
+  .calendar__panel {
+    padding: 0.75rem;
+  }
+
+  .calendar__toolbar {
+    grid-template-columns: 2.375rem minmax(0, 1fr) 2.375rem;
+    gap: 0.5rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .calendar__month-button {
+    width: 2.375rem;
+    height: 2.375rem;
+  }
+
+  .calendar__month {
+    padding: 0.5rem 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .calendar__weekday {
+    min-height: 2rem;
+    font-size: 0.75rem;
+  }
+
+  .calendar__day,
+  .calendar__outside-day {
+    min-height: 3.25rem;
+    padding: 0.25rem;
+    border-radius: 0.5rem;
+  }
+
+  .calendar__event-label {
+    display: none;
+  }
+
+  .calendar__details-head {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calendar__month-button:hover,
+  .calendar__day:hover {
+    transform: none;
+  }
+}
+
+/* ---------- ปฏิทิน (โหมดมืด): การ์ดไล่สี ขอบม่วงเรืองแสง ช่องวันมีมิติ วันนี้เป็นกรอบทองเรือง ---------- */
+[data-theme="dark"] .calendar__panel {
+  background: linear-gradient(160deg, #4A2B5E 0%, #361F45 55%, #2A1735 100%);
+  border: 1px solid rgba(225, 178, 255, 0.45);
+  border-radius: 1.25rem;
+  box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.85),
+    0 0 0 4px rgba(176, 100, 223, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="dark"] .calendar__month {
+  color: #FFF1CC;
+  background: linear-gradient(135deg, #844BA8 0%, #5B297A 100%);
+  border-color: rgba(251, 191, 36, 0.6);
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+[data-theme="dark"] .calendar__weekday {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #B86BE8 0%, #7C36A8 100%);
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .calendar__day {
+  background: linear-gradient(160deg, #56366A 0%, #3F264F 100%);
+  border-color: #8D64A6;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 10px -6px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="dark"] .calendar__outside-day {
+  background: linear-gradient(160deg, #392446 0%, #2F1C3B 100%);
+  border-color: #664878;
+}
+
+[data-theme="dark"] .calendar__day:hover {
+  background: linear-gradient(160deg, #6A4283 0%, #4E2D63 100%);
+  border-color: #DEA8FF;
+  box-shadow: 0 10px 18px -10px rgba(176, 100, 223, 0.7);
+}
+
+[data-theme="dark"] .calendar__day--today:not([aria-pressed="true"]) {
+  border: 1.5px solid #FBBF24;
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.18), 0 6px 14px -8px rgba(251, 191, 36, 0.6);
+}
+
+[data-theme="dark"] .calendar__day[aria-pressed="true"] {
+  background: linear-gradient(160deg, #734590 0%, #57326E 100%);
+  border-color: #EED2FF;
+  box-shadow: 0 0 0 3px rgba(209, 155, 242, 0.35), 0 10px 20px -10px rgba(176, 100, 223, 0.8);
+}
+
+[data-theme="dark"] .calendar__event-label {
+  color: #3B0A6B;
+  background: linear-gradient(90deg, #F7D98E 0%, #E8B94F 100%);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Enhanced Month View, Event Chips & Staff Management Modal
+   ========================================================================== */
+
+.calendar__subhead-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.calendar__staff-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0.5rem 0.75rem;
+  color: #622C83;
+  background: #FAF8FD;
+  border: 1px solid #DECEE8;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--duration) var(--ease);
+}
+
+.calendar__staff-btn:hover {
+  color: #FFFFFF;
+  background: #622C83;
+  border-color: #622C83;
+  box-shadow: 0 4px 12px rgba(98, 44, 131, 0.25);
+  transform: translateY(-1px);
+}
+
+.calendar__staff-btn svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+/* Monthly empty notice */
+.calendar__month-empty-banner {
+  margin-block: 0.5rem 1rem;
+  padding: 0.75rem 1rem;
+  color: var(--calendar-muted);
+  background: var(--calendar-soft);
+  border: 1px dashed var(--calendar-border);
+  border-radius: 0.65rem;
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+/* Event badges in day cell */
+.calendar__day-events {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+.calendar__event-pill {
+  display: block;
+  max-width: 100%;
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  text-align: left;
+  border-left: 3px solid transparent;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.calendar__event-pill:hover {
+  transform: translateX(1px);
+}
+
+/* Category colors — 4 สี */
+.calendar__event-pill--holiday {
+  color: #991B1B;
+  background: #FEE2E2;
+  border-left-color: #DC2626;
+}
+
+.calendar__event-pill--registrar {
+  color: #85630E;
+  background: #FEEDC3;
+  border-left-color: #EAAA08;
+}
+
+.calendar__event-pill--term {
+  color: #1E40AF;
+  background: #DBEAFE;
+  border-left-color: #2563EB;
+}
+
+.calendar__event-pill--activity {
+  color: #166534;
+  background: #DCFCE7;
+  border-left-color: #16A34A;
+}
+
+html .calendar-event__category--holiday { background: #FEE2E2; color: #991B1B; }
+html .calendar-event__category--registrar { background: #FEEDC3; color: #85630E; }
+html .calendar-event__category--term { background: #DBEAFE; color: #1E40AF; }
+html .calendar-event__category--activity { background: #DCFCE7; color: #166534; }
+
+/* Legend */
+.calendar__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  color: var(--calendar-muted);
+}
+
+.calendar__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.calendar__legend-dot {
+  flex-shrink: 0;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+}
+
+.calendar__legend-dot--holiday { background: #DC2626; }
+.calendar__legend-dot--registrar { background: #EAAA08; }
+.calendar__legend-dot--term { background: #2563EB; }
+.calendar__legend-dot--activity { background: #16A34A; }
+
+.calendar__more-events {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--calendar-muted);
+  padding: 0.1rem 0.25rem;
+  background: rgba(0, 0, 0, 0.04);
+  border-radius: 0.25rem;
+  align-self: flex-start;
+}
+
+/* Event Detail Card Enhancements */
+.calendar-event__period {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  color: #3F264F;
+  background: #F2E9F8;
+  border: 1px solid #E1CBEF;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.calendar-event__status {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.calendar-event__status--active {
+  color: #065F46;
+  background: #D1FAE5;
+}
+
+.calendar-event__status--past {
+  color: #6B7280;
+  background: #F3F4F6;
+}
+
+.calendar-event__status--upcoming {
+  color: #1E40AF;
+  background: #DBEAFE;
+}
+
+/* Staff Dialog Modal */
+.calendar-dialog {
+  border: none;
+  border-radius: 1.25rem;
+  padding: 0;
+  width: min(92vw, 860px);
+  max-height: 90vh;
+  box-shadow: 0 25px 60px -15px rgba(41, 27, 50, 0.5), 0 0 0 1px rgba(98, 44, 131, 0.15);
+  background: #FFFFFF;
+}
+
+.calendar-dialog::backdrop {
+  background: rgba(21, 11, 28, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+.calendar-dialog__content {
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  overflow-y: auto;
+}
+
+.calendar-dialog__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--calendar-border);
+}
+
+.calendar-dialog__title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.calendar-dialog__badge {
+  align-self: flex-start;
+  padding: 0.25rem 0.5rem;
+  color: #622C83;
+  background: #F2E8F9;
+  border: 1px solid #DDC2ED;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.calendar-dialog__title {
+  margin: 0;
+  color: #3B0A6B;
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  font-weight: 600;
+}
+
+.calendar-dialog__close {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: #6F687A;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.calendar-dialog__close:hover {
+  color: #3B0A6B;
+  background: #F5EFF9;
+  border-color: #E2D8E8;
+}
+
+.calendar-dialog__desc {
+  margin-top: 0.75rem;
+  margin-bottom: 1.25rem;
+  color: #6F687A;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+/* Form */
+.calendar-form {
+  padding: 1.25rem;
+  background: #FAF8FD;
+  border: 1px solid #EADCF2;
+  border-radius: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.calendar-form__head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.calendar-form__heading {
+  margin: 0;
+  color: #671D95;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.calendar-form__mode-indicator {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  background: #F2E9F8;
+  color: #622C83;
+}
+
+.calendar-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .calendar-form__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.calendar-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.calendar-form__field--full {
+  grid-column: 1 / -1;
+}
+
+.calendar-form__field label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #3E2A4A;
+}
+
+.calendar-form__field input,
+.calendar-form__field select,
+.calendar-form__field textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #D7C5E2;
+  border-radius: 0.55rem;
+  background: #FFFFFF;
+  color: #3B0A6B;
+  font-size: 0.875rem;
+  font-family: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.calendar-form__field input:focus,
+.calendar-form__field select:focus,
+.calendar-form__field textarea:focus {
+  outline: none;
+  border-color: #A83AED;
+  box-shadow: 0 0 0 3px rgba(168, 58, 237, 0.15);
+}
+
+.calendar-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px dashed #E1CBEF;
+}
+
+.calendar__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: 0.55rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.calendar__btn--primary {
+  color: #FFFFFF;
+  background: #622C83;
+}
+
+.calendar__btn--primary:hover {
+  background: #4F216C;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(98, 44, 131, 0.3);
+}
+
+.calendar__btn--secondary {
+  color: #671D95;
+  background: #F2E9F8;
+  border-color: #DDC2ED;
+}
+
+.calendar__btn--secondary:hover {
+  background: #E9D8F4;
+}
+
+.calendar__btn--outline {
+  color: #6B7280;
+  background: #FFFFFF;
+  border-color: #D1D5DB;
+}
+
+.calendar__btn--outline:hover {
+  color: #1F2937;
+  border-color: #9CA3AF;
+  background: #F9FAFB;
+}
+
+/* Event List Table in Modal */
+.calendar-dialog__list-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.calendar-dialog__list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.calendar-dialog__list-header h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #3B0A6B;
+}
+
+.calendar-dialog__search {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #E2D8E8;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  min-width: 220px;
+}
+
+.calendar-dialog__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.calendar-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.75rem;
+  background: #FFFFFF;
+  border: 1px solid #EEE6F3;
+  border-radius: 0.65rem;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.calendar-item-row:hover {
+  background: #FAF8FD;
+  border-color: #DDC6EB;
+}
+
+.calendar-item-row__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.calendar-item-row__title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #3B0A6B;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.calendar-item-row__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: #6F687A;
+}
+
+.calendar-item-row__dates {
+  font-weight: 600;
+}
+
+.calendar-item-row__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.calendar-item-btn {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.calendar-item-btn--edit {
+  color: #622C83;
+  background: #F6EDFB;
+  border-color: #E0CAEE;
+}
+
+.calendar-item-btn--edit:hover {
+  background: #622C83;
+  color: #FFFFFF;
+}
+
+.calendar-item-btn--delete {
+  color: #B91C1C;
+  background: #FEE2E2;
+  border-color: #FECACA;
+}
+
+.calendar-item-btn--delete:hover {
+  background: #DC2626;
+  color: #FFFFFF;
+}
+
+/* Dark mode overrides for modal and chips */
+[data-theme="dark"] .calendar__staff-btn {
+  color: #F7D98E;
+  background: #432C52;
+  border-color: #6E4B84;
+}
+
+[data-theme="dark"] .calendar__staff-btn:hover {
+  color: #3B0A6B;
+  background: linear-gradient(90deg, #F7D98E 0%, #E8B94F 100%);
+  border-color: #E8B94F;
+}
+
+[data-theme="dark"] .calendar-dialog {
+  background: #2A1934;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(251, 191, 36, 0.3);
+}
+
+[data-theme="dark"] .calendar-dialog__title {
+  color: #F8EDFF;
+}
+
+[data-theme="dark"] .calendar-dialog__desc {
+  color: #C3B4CD;
+}
+
+[data-theme="dark"] .calendar-form {
+  background: #362043;
+  border-color: #56356A;
+}
+
+[data-theme="dark"] .calendar-form__heading {
+  color: #F7D98E;
+}
+
+[data-theme="dark"] .calendar-form__field label {
+  color: #EEDEF8;
+}
+
+[data-theme="dark"] .calendar-form__field input,
+[data-theme="dark"] .calendar-form__field select,
+[data-theme="dark"] .calendar-form__field textarea {
+  background: #23142C;
+  border-color: #613D77;
+  color: #F8EDFF;
+}
+
+[data-theme="dark"] .calendar-item-row {
+  background: #352042;
+  border-color: #4F3261;
+}
+
+[data-theme="dark"] .calendar-item-row:hover {
+  background: #422852;
+}
+
+[data-theme="dark"] .calendar-item-row__title {
+  color: #F8EDFF;
+}
+
+[data-theme="dark"] .calendar-event__period {
+  color: #F7D98E;
+  background: #432C52;
+  border-color: #6E4B84;
+}
+
+
+/* ==========================================================================
+   รายละเอียดกิจกรรม (เมื่อคลิกวันที่มีกิจกรรม): ป้ายประเภท ชื่อ วัน/เวลา
+   เส้นคั่น หัวข้อรายละเอียด และปุ่มไปยังหน้าที่เกี่ยวข้องเต็มความกว้าง
+   ========================================================================== */
+.calendar-event {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem 1.25rem;
+}
+
+.calendar-event__category {
+  align-self: flex-start;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: rgba(59, 10, 107, 0.09);
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.calendar-event__title {
+  margin: 0.25rem 0 0.25rem;
+  color: var(--color-primary);
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.calendar-event__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.calendar-event__row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+.calendar-event__icon {
+  flex: 0 0 auto;
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--color-primary);
+}
+
+.calendar-event__divider {
+  height: 1px;
+  margin-block: 0.5rem 0.5rem;
+  background: var(--color-border);
+}
+
+.calendar-event__heading {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.calendar-event__text {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.calendar-event__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.calendar-event__link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.85rem;
+  background: #F4EAFA;
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.calendar-event__link .calendar-event__icon {
+  color: var(--color-primary);
+}
+
+.calendar-event__link:hover {
+  background: #EDDCF7;
+}
+
+[data-theme="dark"] .calendar-event__category {
+  background: rgba(251, 191, 36, 0.12);
+  color: var(--color-accent);
+}
+
+[data-theme="dark"] .calendar-event__title,
+[data-theme="dark"] .calendar-event__link {
+  color: var(--color-accent);
+}
+
+[data-theme="dark"] .calendar-event__icon {
+  color: var(--color-accent);
+}
+
+[data-theme="dark"] .calendar-event__link {
+  background: rgba(251, 191, 36, 0.1);
+}
+
+[data-theme="dark"] .calendar-event__link:hover {
+  background: rgba(251, 191, 36, 0.18);
+}
+
+/* โหมดมืด: เพิ่มความคมชัดของตัวหนังสือในการ์ดกิจกรรมให้เด่นกว่าพื้นหลังม่วง */
+[data-theme="dark"] .calendar-event__title {
+  color: #FFD978;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="dark"] .calendar-event__row,
+[data-theme="dark"] .calendar-event__heading {
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .calendar-event__text {
+  color: #F6EEFB;
+}
+
+[data-theme="dark"] .calendar-event__divider {
+  background: rgba(227, 211, 237, 0.28);
+}
+
+[data-theme="dark"] .calendar-event__link {
+  color: #EFD6FF;
+  background: rgba(239, 214, 255, 0.12);
+  border: 1px solid rgba(239, 214, 255, 0.36);
+}
+
+[data-theme="dark"] .calendar-event__link .calendar-event__icon {
+  color: #EFD6FF;
+}
+
+[data-theme="dark"] .calendar-event__link:hover {
+  background: rgba(239, 214, 255, 0.2);
+}
+
+/* โหมดสว่าง: ตัวหนังสือในการ์ดเข้มขึ้นให้เด่นกว่าพื้นหลัง และปุ่มลิงก์ใช้สีคนละโทนกับหัวข้อ */
+.calendar-event__row,
+.calendar-event__heading {
+  color: #21122B;
+}
+
+.calendar-event__text {
+  color: #3F3346;
+}
+
+.calendar-event__link,
+.calendar-event__link:hover,
+.calendar-event__link:focus-visible {
+  color: #7A5700;
+}
+
+.calendar-event__link {
+  background: #FBF2DC;
+  border: 1px solid rgba(122, 87, 0, 0.3);
+}
+
+.calendar-event__link:hover {
+  background: #F6E6BC;
+}
+
+.calendar-event__link .calendar-event__icon {
+  color: #7A5700;
+}
+
+/* โหมดมืด: กันสีขาวตอนชี้เมาส์ ให้ปุ่มคงสีชมพูอ่อนของตัวเอง */
+[data-theme="dark"] .calendar-event__link,
+[data-theme="dark"] .calendar-event__link:hover,
+[data-theme="dark"] .calendar-event__link:focus-visible {
+  color: #21122B;
+  background: #FFF8E6;
+  border: 1px solid #FFFFFF;
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.6);
+  font-weight: 600;
+}
+
+[data-theme="dark"] .calendar-event__link:hover {
+  background: #FFFFFF;
+}
+
+[data-theme="dark"] .calendar-event__link .calendar-event__icon {
+  color: #21122B;
+}
+
+/* โหมดมืด: ป้ายประเภทกิจกรรมใช้สีม่วงอ่อน ไม่ใช้สีเหลือง */
+[data-theme="dark"] .calendar-event__category {
+  background: #EDD9FA;
+  border: 1px solid #F8EEFF;
+  color: #2D173A;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   ปฏิทินกำหนดการสำคัญ: ให้กรอบและหัวข้อเด่นกว่าพื้นหลัง (สอดคล้องกับกรอบข่าว)
+   ========================================================================== */
+.calendar__panel,
+.calendar__detail {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(167, 91, 214, 0.28);
+  border-radius: 1.2rem;
+  box-shadow:
+    0 22px 48px rgba(119, 47, 163, 0.18),
+    0 0 0 5px rgba(217, 166, 51, 0.09);
+}
+
+.calendar__panel::before,
+.calendar__detail::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #772FA3, #A75BD6 55%, #FBBF24);
+  z-index: 1;
+}
+
+.calendar-section__title {
+  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+  font-weight: 600;
+  color: #551A7A;
+  letter-spacing: -0.01em;
+}
+
+.calendar__month {
+  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+  font-weight: 600;
+  color: #551A7A;
+}
+
+.calendar__month-button {
+  box-shadow: 0 6px 16px rgba(119, 47, 163, 0.14);
+  border-color: rgba(167, 91, 214, 0.35);
+}
+
+.calendar__subhead {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #4A3656;
+}
+
+.calendar-event {
+  box-shadow: 0 2px 8px rgba(119, 47, 163, 0.08);
+}
+
+.calendar-event:hover {
+  box-shadow: 0 8px 18px rgba(119, 47, 163, 0.18);
+}
+
+html[data-theme="dark"] .calendar__panel,
+html[data-theme="dark"] .calendar__detail {
+  background: var(--news-card-bg, #261730);
+  border-color: rgba(217, 166, 51, 0.28);
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.38),
+    0 0 0 5px rgba(217, 166, 51, 0.08);
+}
+
+html[data-theme="dark"] .calendar-section__title,
+html[data-theme="dark"] .calendar__month {
+  color: #FCD05C;
+}
+
+/* ==========================================================================
+   รายละเอียดกำหนดการของวันที่เลือก: ทันสมัย สวยงาม และอ่านง่าย
+   ========================================================================== */
+.calendar__details {
+  position: relative;
+  overflow: hidden;
+  padding: 1.25rem;
+  border: 1px solid rgba(167, 91, 214, 0.22);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(120% 70% at 100% 0%, rgba(217, 166, 51, 0.1) 0%, rgba(217, 166, 51, 0) 60%),
+    linear-gradient(165deg, #ffffff 0%, #f6f0ff 100%);
+  box-shadow: 0 20px 44px rgba(119, 47, 163, 0.14);
+}
+
+.calendar__details::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #772FA3, #A75BD6 60%, #FBBF24);
+}
+
+.calendar__details .calendar-event {
+  position: relative;
+  padding: 1rem 1.25rem 1.25rem 1.25rem;
+  border: 1px solid rgba(167, 91, 214, 0.18);
+  border-left: 5px solid #A75BD6;
+  border-radius: 1rem;
+  background: #ffffff;
+  box-shadow: 0 12px 26px rgba(119, 47, 163, 0.1);
+  transition: transform 0.3s var(--ease, ease), box-shadow 0.3s var(--ease, ease);
+}
+
+.calendar__details .calendar-event:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px rgba(119, 47, 163, 0.18);
+}
+
+.calendar__details .calendar-event__category {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #F4E2FF, #EAC9FF);
+  color: #551A7A;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.calendar__details .calendar-event__title {
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #431560;
+}
+
+.calendar__details .calendar-event__row {
+  color: #573F66;
+  font-weight: 600;
+}
+
+.calendar__details .calendar-event__icon {
+  color: #A75BD6;
+}
+
+.calendar__details .calendar-event__divider {
+  margin: 0.75rem 0;
+  border-top: 1px dashed rgba(167, 91, 214, 0.3);
+}
+
+.calendar__details .calendar-event__heading {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #551A7A;
+}
+
+.calendar__details .calendar-event__text {
+  color: #5B4668;
+  line-height: 1.65;
+}
+
+.calendar__details .calendar-event__actions {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.calendar__details .calendar-event__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, #772FA3, #A75BD6);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-decoration: none;
+  box-shadow: 0 8px 18px rgba(119, 47, 163, 0.28);
+  transition: transform 0.25s var(--ease, ease), box-shadow 0.25s var(--ease, ease);
+}
+
+.calendar__details .calendar-event__link:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(119, 47, 163, 0.36);
+}
+
+html[data-theme="dark"] .calendar__details {
+  background:
+    radial-gradient(120% 70% at 100% 0%, rgba(217, 166, 51, 0.1) 0%, rgba(217, 166, 51, 0) 60%),
+    linear-gradient(165deg, #2C1838 0%, #341B44 100%);
+  border-color: rgba(217, 166, 51, 0.22);
+}
+
+html[data-theme="dark"] .calendar__details .calendar-event {
+  background: #261730;
+  border-color: rgba(217, 166, 51, 0.2);
+  border-left-color: #FBBF24;
+}
+
+html[data-theme="dark"] .calendar__details .calendar-event__title,
+html[data-theme="dark"] .calendar__details .calendar-event__heading {
+  color: #FCD05C;
+}
+
+html[data-theme="dark"] .calendar__details .calendar-event__category {
+  background: rgba(217, 166, 51, 0.18);
+  color: #FCD05C;
+}
+
+/* โหมดมืด: หัวข้อปฏิทินและชื่อเดือนเป็นสีขาว */
+html[data-theme="dark"] .calendar-section .calendar-section__title,
+html[data-theme="dark"] .calendar-section .calendar__month {
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+}
+
+/* โหมดมืด: ตัวหนังสือรายละเอียดกำหนดการให้สว่างและเด่นกว่าพื้นหลัง */
+html[data-theme="dark"] .calendar__details {
+  color: #FAF9F6;
+}
+
+html[data-theme="dark"] .calendar__details .calendar-event__title,
+html[data-theme="dark"] .calendar__details .calendar-event__heading {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .calendar__details .calendar-event__row,
+html[data-theme="dark"] .calendar__details .calendar-event__meta,
+html[data-theme="dark"] .calendar__details .calendar-event__text {
+  color: #F0E6F7;
+  opacity: 1;
+}
+
+html[data-theme="dark"] .calendar__details .calendar-event__icon {
+  color: #FBBF24;
+}
+
+html[data-theme="dark"] .calendar__details .calendar-event__divider {
+  border-top-color: rgba(251, 191, 36, 0.35);
+}
+
+html[data-theme="dark"] .calendar__details .calendar-event__category {
+  background: #FBBF24;
+  color: #2A1E00;
+}
+
+html[data-theme="dark"] .calendar__details .calendar-event__link {
+  background: linear-gradient(135deg, #B064DF, #CA8CF0);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .calendar__details h3,
+html[data-theme="dark"] .calendar__details h4,
+html[data-theme="dark"] .calendar__details .calendar-dialog__title {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .calendar__details p {
+  color: #F0E6F7;
+}
+
+/* โหมดมืด: หัวข้อกิจกรรมเป็นสีทอง หัวข้อ "รายละเอียด" เป็นสีม่วงอ่อน ปุ่มแบบฟอร์มตัวหนังสือไม่ใช่สีขาว */
+html[data-theme="dark"] .calendar__details .calendar-event__title {
+  color: #FBBF24;
+}
+
+html[data-theme="dark"] .calendar__details .calendar-event__heading {
+  color: #E4B8FF;
+}
+
+html[data-theme="dark"] .calendar__details .calendar-event__link {
+  background: linear-gradient(135deg, #F2DCFF 0%, #E3B5FF 100%);
+  color: #2B0F3D;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="dark"] .calendar__details .calendar-event__link .calendar-event__icon {
+  color: #2B0F3D;
+}
+
+/* โหมดมืด: ป้ายประเภทกิจกรรมไม่ใช้สีเหลือง เป็นสีม่วงอ่อนแทน */
+html[data-theme="dark"] .calendar__details .calendar-event__category {
+  background: rgba(176, 100, 223, 0.32);
+  color: #F2DCFF;
+  border: 1px solid rgba(228, 184, 255, 0.45);
+}
+
+/* พื้นหลังส่วนปฏิทิน: ไล่โทนม่วง–ชมพู–ทองนุ่ม ๆ มีลายจุดบาง ๆ (เฉพาะพื้นหลัง ไม่แตะเนื้อหา) */
+[data-theme="light"] .calendar-section {
+  background-color: #F6EEFB;
+  background-image:
+    radial-gradient(50% 45% at 4% 6%, rgba(184, 107, 232, 0.30) 0%, rgba(184, 107, 232, 0) 70%),
+    radial-gradient(42% 40% at 96% 12%, rgba(236, 184, 214, 0.34) 0%, rgba(236, 184, 214, 0) 70%),
+    radial-gradient(45% 40% at 90% 96%, rgba(251, 191, 36, 0.26) 0%, rgba(251, 191, 36, 0) 70%),
+    radial-gradient(40% 36% at 8% 92%, rgba(120, 170, 235, 0.22) 0%, rgba(120, 170, 235, 0) 70%),
+    radial-gradient(rgba(59, 10, 107, 0.07) 1px, transparent 1px),
+    linear-gradient(180deg, #F7EEFC 0%, #F2E4FA 50%, #F8F4EA 100%);
+  background-size: auto, auto, auto, auto, 22px 22px, auto;
+}
+
+[data-theme="dark"] .calendar-section {
+  background-color: #1C0D26;
+  background-image:
+    radial-gradient(50% 45% at 4% 6%, rgba(176, 100, 223, 0.38) 0%, rgba(176, 100, 223, 0) 70%),
+    radial-gradient(42% 40% at 96% 12%, rgba(159, 110, 190, 0.18) 0%, rgba(159, 110, 190, 0) 70%),
+    radial-gradient(45% 40% at 90% 96%, rgba(251, 191, 36, 0.14) 0%, rgba(251, 191, 36, 0) 70%),
+    radial-gradient(40% 36% at 8% 92%, rgba(90, 130, 220, 0.18) 0%, rgba(90, 130, 220, 0) 70%),
+    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(180deg, #261033 0%, #1C0D26 60%, #160A1E 100%);
+  background-size: auto, auto, auto, auto, 22px 22px, auto;
+}
+
+/* ตกแต่งส่วนปฏิทิน: ไล่เฉดรอยต่อด้านบนให้กลืนกับส่วนก่อนหน้า + เส้นทองวิ่งแสง + ประกายลอยช้า ๆ
+   (เฉพาะพื้นหลัง pointer-events: none ไม่แตะเนื้อหา) */
+.calendar-section {
+  overflow-x: clip;
+}
+
+.calendar-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(90deg, transparent 0%, rgba(251, 191, 36, 0.95) 50%, transparent 100%),
+    linear-gradient(180deg, rgba(251, 246, 234, 0.95) 0%, rgba(251, 246, 234, 0) 100%),
+    radial-gradient(circle, rgba(251, 191, 36, 0.55) 0 2px, transparent 3px),
+    radial-gradient(circle, rgba(184, 107, 232, 0.45) 0 3px, transparent 4px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.9) 0 2px, transparent 3px);
+  background-repeat: no-repeat, no-repeat, repeat, repeat, repeat;
+  background-size: 40% 2px, 100% 4.5rem, 170px 170px, 240px 240px, 120px 120px;
+  background-position: -40% 0, 0 0, 0 0, 40px 60px, 20px 90px;
+  animation: cal-bg-drift 26s linear infinite;
+}
+
+[data-theme="dark"] .calendar-section::before {
+  background-image:
+    linear-gradient(90deg, transparent 0%, rgba(251, 191, 36, 0.9) 50%, transparent 100%),
+    linear-gradient(180deg, rgba(22, 10, 30, 0.9) 0%, rgba(22, 10, 30, 0) 100%),
+    radial-gradient(circle, rgba(251, 191, 36, 0.6) 0 2px, transparent 3px),
+    radial-gradient(circle, rgba(187, 121, 228, 0.6) 0 3px, transparent 4px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.55) 0 2px, transparent 3px);
+}
+
+@keyframes cal-bg-drift {
+  0%   { background-position: -40% 0, 0 0, 0 0, 40px 60px, 20px 90px; }
+  50%  { background-position: 140% 0, 0 0, 40px -85px, 0 -120px, -30px -45px; }
+  100% { background-position: -40% 0, 0 0, 0 -170px, 40px -180px, 20px -120px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calendar-section::before {
+    animation: none;
+  }
+}
+
+/* แผงปฏิทิน: ให้เด่นกว่าพื้นหลัง (เฉพาะรูปลักษณ์ ไม่แตะเนื้อหา/ตัวปฏิทิน) */
+.calendar-section .calendar__panel {
+  border: 1.5px solid rgba(184, 107, 232, 0.5);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.55),
+    0 0 0 6px rgba(184, 107, 232, 0.28),
+    0 34px 64px -22px rgba(76, 22, 110, 0.6),
+    0 10px 22px -8px rgba(76, 22, 110, 0.3);
+}
+
+[data-theme="dark"] .calendar-section .calendar__panel {
+  border: 1.5px solid rgba(219, 160, 255, 0.6);
+  box-shadow: 0 0 0 5px rgba(176, 100, 223, 0.16),
+    0 0 34px 2px rgba(176, 100, 223, 0.38),
+    0 34px 64px -20px rgba(0, 0, 0, 0.88);
+}
+
+/* แถบเดือนของปฏิทิน: ตกแต่งให้น่าสนใจขึ้น (เฉพาะรูปลักษณ์ ไม่แตะข้อความ/ปุ่ม) */
+.calendar-section .calendar__toolbar {
+  border-bottom: 0;
+  position: relative;
+}
+
+.calendar-section .calendar__toolbar::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(184, 107, 232, 0) 0%, rgba(184, 107, 232, 0.6) 22%,
+    #FBBF24 50%, rgba(184, 107, 232, 0.6) 78%, rgba(184, 107, 232, 0) 100%);
+}
+
+.calendar-section .calendar__month {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline: clamp(1.4rem, 3vw, 2.2rem);
+  color: #551A7A;
+  background: linear-gradient(120deg, #FFFFFF 0%, #F6E7FF 55%, #FBEFD0 100%);
+  border: 1.5px solid rgba(251, 191, 36, 0.75);
+  box-shadow: 0 8px 20px -8px rgba(59, 10, 107, 0.55),
+    inset 0 1px 0 #FFFFFF;
+}
+
+.calendar-section .calendar__month::before,
+.calendar-section .calendar__month::after {
+  content: "\2726";
+  color: #FBBF24;
+  font-size: 0.8em;
+  line-height: 1;
+  animation: cal-twinkle 2.8s ease-in-out infinite;
+}
+
+.calendar-section .calendar__month::after {
+  animation-delay: 1.4s;
+}
+
+.calendar-section .calendar__month-button {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #9747C8 0%, #3B0A6B 100%);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 1.5px rgba(251, 191, 36, 0.85),
+    0 10px 20px -6px rgba(59, 10, 107, 0.65);
+}
+
+.calendar-section .calendar__month-button:hover,
+.calendar-section .calendar__month-button:focus-visible {
+  color: #551A7A;
+  background: linear-gradient(135deg, #F3D27A 0%, #FBBF24 100%);
+  border-color: #FFFFFF;
+  transform: scale(1.1);
+}
+
+[data-theme="dark"] .calendar-section .calendar__month {
+  color: #F8F5FF;
+  background: linear-gradient(120deg, #4A2B5E 0%, #3A1B4E 55%, #4A3F22 100%);
+  border-color: rgba(251, 191, 36, 0.8);
+  box-shadow: 0 0 22px -4px rgba(176, 100, 223, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+[data-theme="dark"] .calendar-section .calendar__month::before,
+[data-theme="dark"] .calendar-section .calendar__month::after {
+  color: #FBBF24;
+}
+
+[data-theme="dark"] .calendar-section .calendar__month-button {
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+@keyframes cal-twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.8) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(25deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calendar-section .calendar__month::before,
+  .calendar-section .calendar__month::after {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* ตารางปฏิทิน: ตกแต่งหัววัน ช่องวัน วันนี้ และป้ายคำอธิบายสี (เฉพาะรูปลักษณ์ ไม่แตะเนื้อหา) */
+.calendar-section .calendar__weekday {
+  background: linear-gradient(180deg, #883BB8 0%, #3B0A6B 100%);
+  box-shadow: inset 0 -3px 0 #FBBF24, 0 6px 12px -6px rgba(59, 10, 107, 0.6);
+  letter-spacing: 0.02em;
+}
+
+.calendar-section .calendar__weekdays > .calendar__weekday:nth-child(n+6) {
+  background: linear-gradient(180deg, #A557D6 0%, #883BB8 100%);
+}
+
+.calendar-section .calendar__day {
+  background-image: linear-gradient(180deg, rgba(246, 236, 253, 0.65) 0%, rgba(255, 255, 255, 0) 55%);
+  box-shadow: 0 2px 6px -3px rgba(59, 10, 107, 0.3);
+}
+
+.calendar-section .calendar__day:hover {
+  border-color: #FBBF24;
+  transform: translateY(-3px);
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.45),
+    0 16px 26px -12px rgba(59, 10, 107, 0.55);
+}
+
+.calendar-section .calendar__day--today {
+  border: 2px solid #FBBF24;
+  background-image: linear-gradient(160deg, #FFF7E3 0%, #FFFFFF 65%);
+  box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.22),
+    0 12px 22px -10px rgba(251, 191, 36, 0.8);
+  animation: cal-today-glow 3.2s ease-in-out infinite;
+}
+
+@keyframes cal-today-glow {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.18), 0 12px 22px -10px rgba(251, 191, 36, 0.6); }
+  50% { box-shadow: 0 0 0 7px rgba(251, 191, 36, 0.32), 0 14px 26px -8px rgba(251, 191, 36, 0.95); }
+}
+
+.calendar-section .calendar__legend li {
+  padding: 0.25rem 0.75rem 0.25rem 0.5rem;
+  color: #551A7A;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(184, 107, 232, 0.3);
+  border-radius: 999px;
+  box-shadow: 0 4px 10px -6px rgba(59, 10, 107, 0.45);
+}
+
+.calendar-section .calendar__legend-dot {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 0 8px currentColor;
+}
+.calendar-section .calendar__legend-dot--holiday { color: rgba(220, 38, 38, 0.55); }
+.calendar-section .calendar__legend-dot--registrar { color: rgba(234, 170, 8, 0.6); }
+.calendar-section .calendar__legend-dot--term { color: rgba(37, 99, 235, 0.55); }
+.calendar-section .calendar__legend-dot--activity { color: rgba(22, 163, 74, 0.55); }
+
+[data-theme="dark"] .calendar-section .calendar__weekday {
+  background: linear-gradient(180deg, #9855C2 0%, #662D8A 100%);
+  box-shadow: inset 0 -3px 0 #FBBF24, 0 6px 12px -6px rgba(0, 0, 0, 0.7);
+}
+
+[data-theme="dark"] .calendar-section .calendar__day {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 55%);
+}
+
+[data-theme="dark"] .calendar-section .calendar__day--today {
+  border-color: #FBBF24;
+  background-image: linear-gradient(160deg, rgba(251, 191, 36, 0.22) 0%, rgba(255, 255, 255, 0) 65%);
+}
+
+[data-theme="dark"] .calendar-section .calendar__legend li {
+  color: #F8ECFF;
+  background: rgba(67, 45, 80, 0.85);
+  border-color: rgba(219, 160, 255, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calendar-section .calendar__day--today { animation: none; }
+  .calendar-section .calendar__day:hover { transform: none; }
+}
+
+/* ให้ประกายด้านล่างของส่วนปฏิทินค่อย ๆ จางหาย ไม่เป็นแถวจุดชัด ๆ ตรงรอยต่อ */
+.calendar-section::before {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 70%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 70%, transparent 100%);
+}
+
+/* รอยต่อด้านบนของส่วนปฏิทิน: เส้นคลื่นทอง–ม่วงที่ไหลต่อเนื่อง แทนเส้นตรงบาง ๆ (เฉพาะตกแต่ง ไม่แตะเนื้อหา) */
+.calendar-section {
+  border-top: 0;
+}
+
+.calendar-section::before {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 40'%3E%3Cpath d='M0 14C90 -2 270 -2 360 14S630 30 720 14' fill='none' stroke='%23D6A83F' stroke-width='2.5'/%3E%3Cpath d='M0 22C90 6 270 6 360 22S630 38 720 22' fill='none' stroke='%239B6BE8' stroke-opacity='.7' stroke-width='2'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, rgba(251, 246, 234, 0.95) 0%, rgba(251, 246, 234, 0) 100%),
+    radial-gradient(circle, rgba(251, 191, 36, 0.55) 0 2px, transparent 3px),
+    radial-gradient(circle, rgba(184, 107, 232, 0.45) 0 3px, transparent 4px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.9) 0 2px, transparent 3px);
+  background-repeat: repeat-x, no-repeat, repeat, repeat, repeat;
+  background-size: 720px 2.5rem, 100% 4.5rem, 170px 170px, 240px 240px, 120px 120px;
+  background-position: 0 0, 0 0, 0 0, 40px 60px, 20px 90px;
+  animation: cal-bg-drift2 26s linear infinite;
+}
+
+[data-theme="dark"] .calendar-section::before {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 40'%3E%3Cpath d='M0 14C90 -2 270 -2 360 14S630 30 720 14' fill='none' stroke='%23D6A83F' stroke-width='2.5'/%3E%3Cpath d='M0 22C90 6 270 6 360 22S630 38 720 22' fill='none' stroke='%239B6BE8' stroke-opacity='.7' stroke-width='2'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, rgba(22, 10, 30, 0.9) 0%, rgba(22, 10, 30, 0) 100%),
+    radial-gradient(circle, rgba(251, 191, 36, 0.6) 0 2px, transparent 3px),
+    radial-gradient(circle, rgba(187, 121, 228, 0.6) 0 3px, transparent 4px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.55) 0 2px, transparent 3px);
+}
+
+@keyframes cal-bg-drift2 {
+  0%   { background-position: 0 0, 0 0, 0 0, 40px 60px, 20px 90px; }
+  100% { background-position: -1440px 0, 0 0, 0 -170px, 40px -180px, 20px -120px; }
+}
+
+/* ยกเส้นคลื่นรอยต่อขึ้น ให้ห่างจากหัวข้อ "ปฏิทินกำหนดการสำคัญ" */
+.calendar-section::before {
+  top: -1.75rem;
+}
+
+/* ปรับส่วนสีเหลือง/ครีมของพื้นหลังปฏิทินให้สบายตา (เฉพาะโทนเหลือง ส่วนม่วงและอนิเมชันคงเดิม) */
+[data-theme="light"] .calendar-section {
+  background-image:
+    radial-gradient(50% 45% at 4% 6%, rgba(184, 107, 232, 0.30) 0%, rgba(184, 107, 232, 0) 70%),
+    radial-gradient(42% 40% at 96% 12%, rgba(236, 184, 214, 0.34) 0%, rgba(236, 184, 214, 0) 70%),
+    radial-gradient(45% 40% at 90% 96%, rgba(196, 165, 86, 0.14) 0%, rgba(196, 165, 86, 0) 70%),
+    radial-gradient(40% 36% at 8% 92%, rgba(120, 170, 235, 0.22) 0%, rgba(120, 170, 235, 0) 70%),
+    radial-gradient(rgba(59, 10, 107, 0.07) 1px, transparent 1px),
+    linear-gradient(180deg, #F7EEFC 0%, #F2E4FA 50%, #EDE9F0 100%);
+}
+
+/* รอยเฟดด้านบนปฏิทิน (โหมดสว่าง): ปรับจากครีมเหลืองเป็นโทนเดียวกับพื้นด้านล่างของส่วนก่อนหน้า คลื่น/อนิเมชันคงเดิม */
+[data-theme="light"] .calendar-section::before {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 40'%3E%3Cpath d='M0 14C90 -2 270 -2 360 14S630 30 720 14' fill='none' stroke='%23D6A83F' stroke-width='2.5'/%3E%3Cpath d='M0 22C90 6 270 6 360 22S630 38 720 22' fill='none' stroke='%239B6BE8' stroke-opacity='.7' stroke-width='2'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, rgba(238, 234, 241, 0.95) 0%, rgba(238, 234, 241, 0) 100%),
+    radial-gradient(circle, rgba(251, 191, 36, 0.55) 0 2px, transparent 3px),
+    radial-gradient(circle, rgba(184, 107, 232, 0.45) 0 3px, transparent 4px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.9) 0 2px, transparent 3px);
+}
+
+/* โหมดมืด: หัวรายการในกล่องรายละเอียดวัน ต้องอ่านได้บนพื้นเข้ม */
+html[data-theme="dark"] .calendar-dialog__list-header,
+html[data-theme="dark"] .calendar-dialog__list-header h4,
+html[data-theme="dark"] .calendar-dialog__list-header span {
+  color: var(--color-text);
+}
+
+/* มือถือ: ช่องวันที่แคบ (~43px) — ให้ป้าย "+N รายการ" ขึ้นบรรทัดใหม่ได้โดยไม่ถูกตัด (ข้อความ 12px ตาม DESIGN.md) */
+@media (max-width: 767px) {
+  .calendar__day { padding-inline: 2px; }
+  .calendar__day-events { min-width: 0; width: 100%; }
+  .calendar__more-events {
+    padding-inline: 0;
+    max-width: 100%;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.3;
+  }
+}
+
+/* ==========================================================================
+   ปฏิทินสมุดสันห่วง (Calendar Book) — ดีไซน์ที่อนุมัติจากพรีวิว
+   ใช้ namespace .cb* / .cb-ev* แยกจากสไตล์เดิม จึงไม่กระทบส่วนอื่นของเว็บ
+   สี: ม่วง #3B0A6B / ทอง #FBBF24 / งาช้าง #FAF9F6 ตาม DESIGN.md
+   ========================================================================== */
+
+.cb {
+  --cb-ink: #3B0A6B;
+  --cb-ink-2: #5C3B82;
+  --cb-ink-3: #6E5F7E;
+  --cb-paper: #FFFFFF;
+  --cb-paper-2: #F8F3FC;
+  --cb-line: rgba(59, 10, 107, .14);
+  --cb-line-2: rgba(59, 10, 107, .08);
+  --cb-gold: #FBBF24;
+  --cb-gold-d: #8A5F00;
+  --cb-weekend: #C62828;
+  --cb-shadow: rgba(59, 10, 107, .38);
+  --cb-holiday-tint: rgba(220, 38, 38, .07);
+  --cb-today-bg: #3B0A6B;
+  --cb-today-fg: #FFD766;
+  --cb-more-bg: rgba(59, 10, 107, .1);
+  --cb-chip-i: rgba(255, 255, 255, .7);
+  --cb-holiday-bg: #FDE0E0; --cb-holiday-fg: #7A1111; --cb-holiday-bd: #DC2626;
+  --cb-registrar-bg: #FEEFBF; --cb-registrar-fg: #6B3A06; --cb-registrar-bd: #E8A100;
+  --cb-term-bg: #D9E6FD; --cb-term-fg: #14337D; --cb-term-bd: #2F6BE0;
+  --cb-activity-bg: #D3F3DF; --cb-activity-fg: #0F4A28; --cb-activity-bd: #16A34A;
+  position: relative;
+  min-width: 0;
+  font-family: inherit;
+  color: var(--cb-ink);
+}
+html[data-theme="dark"] .cb {
+  --cb-ink: #FAF9F6;
+  --cb-ink-2: #DCCFE8;
+  --cb-ink-3: #B3A3C4;
+  --cb-paper: #1F1230;
+  --cb-paper-2: #281840;
+  --cb-line: rgba(255, 255, 255, .14);
+  --cb-line-2: rgba(255, 255, 255, .08);
+  --cb-gold-d: #FBBF24;
+  --cb-weekend: #FF8A8A;
+  --cb-shadow: rgba(0, 0, 0, .75);
+  --cb-holiday-tint: rgba(248, 113, 113, .10);
+  --cb-today-bg: #FBBF24;
+  --cb-today-fg: #2A0750;
+  --cb-more-bg: rgba(255, 255, 255, .14);
+  --cb-chip-i: rgba(0, 0, 0, .3);
+  --cb-holiday-bg: #4D1822; --cb-holiday-fg: #FFD9D9; --cb-holiday-bd: #F87171;
+  --cb-registrar-bg: #4A3608; --cb-registrar-fg: #FFEBB0; --cb-registrar-bd: #FBBF24;
+  --cb-term-bg: #15294F; --cb-term-fg: #D9E7FF; --cb-term-bd: #60A5FA;
+  --cb-activity-bg: #0F3B23; --cb-activity-fg: #D2F7DF; --cb-activity-bd: #4ADE80;
+}
+.cb *, .cb *::before, .cb *::after { box-sizing: border-box; }
+:where(.cb button) { font: inherit; color: inherit; cursor: pointer; }
+.cb button:focus-visible { outline: 3px solid var(--cb-gold); outline-offset: 2px; }
+.cb [hidden] { display: none !important; }
+
+.cb__frame { container-type: inline-size; container-name: cal; position: relative; width: 100%; max-width: none; margin-inline: auto; padding-top: 22px; }
+
+/* สีหมวดกิจกรรม (พื้นอ่อน + ตัวหนังสือเข้ม + แถบสีด้านซ้าย) */
+.cb__cat--holiday { --bg: var(--cb-holiday-bg); --fg: var(--cb-holiday-fg); --bd: var(--cb-holiday-bd); }
+.cb__cat--registrar { --bg: var(--cb-registrar-bg); --fg: var(--cb-registrar-fg); --bd: var(--cb-registrar-bd); }
+.cb__cat--term { --bg: var(--cb-term-bg); --fg: var(--cb-term-fg); --bd: var(--cb-term-bd); }
+.cb__cat--activity { --bg: var(--cb-activity-bg); --fg: var(--cb-activity-fg); --bd: var(--cb-activity-bd); }
+
+/* ---------- สมุดสันห่วง ---------- */
+.cb__coil { position: absolute; z-index: 6; left: 2.2%; right: 2.2%; top: 0; height: 44px; pointer-events: none;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='44' viewBox='0 0 28 44'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%236B4A12'/><stop offset='.35' stop-color='%23FFE9A8'/><stop offset='.6' stop-color='%23FBBF24'/><stop offset='1' stop-color='%238A6112'/></linearGradient></defs><rect x='9' y='3' width='10' height='38' rx='5' fill='none' stroke='url(%23g)' stroke-width='3.2'/><ellipse cx='14' cy='27' rx='3.2' ry='4' fill='%23190826' opacity='.55'/></svg>") repeat-x left top / 28px 44px;
+  filter: drop-shadow(0 3px 2px rgba(20, 4, 36, .35)); }
+.cb__book { scroll-margin-top: calc(var(--header-h, 5rem) + 1rem); position: relative; display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); perspective: 2400px;
+  border-radius: .5rem .5rem 1.25rem 1.25rem; background: var(--cb-paper);
+  box-shadow: 0 3px 0 var(--cb-paper-2), 0 4px 0 var(--cb-line), 0 8px 0 var(--cb-paper-2), 0 9px 0 var(--cb-line), 0 40px 60px -28px var(--cb-shadow); }
+.cb__book::before { content: ""; position: absolute; z-index: 5; left: 2.2%; right: 2.2%; top: 6px; height: 12px; pointer-events: none;
+  background: radial-gradient(circle at 14px 6px, rgba(25, 8, 38, .55) 0 3.5px, transparent 4px) repeat-x left top / 28px 12px; }
+.cb__leaf { position: relative; min-width: 0; }
+.cb__leaf--grid { padding: 1.6rem clamp(1rem, 2.2vw, 1.9rem) 1.1rem; border-radius: .5rem 0 0 1.25rem;
+  background: linear-gradient(90deg, var(--cb-paper) 0%, var(--cb-paper) 94%, var(--cb-paper-2) 100%); }
+.cb__leaf--side { transform-origin: 0 50%; border-radius: 0 .5rem 1.25rem 0; overflow: hidden; background: var(--cb-paper-2); will-change: transform; }
+.cb__leaf--side::before { content: ""; position: absolute; z-index: 4; left: 0; top: 0; bottom: 0; width: 26px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(59, 10, 107, .22), transparent); }
+
+/* ----- หัวหน้าปฏิทิน ----- */
+.cb__head { display: flex; align-items: center; gap: .9rem; }
+.cb__year { align-self: flex-start; margin-top: -1.6rem; padding: 1.75rem .95rem .55rem; border-radius: 0 0 .8rem .8rem; text-align: center; line-height: 1.1;
+  background: linear-gradient(160deg, #3B0A6B, #5B2A86); color: #FFD766; box-shadow: 0 6px 12px -6px rgba(59, 10, 107, .6), inset 0 -3px 0 var(--cb-gold); }
+.cb__year small { display: block; font-size: .6875rem; font-weight: 500; color: #E9D7F8; letter-spacing: .02em; }
+.cb__year b { font-size: 1.5rem; font-weight: 700; }
+.cb .cb__month { flex: 1; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; text-align: left; font-size: clamp(1.9rem, 4.2cqw, 2.9rem); font-weight: 700; letter-spacing: -.01em; line-height: 1.1; color: var(--cb-ink); }
+.cb .cb__month::before, .cb .cb__month::after { content: none; }
+.cb__nav { display: flex; align-items: center; gap: .5rem; }
+.cb__round { width: 2.6rem; height: 2.6rem; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 0; color: #FFD766;
+  background: linear-gradient(160deg, #5B2A86, #3B0A6B); box-shadow: 0 6px 12px -4px rgba(59, 10, 107, .5), 0 0 0 3px rgba(251, 191, 36, .35); transition: transform .15s; }
+.cb__round:hover { transform: scale(1.06); }
+html[data-theme="dark"] .cb__round { background: #FBBF24; color: #2A0750; box-shadow: 0 6px 12px -4px rgba(0, 0, 0, .6), 0 0 0 3px rgba(251, 191, 36, .3); }
+.cb__round svg { width: 1.15rem; height: 1.15rem; }
+.cb__promptrow { display: flex; align-items: center; gap: .4rem; margin: .75rem 0 .6rem; color: var(--cb-ink-2); }
+.cb__promptrow svg { width: 1rem; height: 1rem; color: var(--cb-gold-d); flex: none; }
+.cb__prompt { margin: 0; font-size: .875rem; color: var(--cb-ink-2); }
+.cb__hint { display: none; align-items: center; gap: .4rem; margin: 0 0 .4rem; font-size: .8125rem; color: var(--cb-ink-2); }
+.cb__hint::before { content: "↔"; font-weight: 700; color: var(--cb-gold-d); }
+
+/* ----- ตารางสัปดาห์ (ชื่อกิจกรรมอยู่ที่วันเริ่ม + ป้ายช่วงวันที่) ----- */
+.cb__weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-bottom: 2.5px solid var(--cb-gold); }
+.cb .cb__weekday { padding: .5rem .25rem .45rem; text-align: center; font-size: .9rem; font-weight: 700; color: var(--cb-ink); background: none; border: 0; box-shadow: none; border-radius: 0; }
+.cb__weekdays > .cb__weekday:nth-child(n+6) { color: var(--cb-weekend); }
+.cb__grid { border-left: 1px solid var(--cb-line); border-right: 1px solid var(--cb-line); border-bottom: 1px solid var(--cb-line); border-radius: 0 0 .6rem .6rem; overflow: hidden; }
+.cb .cb__week { --chip-h: 3.05rem; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--cb-line); height: 10.6rem; }
+.cb .cb__week:first-child { border-top: 0; }
+.cb__cell { position: relative; min-width: 0; overflow: hidden; display: flex; flex-direction: column; gap: 4px; padding: .3rem .35rem .4rem; border-left: 1px solid var(--cb-line-2); cursor: pointer; transition: background-color .15s, box-shadow .15s; }
+.cb__cell:hover { background: rgba(251, 191, 36, .14); }
+.cb__cell.is-hol { background: var(--cb-holiday-tint); }
+.cb__cell.is-hol:hover { background: rgba(220, 38, 38, .14); }
+.cb__cell.is-sel { box-shadow: inset 0 0 0 2.5px var(--cb-ink); background: rgba(91, 42, 134, .08); }
+html[data-theme="dark"] .cb__cell.is-sel { box-shadow: inset 0 0 0 2.5px var(--cb-gold); }
+.cb__cell[data-hl="holiday"] { --hlbd: var(--cb-holiday-bd); } .cb__cell[data-hl="registrar"] { --hlbd: var(--cb-registrar-bd); }
+.cb__cell[data-hl="term"] { --hlbd: var(--cb-term-bd); } .cb__cell[data-hl="activity"] { --hlbd: var(--cb-activity-bd); }
+.cb__cell.is-hl { background: color-mix(in srgb, var(--hlbd) 16%, transparent); box-shadow: inset 0 -3px 0 var(--hlbd); }
+.cb .cb__num { align-self: flex-start; min-width: 1.7rem; height: 1.7rem; padding: 0 .3rem; display: inline-grid; place-items: center; border: 0; border-radius: 999px; background: transparent; box-shadow: none; font-size: .95rem; font-weight: 700; line-height: 1; color: var(--cb-ink); }
+.cb__cell.is-wk .cb__num, .cb__cell.is-hol .cb__num { color: var(--cb-weekend); }
+.cb__cell.is-today .cb__num { background: var(--cb-today-bg); color: var(--cb-today-fg); box-shadow: 0 0 0 3px rgba(251, 191, 36, .55); }
+.cb__out { padding: .45rem .55rem; color: var(--cb-ink-3); opacity: .45; font-size: .9rem; border-left: 1px solid var(--cb-line-2);
+  background: repeating-linear-gradient(135deg, transparent 0 7px, var(--cb-line-2) 7px 8px); }
+
+.cb .cb__chip { flex: none; height: var(--chip-h); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; overflow: hidden; width: 100%; min-width: 0; margin: 0; text-align: left; border: 0; border-left: 4px solid var(--bd); border-radius: .45rem; padding: .15rem .25rem .15rem .4rem;
+  background: var(--bg); color: var(--fg); line-height: 1.2; box-shadow: 0 1px 0 rgba(0, 0, 0, .08); transition: filter .15s, transform .15s; }
+.cb__chip:hover { filter: brightness(.96) saturate(1.1); transform: translateY(-1px); }
+.cb__chip b { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .74rem; font-weight: 700; line-height: 1.2; }
+.cb__chip i { display: block; max-width: 100%; margin-top: .12rem; padding: 0 .25rem; border-radius: .5rem; line-height: 1.25; background: var(--cb-chip-i); font-style: normal; font-size: .6rem; letter-spacing: -.01em; font-weight: 700; color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cb__chip.is-focus { outline: 2.5px solid var(--cb-ink); outline-offset: 1px; }
+html[data-theme="dark"] .cb__chip.is-focus { outline-color: var(--cb-gold); }
+.cb__foot { margin-top: auto; flex: none; height: 1.2rem; display: flex; align-items: center; gap: 6px; min-width: 0; }
+.cb__dots { margin-left: auto; display: flex; flex-wrap: nowrap; gap: 4px; }
+.cb__dots span { width: 9px; height: 9px; border-radius: 50%; background: var(--bd); box-shadow: 0 0 0 2px var(--cb-paper); }
+.cb .cb__more { flex: none; margin: 0; padding: 0 .55rem; height: 1.15rem; border: 0; border-radius: 999px; background: var(--cb-more-bg); color: var(--cb-ink); font-size: .72rem; font-weight: 700; line-height: 1.15rem; white-space: nowrap; }
+
+/* ----- คำอธิบายสี (Legend) ----- */
+.cb__legend { display: flex; flex-wrap: wrap; gap: .45rem .6rem; margin: 1rem 0 0; padding: .9rem 0 0; list-style: none; border-top: 1px dashed var(--cb-line); align-items: center; }
+.cb__legend-title { font-size: .8125rem; font-weight: 700; margin-right: .15rem; color: var(--cb-ink); }
+.cb__lg { display: inline-flex; align-items: center; gap: .45rem; padding: .25rem .7rem .25rem .3rem; border-radius: 999px; background: var(--cb-paper-2); border: 1px solid var(--cb-line); font-size: .8125rem; font-weight: 600; color: var(--cb-ink); }
+.cb__lg i { width: 1.35rem; height: .9rem; border-radius: .25rem; background: var(--bg); border-left: 4px solid var(--bd); }
+
+/* ---------- หน้าขวา: ภาพตกแต่ง / รายละเอียด ---------- */
+.cb__face { min-height: 100%; }
+.cb__face--photo { position: relative; height: 100%; min-height: 28rem; }
+.cb__face--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
+.cb__face--photo::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(59, 10, 107, .35) 0%, rgba(59, 10, 107, 0) 22%, rgba(59, 10, 107, 0) 55%, rgba(30, 6, 56, .88) 100%); }
+.cb__tab { position: absolute; z-index: 2; top: 0; right: 1.4rem; padding: 1.75rem .9rem .55rem; border-radius: 0 0 .8rem .8rem; text-align: center; color: #FFD766; line-height: 1.15;
+  background: linear-gradient(160deg, #3B0A6B, #5B2A86); box-shadow: 0 6px 12px -6px rgba(20, 4, 36, .7), inset 0 -3px 0 var(--cb-gold); }
+.cb__tab small { display: block; font-size: .6875rem; color: #EBDDF8; }
+.cb__tab b { font-size: 1.15rem; }
+.cb__cap { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 3.2rem 1.4rem 1.5rem; color: #FFFFFF; background: linear-gradient(180deg, rgba(30, 6, 56, 0) 0%, rgba(30, 6, 56, .78) 55%, rgba(30, 6, 56, .94) 100%); }
+.cb .cb__cap h4 { margin: 0; font-size: 1.55rem; line-height: 1.3; font-weight: 700; color: #FFFFFF; letter-spacing: -.005em; text-shadow: 0 2px 6px rgba(10, 2, 20, .85), 0 0 2px rgba(10, 2, 20, .9); border-left: 4px solid var(--cb-gold); padding-left: .7rem; }
+.cb__face--detail { display: flex; flex-direction: column; position: absolute; inset: 0; background: var(--cb-paper-2); }
+.cb__book.is-detail .cb__face--photo { display: none; }
+
+.cb__dh { position: relative; min-height: 11rem; padding: 1.7rem 1.25rem 1rem 1.6rem; color: #FFFFFF; overflow: hidden;
+  background: linear-gradient(135deg, #3B0A6B 0%, #5B2A86 100%); border-bottom: 3px solid var(--cb-gold); }
+.cb__dh::before { content: ""; position: absolute; inset: 0; background: url("../../assets/images/calendar/calendar-art-gradup-v3.webp?v=20261206a") 55% 40% / cover; z-index: 0; }
+.cb__dh::after { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(90deg, rgba(40, 8, 74, .92) 0%, rgba(50, 12, 90, .72) 38%, rgba(59, 10, 107, .12) 78%, rgba(59, 10, 107, 0) 100%), linear-gradient(0deg, rgba(30, 6, 56, .55) 0%, rgba(30, 6, 56, 0) 45%); pointer-events: none; }
+.cb__dh > * { position: relative; z-index: 1; }
+.cb .cb__back { display: inline-flex; align-items: center; gap: .35rem; margin: 0; padding: .4rem .9rem .4rem .6rem; border-radius: 999px; border: 1.5px solid rgba(255, 233, 168, .7); background: rgba(255, 255, 255, .12); color: #FFFFFF; font-size: .875rem; font-weight: 600; }
+.cb__back:hover { background: rgba(255, 255, 255, .22); }
+.cb__back svg { width: 1rem; height: 1rem; }
+.cb .cb__selected { margin: 1.4rem 0 .15rem; font-size: clamp(1.25rem, 2.6cqw, 1.6rem); font-weight: 700; line-height: 1.3; color: #FFD766; text-shadow: 0 1px 3px rgba(20, 4, 36, .8); }
+.cb .cb__count { margin: 0; font-size: .875rem; color: #FFFFFF; text-shadow: 0 1px 3px rgba(20, 4, 36, .8); }
+.cb__dh { flex: none; }
+.cb__dlist { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--cb-gold-d) transparent; padding: 1rem 1.1rem 1.3rem; display: grid; gap: .9rem; align-content: start; }
+.cb__dlist:empty { display: none; }
+
+.cb .cb-ev { position: relative; margin: 0; padding: .95rem 1.05rem 1.05rem; border-radius: .9rem; background: var(--cb-paper); border: 1px solid var(--cb-line); border-left: 6px solid var(--bd); box-shadow: 0 8px 18px -12px var(--cb-shadow); }
+.cb .cb-ev.is-focus { box-shadow: 0 0 0 2.5px var(--cb-gold), 0 8px 18px -12px var(--cb-shadow); }
+.cb-ev__tag { display: inline-flex; align-items: center; gap: .4rem; padding: .2rem .65rem; border-radius: 999px; background: var(--bg); color: var(--fg); font-size: .75rem; font-weight: 700; }
+.cb-ev__tag::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--bd); }
+.cb .cb-ev__title { margin: .5rem 0 .4rem; font-size: 1.1rem; line-height: 1.4; font-weight: 700; color: var(--cb-ink); }
+.cb .cb-ev__row { display: flex; align-items: center; gap: .5rem; margin: .15rem 0; font-size: .875rem; color: var(--cb-ink-2); }
+.cb-ev__icon { width: 1rem; height: 1rem; flex: none; color: var(--cb-gold-d); }
+.cb-ev__rule { border: 0; border-top: 1px solid var(--cb-line); margin: .75rem 0 .6rem; height: 0; }
+.cb .cb-ev__h { margin: 0 0 .2rem; font-size: .875rem; font-weight: 700; color: var(--cb-ink); }
+.cb .cb-ev__text { margin: 0; font-size: .875rem; color: var(--cb-ink-2); }
+.cb-ev__actions { display: grid; gap: .5rem; margin-top: .85rem; }
+.cb .cb-ev__link { display: flex; align-items: center; justify-content: center; gap: .5rem; width: 100%; padding: .7rem 1rem; border: 0; border-radius: .7rem; font-weight: 600; font-size: .9375rem; text-decoration: none; color: #FFFFFF; background: linear-gradient(135deg, #5B2A86, #3B0A6B); box-shadow: 0 8px 16px -8px rgba(59, 10, 107, .7); }
+.cb .cb-ev__link .cb-ev__icon { color: inherit; }
+.cb .cb-ev__link:hover { filter: brightness(1.12); }
+.cb .cb-ev__link:focus-visible { outline: 3px solid var(--cb-gold); outline-offset: 2px; }
+html[data-theme="dark"] .cb .cb-ev__link { background: linear-gradient(135deg, #4A1F78, #35105F); color: #F3E8FF; border: 1px solid rgba(251, 191, 36, .45); box-shadow: none; }
+html[data-theme="dark"] .cb .cb-ev__link:hover { filter: none; background: linear-gradient(135deg, #5B2A86, #430F78); border-color: var(--cb-gold); }
+.cb .cb-ev__link--doc { background: transparent; color: var(--cb-ink); border: 1.5px solid var(--cb-line); box-shadow: none; }
+html[data-theme="dark"] .cb .cb-ev__link--doc { background: transparent; color: var(--cb-ink); }
+.cb__empty { margin: 1rem 1.1rem; padding: 1.4rem 1rem; text-align: center; color: var(--cb-ink-2); background: var(--cb-paper); border: 1px dashed var(--cb-line); border-radius: .9rem; }
+.cb__empty-icon { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; color: var(--cb-gold-d); }
+.cb__empty-icon svg { width: 1.75rem; height: 1.75rem; }
+.cb .cb__empty h4 { margin: .25rem 0; font-size: 1rem; color: var(--cb-ink); }
+.cb .cb__empty p { margin: 0; font-size: .875rem; }
+
+/* ----- พลิกหน้า (หน้าขวา) ----- */
+@keyframes cb-turn-out { to { transform: rotateY(-88deg); filter: brightness(.7); } }
+@keyframes cb-turn-in { from { transform: rotateY(88deg); filter: brightness(.7); } to { transform: rotateY(0); filter: none; } }
+.cb__leaf--side.turn-out { animation: cb-turn-out .26s ease-in forwards; }
+.cb__leaf--side.turn-in { animation: cb-turn-in .36s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .cb__leaf--side.turn-out, .cb__leaf--side.turn-in { animation: none; } }
+
+/* ----- ปรากฏตอนเลื่อนมาถึง (ใช้ class เดิมของ calendar.js: is-armed / is-in) ----- */
+.calendar-section.is-armed .cb__frame { opacity: 0; transform: translateY(1.25rem); }
+.calendar-section.is-in .cb__frame { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s ease; }
+@media (prefers-reduced-motion: reduce) { .calendar-section.is-armed .cb__frame, .calendar-section.is-in .cb__frame { opacity: 1; transform: none; transition: none; } }
+
+/* ---------- Responsive (ตามความกว้างของกรอบปฏิทิน) ---------- */
+@container cal (min-width: 0px) { /* ทุกขนาดจอ: ภาพตกแต่งเต็มแถบด้านบน + ปฏิทินด้านล่าง */
+  .cb__book { --cb-banner-h: clamp(13rem, 30cqw, 28rem); grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--cb-banner-h) auto; }
+  .cb__leaf--side, .cb__leaf--grid { grid-column: 1; }
+  .cb__leaf--side { grid-row: 1; border-radius: .5rem .5rem 0 0; transform-origin: 50% 0; }
+  .cb__leaf--grid { grid-row: 2; border-radius: 0 0 1.25rem 1.25rem; }
+  .cb__leaf--side::before { display: none; }
+  .cb__face--photo { min-height: 0; height: var(--cb-banner-h); }
+  .cb__face--photo img { object-position: 50% 45%; }
+  .cb__tab { display: none; }
+  .cb__cap { padding: 2.6rem 1.2rem 1rem; }
+  .cb .cb__cap h4 { font-size: 1.3rem; }
+  /* หน้ารายละเอียดสูงเท่าหน้าปฏิทินเดิม: หน้าปฏิทินยังกินพื้นที่ (ซ่อนไว้) หน้ารายละเอียดคลุมทั้งเล่ม เนื้อหาเลื่อนดูภายในกรอบ */
+  .cb__book.is-detail .cb__leaf--side { grid-row: 1 / span 2; border-radius: .5rem .5rem 1.25rem 1.25rem; }
+  .cb__book.is-detail .cb__leaf--grid { visibility: hidden; }
+  @keyframes cb-turn-out { to { transform: rotateX(70deg); filter: brightness(.7); } }
+  @keyframes cb-turn-in { from { transform: rotateX(-70deg); filter: brightness(.7); } to { transform: rotateX(0); filter: none; } }
+}
+@container cal (max-width: 760px) {
+  .cb .cb__week { --chip-h: 2.95rem; height: 10.2rem; }
+  .cb__cell { padding: .25rem .25rem .35rem; }
+  .cb .cb__chip { padding: .18rem .3rem .22rem .35rem; }
+  .cb__chip b { font-size: .68rem; }
+  .cb__chip i { font-size: .6rem; padding: 0 .3rem; }
+}
+@container cal (max-width: 600px) {
+  .cb__year { padding: 1.5rem .65rem .45rem; }
+  .cb__year b { font-size: 1.2rem; }
+  .cb .cb__month { font-size: 1.7rem; }
+  .cb__round { width: 2.3rem; height: 2.3rem; }
+  .cb .cb__weekday { font-size: .8125rem; }
+  /* มือถือ: หน้าตาเดียวกับคอมพิวเตอร์ โดยให้ตารางเลื่อนซ้าย-ขวาได้ */
+  .cb__scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -.4rem; padding: 0 .4rem .5rem; scrollbar-width: thin; }
+  .cb__scroll .cb__weekdays, .cb__scroll .cb__grid { min-width: 41rem; }
+  .cb__hint { display: flex; }
+  .cb__legend { gap: .35rem; }
+  .cb__lg { font-size: .75rem; }
+  .cb__leaf--grid { padding: 1.6rem .8rem 1rem; }
+}
+
+/* ตัดผีเสื้อตกแต่งข้างหัวข้อปฏิทินออก */
+html[data-theme] .calendar-section .calendar-section__head::before,
+html[data-theme] .calendar-section .calendar-section__head::after { display: none !important; content: none !important; }
+
+/* ซ่อนหัวข้อ "ปฏิทินกำหนดการสำคัญ" พร้อมเส้นตกแต่งทั้งหมด (คง h2 ไว้แบบมองไม่เห็นเพื่อ aria-labelledby) */
+html[data-theme] .calendar-section .calendar-section__head { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+html[data-theme] .calendar-section .calendar-section__rule { display: none !important; }
+.calendar-section { padding-top: clamp(2.5rem, 4vw, 3.5rem); }
+
+/* ปรับหัวปฏิทิน: ชื่อ "ปฏิทินการศึกษา" อยู่ซ้ายเหนือชื่อเดือน, ป้ายปีการศึกษา, ภาพขวาไม่มีป้าย/คำบรรยาย */
+.cb__titlecol { flex: 1; min-width: 0; }
+.cb .cb__title { margin: 0 0 .15rem; padding-left: .6rem; border-left: 4px solid var(--cb-gold); font-size: clamp(.95rem, 1.6cqw, 1.1rem); font-weight: 700; line-height: 1.3; color: var(--cb-ink-2); }
+.cb__year small { white-space: nowrap; font-size: .75rem; }
+.cb__face--photo::after { background: linear-gradient(180deg, rgba(59, 10, 107, .35) 0%, rgba(59, 10, 107, 0) 22%, rgba(59, 10, 107, 0) 70%, rgba(30, 6, 56, .35) 100%); }
+@container cal (max-width: 600px) {
+  .cb__year { padding: 1.5rem .5rem .45rem; }
+  .cb__year small { font-size: .6875rem; }
+  .cb .cb__title { font-size: .875rem; }
+}
+
+/* หัวปฏิทิน: "ปฏิทินการศึกษา มหาวิทยาลัยพะเยา" เด่นกว่าชื่อเดือน */
+.cb .cb__title { margin: 0 0 .2rem; padding-left: .7rem; border-left: 5px solid var(--cb-gold); font-size: clamp(1.35rem, 3cqw, 2rem); font-weight: 700; line-height: 1.25; letter-spacing: -.005em; color: var(--cb-ink); }
+.cb .cb__month { padding-left: calc(.7rem + 5px); font-size: clamp(1.1rem, 2cqw, 1.45rem); font-weight: 600; letter-spacing: 0; line-height: 1.2; color: var(--cb-ink-2); }
+@container cal (max-width: 600px) {
+  .cb .cb__title { font-size: 1.15rem; }
+  .cb .cb__month { font-size: .9rem; }
+}
+
+/* หน้ารายละเอียด: กรอบสูงเท่าปฏิทินเดิม แต่แผงเนื้อหาไม่สูงเกินหน้าจอ — ลอยตามการเลื่อนหน้าและเลื่อนรายการภายในแผงได้ */
+.cb__book.is-detail .cb__leaf--side { overflow: clip; }
+.cb__book.is-detail .cb__face--detail { position: sticky; inset: auto; top: 1rem; min-height: 0; height: min(100%, calc(100vh - 2rem)); height: min(100%, calc(100dvh - 2rem)); }
+.cb__dlist { overscroll-behavior: auto; }
+
+/* ปุ่มกลับในหน้ารายละเอียด: แสดงเฉพาะไอคอน (Lucide arrow-left) ไม่มีกรอบและข้อความ — ข้อความคงไว้แบบมองไม่เห็นสำหรับโปรแกรมอ่านหน้าจอ */
+.cb .cb__back { padding: .5rem; border: 0; border-radius: 50%; background: transparent; color: #FFFFFF; min-width: 2.75rem; min-height: 2.75rem; justify-content: center; margin-left: -.5rem; filter: drop-shadow(0 1px 3px rgba(20, 4, 36, .8)); }
+.cb .cb__back:hover { background: rgba(255, 255, 255, .16); }
+.cb .cb__back svg { width: 1.6rem; height: 1.6rem; }
+
+/* โหมดมืด: ตัวปฏิทินทั้งก้อนเด่นกว่าพื้นหลัง — พื้นปฏิทินสว่างขึ้น + กรอบทองบาง + เงาและแสงม่วงรอบนอก */
+html[data-theme="dark"] .cb {
+  --cb-paper: #2D1A48;
+  --cb-paper-2: #38215A;
+  --cb-line: rgba(255, 255, 255, .18);
+  --cb-line-2: rgba(255, 255, 255, .11);
+  box-shadow:
+    0 0 0 1px rgba(251, 191, 36, .42),
+    0 0 0 7px rgba(251, 191, 36, .07),
+    0 30px 70px -12px rgba(0, 0, 0, .75),
+    0 0 70px rgba(176, 100, 223, .32);
+}

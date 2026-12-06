@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3B0A6B">
+  <meta name="description" content="Mockup ตัวอย่างการออกแบบหน้า คำสั่งแต่งตั้งอาจารย์บัณฑิตศึกษา — ยังไม่แก้ไขโค้ดจริง">
+  <title>Mockup · คำสั่งแต่งตั้งอาจารย์บัณฑิตศึกษา | GRAD UP</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/base/variables.css?v=20261130p19">
+  <link rel="stylesheet" href="command-redesign.css?v=20261203a">
+</head>
+
+<body>
+  <div class="mk-demo">
+    <strong>MOCKUP</strong>
+    <span>ตัวอย่างการออกแบบ — ยังไม่แก้ไขโค้ดจริงของเว็บไซต์</span>
+  </div>
+
+  <header class="mk-header">
+    <div class="mk-header__inner container">
+      <a class="mk-brand" href="../index.html">
+        <img src="../assets/images/brand/grad-logo.png" alt="GRAD UP" width="112" height="40">
+      </a>
+
+      <nav class="mk-nav" aria-label="เมนูหลัก">
+        <a href="../index.html">หน้าหลัก</a>
+        <a href="https://does.up.ac.th/announce" target="_blank" rel="noopener noreferrer">บริการวิชาการ</a>
+        <a href="https://app.ithesis.co/" target="_blank" rel="noopener noreferrer">ระบบอื่นๆ</a>
+        <a href="https://www.scopus.com/pages/home#basic" target="_blank" rel="noopener noreferrer">ฐานข้อมูล</a>
+        <a href="../index.html#news-links">หน่วยงานอื่นๆ</a>
+        <a href="../index.html#news">ข่าว</a>
+        <a href="../index.html#contact">ติดต่อเรา</a>
+        <a href="https://forms.gle/6c73eaxoZytt5Krc8" target="_blank" rel="noopener noreferrer">ประเมินความพึงพอใจ</a>
+      </nav>
+
+      <div class="mk-actions">
+        <button class="mk-icon" type="button" aria-label="ขนาดตัวอักษรปกติ">A</button>
+        <button class="mk-lang" type="button" aria-label="เปลี่ยนภาษา">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+            <path d="M2 12h20" />
+          </svg>
+          TH
+        </button>
+        <button class="mk-icon" type="button" id="theme-toggle" aria-label="สลับโหมดมืดและสว่าง"
+          aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+          </svg>
+        </button>
+        <button class="mk-icon" type="button" id="header-search" aria-label="ค้นหา">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="m21 21-4.34-4.34" />
+            <circle cx="11" cy="11" r="8" />
+          </svg>
+        </button>
+        <a class="mk-login" href="../login.html">เข้าสู่ระบบ</a>
+        <button class="mk-icon mk-menu-btn" type="button" id="menu-toggle" aria-expanded="false"
+          aria-controls="mobile-nav" aria-label="เปิดเมนู">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6h16" />
+            <path d="M4 12h16" />
+            <path d="M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mk-mobile-nav" id="mobile-nav" aria-label="เมนูมือถือ" hidden>
+      <a href="../index.html">หน้าหลัก</a>
+      <a href="https://does.up.ac.th/announce" target="_blank" rel="noopener noreferrer">บริการวิชาการ</a>
+      <a href="https://app.ithesis.co/" target="_blank" rel="noopener noreferrer">ระบบอื่นๆ</a>
+      <a href="https://www.scopus.com/pages/home#basic" target="_blank" rel="noopener noreferrer">ฐานข้อมูล</a>
+      <a href="../index.html#news-links">หน่วยงานอื่นๆ</a>
+      <a href="../index.html#news">ข่าว</a>
+      <a href="../index.html#contact">ติดต่อเรา</a>
+      <a href="https://forms.gle/6c73eaxoZytt5Krc8" target="_blank" rel="noopener noreferrer">ประเมินความพึงพอใจ</a>
+    </nav>
+  </header>
+
+  <main class="container" id="main">
+    <nav class="mk-crumb" aria-label="เส้นทางการนำทาง">
+      <a href="../index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+          <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        </svg>
+        หน้าหลัก
+      </a>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+        <path d="m9 18 6-6-6-6" />
+      </svg>
+      <span aria-current="page">คำสั่งแต่งตั้งอาจารย์บัณฑิตศึกษา</span>
+    </nav>
+
+    <div class="mk-layout">
+      <!-- ฝั่งซ้าย: หัวข้อ + ข้อมูลสรุป -->
+      <aside class="mk-rail" aria-labelledby="page-title">
+        <p class="mk-eyebrow">บัณฑิตวิทยาลัย · มหาวิทยาลัยพะเยา</p>
+        <h1 class="mk-title" id="page-title">คำสั่งแต่งตั้ง<br>อาจารย์บัณฑิตศึกษา</h1>
+        <p class="mk-lead">
+          รวมคำสั่งแต่งตั้งอาจารย์บัณฑิตศึกษาและอาจารย์พิเศษบัณฑิตศึกษา
+          ทุกปีการศึกษา พร้อมไฟล์เอกสารสำหรับดาวน์โหลด
+        </p>
+
+        <dl class="mk-stats">
+          <div class="mk-stat">
+            <span class="mk-stat__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+            </span>
+            <dt>หมวดคำสั่ง</dt>
+            <dd>2 หมวด</dd>
+          </div>
+
+          <div class="mk-stat">
+            <span class="mk-stat__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+                <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+                <path d="M16 13H8" />
+                <path d="M16 17H8" />
+              </svg>
+            </span>
+            <dt>คำสั่งทั้งหมด</dt>
+            <dd>137 ฉบับ</dd>
+          </div>
+
+          <div class="mk-stat">
+            <span class="mk-stat__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" />
+                <path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z" />
+                <path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1" />
+              </svg>
+            </span>
+            <dt>เอกสารทั้งหมด</dt>
+            <dd>137 ฉบับ</dd>
+          </div>
+
+          <div class="mk-stat">
+            <span class="mk-stat__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 6v6l4 2" />
+              </svg>
+            </span>
+            <dt>ปรับปรุงล่าสุด</dt>
+            <dd>19 ต.ค. 2569</dd>
+          </div>
+        </dl>
+
+        <a class="mk-source" href="https://grad.up.ac.th/announce/command" target="_blank" rel="noopener noreferrer">
+          แหล่งข้อมูล: ระบบจัดการสารสนเทศบัณฑิตศึกษา
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 3h6v6" />
+            <path d="M10 14 21 3" />
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+          </svg>
+        </a>
+      </aside>
+
+      <!-- ฝั่งขวา: ค้นหา / กรอง / รายการ -->
+      <section class="mk-panel" id="list-panel" aria-labelledby="list-title">
+        <div class="mk-panel__head">
+          <div>
+            <p class="mk-panel__eyebrow">คลังคำสั่ง</p>
+            <h2 class="mk-panel__title" id="list-title">ค้นหาและดาวน์โหลดคำสั่ง</h2>
+            <p class="mk-panel__sub">กรองตามประเภท ปีการศึกษา หรือค้นหาจากชื่อคำสั่ง</p>
+          </div>
+
+          <label class="mk-year">
+            ปีการศึกษา
+            <span class="mk-year__field">
+              <select id="year-select">
+                <option value="all" selected>ทั้งหมด</option>
+                <option value="2569">2569</option>
+                <option value="2568">2568</option>
+                <option value="2567">2567</option>
+                <option value="2566">2566</option>
+                <option value="2565">2565</option>
+                <option value="2564">2564</option>
+                <option value="2563">2563</option>
+                <option value="2562">2562</option>
+              </select>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </span>
+          </label>
+        </div>
+
+        <div class="mk-toolbar">
+          <div class="mk-chips" role="group" aria-label="กรองตามประเภท">
+            <button class="mk-chip" type="button" data-filter="all" aria-pressed="true">
+              ทั้งหมด <span class="mk-chip__count" data-count="all">(137)</span>
+            </button>
+            <button class="mk-chip" type="button" data-filter="0" aria-pressed="false">
+              <span class="mk-chip__dot" aria-hidden="true"></span>
+              อาจารย์บัณฑิตศึกษา <span class="mk-chip__count" data-count="0">(71)</span>
+            </button>
+            <button class="mk-chip mk-chip--special" type="button" data-filter="1" aria-pressed="false">
+              <span class="mk-chip__dot" aria-hidden="true"></span>
+              อาจารย์พิเศษบัณฑิตศึกษา <span class="mk-chip__count" data-count="1">(66)</span>
+            </button>
+          </div>
+
+          <div class="mk-search">
+            <svg class="mk-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m21 21-4.34-4.34" />
+              <circle cx="11" cy="11" r="8" />
+            </svg>
+            <label class="visually-hidden" for="search-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">ค้นหาคำสั่ง</label>
+            <input type="search" id="search-input" placeholder="ค้นหาจากชื่อคำสั่ง, เรื่อง, หรือคำสำคัญ..."
+              aria-controls="search-suggest" autocomplete="off">
+            <ul class="mk-suggest" id="search-suggest" aria-label="ผลการค้นหาแนะนำ" hidden></ul>
+          </div>
+        </div>
+
+        <div class="mk-list" id="command-list" aria-live="polite"></div>
+
+        <div class="mk-pager">
+          <p class="mk-pager__info" id="page-info" aria-live="polite"></p>
+          <nav class="mk-pages" id="pagination" aria-label="เปลี่ยนหน้า"></nav>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ส่วนล่างก่อน Footer: หมวดหมู่ประกาศ -->
+  <section class="mk-cats" aria-labelledby="cats-title">
+    <div class="mk-cats__inner container">
+      <header class="mk-cats__head">
+        <p class="mk-eyebrow">สำรวจตามหมวด</p>
+        <h2 class="mk-cats__title" id="cats-title">หมวดหมู่ประกาศ</h2>
+        <p class="mk-cats__sub">เลือกหมวดเพื่อกรองรายการคำสั่งด้านบน</p>
+      </header>
+
+      <div class="mk-path">
+        <svg class="mk-path__svg" viewBox="0 0 1200 416" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="mkGold" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#FBBF24" />
+              <stop offset="0.5" stop-color="#FDE68A" />
+              <stop offset="1" stop-color="#FBBF24" />
+            </linearGradient>
+          </defs>
+          <path d="M -80 289 C 20 289 100 289 200 289 C 300 289 380 128 520 128 L 680 128 C 820 128 900 289 1000 289 C 1100 289 1180 289 1280 289"
+            fill="none" stroke="rgba(251,191,36,0.12)" stroke-width="56" />
+          <path d="M -80 289 C 20 289 100 289 200 289 C 300 289 380 128 520 128 L 680 128 C 820 128 900 289 1000 289 C 1100 289 1180 289 1280 289"
+            fill="none" stroke="url(#mkGold)" stroke-width="28" opacity="0.8" />
+          <path d="M -80 289 C 20 289 100 289 200 289 C 300 289 380 128 520 128 L 680 128 C 820 128 900 289 1000 289 C 1100 289 1180 289 1280 289"
+            fill="none" stroke="#3B0A6B" stroke-width="1.5" stroke-dasharray="2 9" opacity="0.55" />
+        </svg>
+
+        <span class="mk-node mk-node--1 mk-node--up" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+        </span>
+        <span class="mk-node mk-node--2 mk-node--down" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+        </span>
+        <span class="mk-node mk-node--3 mk-node--up" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.2l5.9-.9z" />
+          </svg>
+        </span>
+
+        <button class="mk-stop mk-stop--1" type="button" data-filter="all">
+          <span class="mk-stop__num">01</span>
+          <span class="mk-stop__title">ทั้งหมด</span>
+          <span class="mk-stop__count">137 ฉบับ</span>
+          <span class="mk-stop__link">
+            ดูรายการ
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </span>
+        </button>
+
+        <button class="mk-stop mk-stop--2" type="button" data-filter="0">
+          <span class="mk-stop__num">02</span>
+          <span class="mk-stop__title">อาจารย์บัณฑิตศึกษา</span>
+          <span class="mk-stop__count">71 ฉบับ</span>
+          <span class="mk-stop__link">
+            ดูรายการ
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </span>
+        </button>
+
+        <button class="mk-stop mk-stop--3" type="button" data-filter="1">
+          <span class="mk-stop__num">03</span>
+          <span class="mk-stop__title">อาจารย์พิเศษบัณฑิตศึกษา</span>
+          <span class="mk-stop__count">66 ฉบับ</span>
+          <span class="mk-stop__link">
+            ดูรายการ
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mk-footer">
+    <div class="mk-footer__inner container">
+      <img src="../assets/images/brand/grad-logo.png" alt="GRAD UP" width="88" height="32" loading="lazy">
+      <p>บัณฑิตวิทยาลัย มหาวิทยาลัยพะเยา</p>
+      <p>Copyright © 2019 DOESUP, สงวนลิขสิทธิ์</p>
+    </div>
+  </footer>
+
+  <script src="command-data.js?v=20261203a" defer></script>
+  <script src="command-redesign.js?v=20261203a" defer></script>
+</body>
+
+</html>
